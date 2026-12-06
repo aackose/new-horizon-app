@@ -156,6 +156,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mapbox{aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;background:#e8eef0;border:1px solid var(--line)}
 .mapbox iframe{width:100%;height:100%;border:0}
 .kv{display:grid;gap:14px}.kv b{display:block}
+.go{display:flex;gap:8px;margin:14px 0 4px}.go a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid #ddd;border-radius:12px;text-decoration:none;font-weight:600;font-size:13px}
+.pl a{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}.pl a:last-child{border:0}.pl small{display:block;color:var(--mut)}.pl .g{margin-left:auto;color:#b0b0b0}
 .notice{background:var(--soft);border-radius:var(--r);padding:14px;font-size:13px;color:var(--mut)}
 
 /* Search sheet */
@@ -323,6 +325,8 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7V3zM14 3v4h4M10 12h5M10 16h5"/></symbol>
 <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></symbol>
 <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 11h14M8 17v2.500M16 17v2.500M8.500 14h.01M15.500 14h.01"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><circle cx="11" cy="4.500" r="1.500"/><path d="M11 8v6h5l2.500 5M11 10.500h4.500M8.500 11.500a5 5 0 1 0 6.500 6.500"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="1.500"/><path d="M13 8l-3 2v4M13 8l1 5 3 2M13 13l-1 4-3 4M14 16l2 5"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
 </defs></svg>
 
@@ -351,7 +355,14 @@ var PLANS=[
 ];
 var COMMUNITY=[['pool','2 swimming pools','Seasonal hours may vary'],['play','Playground',''],['lock','Gated access','Two gated entrances'],['home','Clubhouse',''],['car','Guest parking',''],['wash','Laundry facilities','Two laundry rooms on site'],['box','Package lockers',''],['tool','On-call maintenance',''],['wifi','High-speed internet included',''],['tv','Cable included',''],['paw','Pet friendly','Upon approval'],['bus','Public transportation nearby','']];
 var APT=[['bolt','All bills included','Covered utilities confirmed at leasing'],['snow','Central air and heating',''],['fan','Ceiling fans',''],['check','All-electric kitchen',''],['check','Refrigerator',''],['check','Dishwasher',''],['check','Tile floors',''],['check','Walk-in closets','In select homes'],['check','Renovated interiors','In select homes']];
-var NEAR=[['pin','Downtown San Antonio','About 15 minutes'],['pin','San Antonio Botanical Garden','Nearby'],['pin','Fort Sam Houston Theater','Nearby'],['pin','Alamo Heights','Shopping and dining'],['pin','TruFit Athletic Club','Nearby'],['pin','Schools','Camelot Elementary, Krueger Middle, Roosevelt High']];
+var NEAR=[['pin','Downtown San Antonio','About 15 minutes'],['pin','San Antonio Botanical Garden','Nearby'],['pin','Fort Sam Houston Theater','Nearby'],['pin','Alamo Heights','Shopping and dining'],['pin','San Antonio International Airport','About 14 minutes'],['pin','TruFit Athletic Club','Nearby'],['pin','Schools','Camelot Elementary, Krueger Middle, Roosevelt High']];
+// Getting around. Drive times are approximate; the links open live directions.
+var PLACES=[['Downtown San Antonio','About 15 min by car','Downtown San Antonio, TX'],['San Antonio International Airport','About 14 min by car','San Antonio International Airport'],['Fort Sam Houston','Nearby','Fort Sam Houston, San Antonio, TX'],['San Antonio Botanical Garden','Nearby','San Antonio Botanical Garden'],['Alamo Heights','Shopping and dining','Alamo Heights, TX']];
+// Accessibility features the property has confirmed, as [title, detail]. Leave empty until verified on site.
+var ACCESS=[];
+var NEEDS=['Ground-floor home','Step-free route','Accessible parking','Other, I\'ll explain on the call'];
+function dirTo(mode){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ADDRESS)+'&travelmode='+mode}
+function dirFrom(place){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(ADDRESS)+'&destination='+encodeURIComponent(place)}
 var CHECKS=['Locks rekeyed for every new resident','Every window opens, closes and locks','Each faucet, drain and toilet tested for leaks','Hot water reaching every tap','AC and heat tested, with a fresh filter','Every light, outlet and smoke alarm tested','Every burner, the oven and the fridge checked'];
 var FAQ=[
  ['Office hours','We are open Monday to Friday 8 AM to 6 PM and Saturday 10 AM to 4 PM. The office is closed on Sunday.'],
@@ -362,6 +373,8 @@ var FAQ=[
  ['Laundry','Yes, there are laundry facilities on site.'],
  ['Packages','Package lockers are provided for deliveries.'],
  ['Schools','Nearby schools include Camelot Elementary, Krueger Middle, Roosevelt High and SETA Design and Technology Academy. St. Philip\'s College is close for higher education.'],
+ ['Getting around','Rittiman Road connects you to I-35 and Loop 410. Downtown is about 15 minutes by car and the airport about 14. VIA buses stop at Rittiman and Goldfield, and every VIA bus is wheelchair accessible.'],
+ ['Accessibility','Ground-floor homes are part of the community. If you need accessible parking, a step-free route or a change to your home, call '+PHONE+' and the leasing team will go through what\'s possible. You can also add your needs when you request a tour.'],
  ['Maintenance','Residents can send non-emergency requests through the resident portal. On-call maintenance is also available.']
 ];
 // Schematic positions (percent) for the community map. Not surveyed.
@@ -490,6 +503,17 @@ function openDetail(id){
    '<div class="blk"><h2>What this home offers</h2>'+rows(APT.slice(0,5))+'<button class="btn w" style="margin-top:20px" id="allAmen">Show all '+(APT.length+COMMUNITY.length)+' amenities</button></div>'+
    '<div class="blk"><h2>Take a virtual tour</h2><div class="tour">'+(t?'<iframe allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" title="'+p.name+' virtual tour" src="https://my.matterport.com/show/?m='+encodeURIComponent(t)+'&play=1"></iframe>':'<div><b style="font-size:17px">3D walkthrough coming soon</b><br><span style="opacity:.8;font-size:13px">Tour '+p.name+' in person in the meantime.</span></div>')+'</div></div>'+
    '<div class="blk"><h2>Where you\'ll be</h2><p class="mut" style="margin-bottom:12px">'+ADDRESS+'</p><div class="mapbox"><iframe loading="lazy" title="Map of The New Horizon" src="https://www.google.com/maps?q='+encodeURIComponent(ADDRESS)+'&output=embed"></iframe></div><p style="margin-top:12px">About 15 minutes from downtown, near the San Antonio Botanical Garden, Fort Sam Houston and Alamo Heights shopping and dining.</p></div>'+
+   '<div class="blk"><h2>Getting around</h2>'+
+     '<div class="hl">'+ic('car')+'<div><b>By car</b><span>Rittiman Road connects you to I-35 and Loop 410. Most errands here are easiest by car.</span></div></div>'+
+     '<div class="hl">'+ic('bus')+'<div><b>By bus</b><span>VIA stops nearby at Rittiman and Goldfield. Every VIA bus is wheelchair accessible.</span></div></div>'+
+     '<div class="hl">'+ic('access')+'<div><b>Paratransit</b><span>VIAtrans offers shared rides for riders with disabilities who qualify.</span></div></div>'+
+     '<p style="margin-top:14px;font-weight:600">Directions to The New Horizon</p><div class="go"><a href="'+dirTo('driving')+'" target="_blank" rel="noopener">'+ic('car')+'Drive</a><a href="'+dirTo('transit')+'" target="_blank" rel="noopener">'+ic('bus')+'Transit</a><a href="'+dirTo('walking')+'" target="_blank" rel="noopener">'+ic('walk')+'Walk</a></div>'+
+     '<p style="margin-top:18px;font-weight:600">Travel time from home</p><div class="pl">'+PLACES.map(function(x){return '<a href="'+dirFrom(x[2])+'" target="_blank" rel="noopener" aria-label="Directions from The New Horizon to '+x[0]+'">'+ic('pin')+'<span>'+x[0]+'<small>'+x[1]+'</small></span>'+ic('chev','').replace('class="i"','class="i g"')+'</a>'}).join('')+'</div></div>'+
+   '<div class="blk"><h2>Accessibility</h2>'+
+     (ACCESS.length?rows(ACCESS.map(function(a){return ['check',a[0],a[1]]}))+'<div style="height:14px"></div>':'')+
+     '<div class="hl">'+ic('home')+'<div><b>Ground-floor homes</b><span>Ask which '+p.name+' homes are on the ground floor when you tour.</span></div></div>'+
+     '<div class="hl">'+ic('access')+'<div><b>Tell us what you need</b><span>Accessible parking, a step-free route or a change to your home: the leasing team will go through what\'s possible.</span></div></div>'+
+     '<div style="display:flex;gap:10px;margin-top:14px"><a class="btn" style="flex:1" href="'+TEL+'">Call us</a><button class="btn" style="flex:1" id="dAccess">Add to tour</button></div></div>'+
    '<div class="blk"><h2>Move-in ready</h2><p class="mut" style="margin-bottom:14px">Every home goes through a 49-point inspection before you get the keys, including:</p>'+rows(CHECKS.map(function(c){return ['check',c,'']}))+'</div>'+
    '<div class="blk"><h2>Meet your leasing team</h2><div style="display:flex;gap:14px;align-items:center"><span class="av">'+ic('home')+'</span><div><b>The New Horizon leasing office</b><br><span class="mut">Managed by Oak Leaf Management</span></div></div><p style="margin:14px 0">Mon to Fri 8 AM to 6 PM · Sat 10 AM to 4 PM · Closed Sun</p><div style="display:flex;gap:10px"><a class="btn" style="flex:1" href="'+TEL+'">Call</a><button class="btn" style="flex:1" id="dMsg">Message</button></div></div>'+
    '<div class="blk"><h2>Things to know</h2><div class="kv"><div><b>Applying</b><span class="mut">Each adult 18+ completes a separate application online.</span></div><div><b>Pets</b><span class="mut">Welcome upon approval. A restricted breed list applies, so call first.</span></div><div><b>Rent</b><span class="mut">'+money(p.rent)+' a month as listed on December 6, 2026. Confirm today\'s rate with the office.</span></div></div><a class="btn w" style="margin-top:18px" href="'+APPLY+'" target="_blank" rel="noopener">Apply online</a></div></div>';
@@ -500,6 +524,7 @@ function openDetail(id){
   $('#allAmen').onclick=function(){show('amen')};
   $('#dBook').onclick=function(){openBook(id,'tour')};
   $('#dMsg').onclick=openChat;
+  $('#dAccess').onclick=function(){openBook(id,'tour');toast('Choose your access needs below')};
   if(stack.indexOf('detail')<0)show('detail');
 }
 $('#dScroll').addEventListener('scroll',function(){$('#dtop').classList.toggle('solid',this.scrollTop>this.clientWidth*.75-60)},{passive:true});
@@ -544,7 +569,7 @@ $('#site').addEventListener('click',function(e){
 
 /* ============ Tour / waitlist request ============ */
 var B={};
-function openBook(id,mode){B={id:id,mode:mode,day:'',time:'',done:false};renderBook();show('book')}
+function openBook(id,mode){B={id:id,mode:mode,day:'',time:'',done:false,needs:[]};renderBook();show('book')}
 function slots(d){var sat=new Date(d+'T12:00:00').getDay()===6,a=[],h;for(h=sat?10:9;h<=(sat?15:17);h++)a.push((h>12?h-12:h)+':00 '+(h<12?'AM':'PM'));return a}
 function renderBook(){
   var p=plan(B.id), body=$('#bookBody'), bar=$('#bookBar');
@@ -564,14 +589,16 @@ function renderBook(){
      '<div class="blk"><h2>Pick a day</h2><div class="days">'+days+'</div></div>'+
      '<div class="blk"><h2>Pick a time</h2>'+(B.day?'<div class="opts">'+slots(B.day).map(function(t){return '<button class="chip" data-time="'+t+'" aria-pressed="'+(B.time===t)+'">'+t+'</button>'}).join('')+'</div>':'<p class="mut">Choose a day to see tour times.</p>')+'</div>'
     :'<div class="blk"><h2>When would you like to move in?</h2><input type="date" id="bWhen" value="'+esc(B.day||F.date)+'" min="'+new Date().toISOString().slice(0,10)+'" aria-label="Preferred move-in date"><p class="mut" style="margin-top:10px;font-size:13px">No '+p.name+' homes are listed as open today. The office can tell you what\'s coming up.</p></div>')+
-   '<div class="blk"><h2>Your details</h2><label class="f" style="margin-top:0">Full name<input type="text" id="bName" autocomplete="name" value="'+esc(B.name||'')+'"></label><label class="f">Phone number<input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" value="'+esc(B.phone||'')+'"></label><p class="mut" style="margin-top:12px;font-size:13px">'+who+' resident'+(who>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):'')+', from your search.</p></div></div>';
+   '<div class="blk"><h2>Your details</h2><label class="f" style="margin-top:0">Full name<input type="text" id="bName" autocomplete="name" value="'+esc(B.name||'')+'"></label><label class="f">Phone number<input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" value="'+esc(B.phone||'')+'"></label><p class="mut" style="margin-top:12px;font-size:13px">'+who+' resident'+(who>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):'')+', from your search.</p></div>'+
+   '<div class="blk"><h2>Accessibility needs</h2><p class="mut" style="margin:-6px 0 14px;font-size:13px">Optional. Helps the team plan your visit.</p><div class="opts">'+NEEDS.map(function(n,i){return '<button class="chip" data-need="'+i+'" aria-pressed="'+(B.needs.indexOf(n)>-1)+'">'+n+'</button>'}).join('')+'</div></div></div>';
   bar.innerHTML='<div class="p"><b>'+(B.mode==='tour'?(B.day&&B.time?fmtDate(B.day)+', '+B.time:'Tour'):'Waitlist')+'</b><small>'+p.name+'</small></div><button class="btn pri" id="bGo">'+(B.mode==='tour'?'Request tour':'Join waitlist')+'</button>';
   $('#bGo').onclick=submitBook;
 }
 function keep(){var n=$('#bName'),p=$('#bPhone'),w=$('#bWhen');if(n)B.name=n.value;if(p)B.phone=p.value;if(w)B.day=w.value}
 $('#bookBody').addEventListener('click',function(e){
-  var m=e.target.closest('[data-mode]'),d=e.target.closest('[data-day]'),t=e.target.closest('[data-time]');
-  if(!m&&!d&&!t)return;keep();
+  var m=e.target.closest('[data-mode]'),d=e.target.closest('[data-day]'),t=e.target.closest('[data-time]'),nd=e.target.closest('[data-need]');
+  if(!m&&!d&&!t&&!nd)return;keep();
+  if(nd){var nv=NEEDS[+nd.dataset.need],ni=B.needs.indexOf(nv);if(ni>-1)B.needs.splice(ni,1);else B.needs.push(nv)}
   if(m){B.mode=m.dataset.mode;B.day='';B.time=''}
   if(d){B.day=d.dataset.day;B.time=''}
   if(t)B.time=t.dataset.time;
@@ -583,7 +610,7 @@ function submitBook(){
   if(B.mode==='wait'&&!B.day){toast('Add a move-in date');return}
   if(!(B.name||'').trim()){toast('Add your name');$('#bName').focus();return}
   if((B.phone||'').replace(/\D/g,'').length<10){toast('Add a 10-digit phone number');$('#bPhone').focus();return}
-  requests.unshift({id:B.id,mode:B.mode,day:B.day,time:B.time,name:B.name.trim(),phone:B.phone.trim(),at:Date.now()});
+  requests.unshift({id:B.id,mode:B.mode,day:B.day,time:B.time,name:B.name.trim(),phone:B.phone.trim(),needs:B.needs.slice(),at:Date.now()});
   store.set('nh_requests',requests);B.done=true;renderBook();renderTours();
 }
 
@@ -595,7 +622,7 @@ function renderSaved(){
 }
 function renderTours(){
   $('#tours').innerHTML=requests.length?requests.map(function(r,i){var p=plan(r.id);if(!p)return '';
-    return '<div class="trip"><span class="st">'+(r.mode==='tour'?'TOUR REQUEST':'WAITLIST')+' · NOT YET CONFIRMED</span><b>'+p.name+'</b><span>'+(r.mode==='tour'?new Date(r.day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+r.time:'Move-in around '+fmtDate(r.day))+'</span><span class="mut">'+esc(r.name)+' · '+esc(r.phone)+'</span><span class="mut" style="font-size:13px">Saved on this phone only. Call the office to confirm.</span><div class="row"><a class="btn pri" href="'+TEL+'">Call to confirm</a><button class="btn" data-cancel="'+i+'">Cancel</button></div></div>'}).join(''):
+    return '<div class="trip"><span class="st">'+(r.mode==='tour'?'TOUR REQUEST':'WAITLIST')+' · NOT YET CONFIRMED</span><b>'+p.name+'</b><span>'+(r.mode==='tour'?new Date(r.day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+r.time:'Move-in around '+fmtDate(r.day))+'</span><span class="mut">'+esc(r.name)+' · '+esc(r.phone)+'</span>'+(r.needs&&r.needs.length?'<span class="mut">Access needs: '+esc(r.needs.join(', '))+'</span>':'')+'<span class="mut" style="font-size:13px">Saved on this phone only. Call the office to confirm.</span><div class="row"><a class="btn pri" href="'+TEL+'">Call to confirm</a><button class="btn" data-cancel="'+i+'">Cancel</button></div></div>'}).join(''):
    '<div class="empty"><h3>No tours booked... yet!</h3><p class="mut">Pick a floor plan and request a time to walk through it with the leasing team.</p><div><button class="btn dark" data-go="explore">Find a home</button></div></div>';
 }
 document.addEventListener('click',function(e){

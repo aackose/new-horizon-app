@@ -9,6 +9,8 @@ A single static page (`index.html`) with no build step: explore floor plans, sea
 - `AVAILABLE`: homes open per plan. All 0 today, so every plan shows "Waitlist open".
 - `TOURS`: Matterport model ID per plan. Empty shows a "coming soon" panel.
 - `PLANS`: rent, size, home counts, buildings and room layouts. Room layouts are illustrative.
+- `ACCESS`: accessibility features the property has confirmed, shown on every plan page. Empty until verified on site.
+- `PLACES`: nearby destinations and approximate drive times in the Getting around section.
 - `BLD`: building positions on the schematic community map. Not surveyed.
 
 ## Not connected yet
