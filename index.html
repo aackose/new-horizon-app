@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The New Horizon - Apartments in San Antonio, TX</title>
+<meta name="description" content="Browse floor plans, save favorites and request a tour at The New Horizon, 4848 Goldfield Drive, San Antonio, TX. All bills included.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="New Horizon">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--ac:#F0563B;--ac2:#D93F6A;--ink:#222;--mut:#6a6a6a;--line:#ebebeb;--soft:#f7f7f7;--r:14px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#eceae7;color:var(--ink);font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100dvh;background:#fff;padding-bottom:calc(72px + var(--sb))}
+.view{display:none}.view.on{display:block}
+.fix{position:fixed;left:0;right:0;margin-inline:auto;max-width:480px}
+
+/* Explore header */
+.top{position:sticky;top:0;z-index:5;background:#fff;padding-top:calc(10px + var(--st));box-shadow:0 1px 0 var(--line)}
+.brandrow{display:flex;align-items:center;gap:8px;padding:0 20px 8px;font-weight:700;font-size:15px;color:var(--ac)}
+.brandrow svg{width:22px;height:22px}
+.brandrow span{color:var(--mut);font-weight:500;font-size:12px;margin-left:auto}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 20px;height:54px;border-radius:999px;border:1px solid #e3e3e3;box-shadow:0 4px 14px rgba(0,0,0,.09);width:calc(100% - 40px);font-weight:600}
+.pill small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.pill .tx{text-align:left;line-height:1.2}
+.cats{display:flex;gap:26px;overflow-x:auto;padding:12px 20px 0;scrollbar-width:none}
+.cats::-webkit-scrollbar,.hs::-webkit-scrollbar,.car::-webkit-scrollbar,.days::-webkit-scrollbar{display:none}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:10px;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;border-bottom:2px solid transparent;opacity:.8}
+.cat[aria-selected=true]{color:var(--ink);border-color:var(--ink);opacity:1}
+
+/* Cards */
+.list{padding:20px 20px 8px;display:grid;gap:30px}
+.card{display:block;text-align:left;width:100%}
+.media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:20/19;background:#ddd}
+.car{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sl{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#ffd9b0,#f7a58c 55%,#c26a8f)}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .cap{position:relative;color:#fff;font-weight:600;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.3);padding:0 20px;text-align:center}
+.sl.plan{background:#f4f1ec}.sl.plan svg{width:88%;height:auto;max-height:86%}
+.sl .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);transition:.2s}.dots i.on{background:#fff;transform:scale(1.15)}
+.badge{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.heart{position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center}
+.heart svg{width:26px;height:26px;fill:rgba(0,0,0,.45);stroke:#fff;stroke-width:2}
+.heart.on svg{fill:var(--ac);animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.meta{padding-top:10px;display:grid;gap:1px}
+.meta .r1{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.meta .mut{color:var(--mut)}
+.meta .pr{margin-top:4px}.meta .pr b{font-weight:600}
+.mut{color:var(--mut)}
+.sec{padding:26px 0 0}.sec h2{font-size:21px;font-weight:600;padding:0 20px 12px}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+.tile{flex:0 0 150px;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;font-weight:600;font-size:14px}
+.tile small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.tile svg{color:var(--ac)}
+.foot{padding:26px 20px 10px;color:var(--mut);font-size:12px}
+.mapbtn{bottom:calc(86px + var(--sb));width:max-content;z-index:6;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.mapbtn svg{width:18px;height:18px}
+
+/* Tabs */
+.tabs{bottom:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + var(--sb))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--mut)}
+.tab[aria-selected=true]{color:var(--ac)}
+
+/* Simple views */
+.vh{padding:calc(34px + var(--st)) 20px 14px}.vh h1{font-size:30px;font-weight:600}
+.empty{padding:10px 20px 30px;display:grid;gap:10px}.empty h3{font-size:20px;font-weight:600}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:#fff}
+.btn.pri{border:0;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.btn.dark{border:0;color:#fff;background:var(--ink)}
+.btn.w{width:100%}
+.btn:disabled{opacity:.35}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 20px}
+.grid2 .media{aspect-ratio:1}
+.trip{margin:0 20px 14px;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.trip b{font-size:17px}.trip .st{font-size:12px;font-weight:700;color:var(--ac)}
+.trip .row{display:flex;gap:10px;margin-top:8px}.trip .row>*{flex:1;height:42px}
+.rows a,.rows button{display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;text-decoration:none;text-align:left;border-bottom:1px solid var(--line)}
+.rows .g{margin-left:auto;color:#b0b0b0}
+.rows small{display:block;color:var(--mut)}
+.promo{margin:0 20px 10px;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 5px 16px rgba(0,0,0,.08);display:grid;gap:8px}
+.promo b{font-size:18px}
+/* Inbox */
+.thread{display:flex;gap:14px;padding:14px 20px;align-items:center;width:100%;text-align:left}
+.av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffcf9a,var(--ac));display:grid;place-items:center;color:#fff;flex:none}
+.msgs{padding:16px 20px;display:grid;gap:10px;align-content:start}
+.m{max-width:84%;padding:10px 14px;border-radius:18px;background:var(--soft);justify-self:start}
+.m.me{background:var(--ink);color:#fff;justify-self:end}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 20px calc(12px + var(--sb));border-top:1px solid var(--line);scrollbar-width:none}
+.chip{flex:none;border:1px solid #ddd;border-radius:999px;padding:9px 15px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true],.chip.on{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* Overlays */
+.page,.sheet{position:fixed;inset:0;margin-inline:auto;max-width:480px;background:#fff;z-index:20;display:flex;flex-direction:column;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.page{transform:translateX(100%)}.sheet{transform:translateY(100%);z-index:30}
+.page.on,.sheet.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.soft{background:var(--soft)}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.shd{display:flex;align-items:center;gap:12px;padding:calc(12px + var(--st)) 16px 12px;font-weight:600;font-size:16px}
+.rb{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);flex:none}
+.rb svg{width:18px;height:18px;stroke-width:2.2}
+.rb.on svg{fill:var(--ac);stroke:var(--ac)}
+.bar{border-top:1px solid var(--line);padding:14px 20px calc(14px + var(--sb));display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff}
+.bar .p b{font-size:17px}.bar small{display:block;color:var(--mut);font-size:12px}
+.link{text-decoration:underline;font-weight:600}
+
+/* Detail */
+.dtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:10px;padding:calc(12px + var(--st)) 16px 10px;transition:background .2s}
+.dtop{pointer-events:none}.dtop>*{pointer-events:auto}.dtop .sp{flex:1;pointer-events:none}.dtop.solid{background:#fff;box-shadow:0 1px 0 var(--line)}
+.dhero{position:relative;aspect-ratio:4/3;background:#ddd}
+.count{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px}
+.db{padding:22px 20px 0}
+.db h1{font-size:26px;font-weight:600;line-height:1.2}
+.blk{padding:22px 0;border-bottom:1px solid var(--line)}.blk:last-child{border:0}
+.blk h2{font-size:21px;font-weight:600;margin-bottom:14px}
+.hl{display:flex;gap:16px;align-items:flex-start;padding:8px 0}.hl b{display:block;font-weight:600}.hl span{color:var(--mut);font-size:14px}
+.stats{display:flex;border:1px solid var(--line);border-radius:var(--r);margin-top:18px}
+.stats div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:var(--mut)}.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:17px;color:var(--ink)}
+.sleep{flex:0 0 150px;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;display:grid;gap:6px}
+.sleep small{color:var(--mut)}
+.al{display:grid;gap:14px}.al div{display:flex;gap:14px;align-items:center}
+.tour{aspect-ratio:16/10;border-radius:var(--r);background:linear-gradient(135deg,#1c2440,#523a5e 60%,#b7604f);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapbox{aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;background:#e8eef0;border:1px solid var(--line)}
+.mapbox iframe{width:100%;height:100%;border:0}
+.kv{display:grid;gap:14px}.kv b{display:block}
+.notice{background:var(--soft);border-radius:var(--r);padding:14px;font-size:13px;color:var(--mut)}
+
+/* Search sheet */
+.acc{background:#fff;border-radius:22px;margin:0 12px 12px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden}
+.acc>button{display:flex;justify-content:space-between;width:100%;padding:20px;color:var(--mut);font-weight:500}
+.acc>button b{color:var(--ink);font-weight:600}
+.acc .in{display:none;padding:22px 20px}.acc .in h2{font-size:24px;font-weight:600;margin-bottom:16px}
+.acc.open>button{display:none}.acc.open .in{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+input[type=range]{width:100%;accent-color:var(--ac);height:30px}
+input[type=date],input[type=text],input[type=tel]{width:100%;height:54px;border:1px solid #b0b0b0;border-radius:10px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
+.step{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.step small{display:block;color:var(--mut)}
+.step .c{display:flex;align-items:center;gap:14px}
+.step .c button{width:34px;height:34px;border-radius:50%;border:1px solid #b0b0b0;font-size:20px;line-height:1;color:var(--mut)}
+.step .c button:disabled{opacity:.3}
+
+/* Map */
+.site{position:relative;flex:1;background:#dfe9dc;overflow:hidden}
+.site svg.g{position:absolute;inset:0;width:100%;height:100%}
+.pp{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:5px 9px;font-weight:700;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;transition:.15s}
+.pp.on{background:var(--ink);color:#fff;transform:translate(-50%,-50%) scale(1.12);z-index:2}
+.mcard{position:absolute;left:16px;right:16px;bottom:calc(20px + var(--sb));background:#fff;border-radius:var(--r);box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;overflow:hidden;text-align:left}
+.mcard .th{flex:0 0 116px;position:relative;background:#f4f1ec;display:grid;place-items:center}.mcard .th svg{width:90%}
+.mcard .tx{padding:12px;display:grid;gap:2px;font-size:14px}
+.mnote{position:absolute;left:0;right:0;top:calc(64px + var(--st));text-align:center;font-size:11px;color:#5d6b5a}
+
+/* Booking */
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:4px;margin:0 20px}
+.seg button{flex:1;height:38px;border-radius:8px;font-weight:600;color:var(--mut)}.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.days{display:flex;gap:10px;overflow-x:auto;padding:2px 20px;margin:0 -20px;scrollbar-width:none}
+.day{flex:0 0 62px;height:76px;border:1px solid #ddd;border-radius:12px;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--mut)}
+.day b{font-size:19px;color:var(--ink)}
+.day.on{background:var(--ink);border-color:var(--ink);color:#ddd}.day.on b{color:#fff}
+.sum{display:flex;gap:14px;align-items:center;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.sum .th{width:96px;height:80px;border-radius:10px;background:#f4f1ec;display:grid;place-items:center;flex:none}.sum .th svg{width:88%}
+.done{padding:40px 24px;display:grid;gap:14px;text-align:center;justify-items:center}
+.done .ok{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center}
+.toast{bottom:calc(92px + var(--sb));z-index:60;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+.toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- EXPLORE -->
+  <section class="view on" id="v-explore">
+    <div class="top">
+      <div class="brandrow"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="#F0563B"/><rect y="18" width="32" height="14" fill="#fff"/><path d="M3 19h26M8 24h16M12 28.5h8" stroke="#F0563B" stroke-width="2.2" stroke-linecap="round"/></svg>The New Horizon<span>San Antonio, TX</span></div>
+      <button class="pill" id="openSearch"><svg class="i" style="width:18px;height:18px;stroke-width:2.6"><use href="#i-search"/></svg><span class="tx" id="pillTx">Start your search</span></button>
+      <div class="cats" id="cats" role="tablist"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="sec"><h2>Life at The New Horizon</h2><div class="hs" id="life"></div></div>
+    <div class="sec"><h2>Around the neighborhood</h2><div class="hs" id="near"></div></div>
+    <p class="foot">Rents and availability as listed on newhorizonapts.com on December 6, 2026. They change often, so confirm with the leasing office. Professionally managed by Oak Leaf Management.</p>
+    <button class="fix mapbtn" id="openMap">Map <svg class="i"><use href="#i-map"/></svg></button>
+  </section>
+
+  <!-- SAVED -->
+  <section class="view" id="v-saved"><div class="vh"><h1>Wishlists</h1></div><div id="saved"></div></section>
+
+  <!-- TOURS -->
+  <section class="view" id="v-tours"><div class="vh"><h1>Tours</h1></div><div id="tours"></div></section>
+
+  <!-- INBOX -->
+  <section class="view" id="v-inbox"><div class="vh"><h1>Messages</h1></div>
+    <button class="thread" id="openChat"><span class="av"><svg class="i"><use href="#i-home"/></svg></span><span><b>Leasing office</b><br><span class="mut">Quick answers about pets, bills, hours and applying</span></span></button>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="v-profile"><div class="vh"><h1>Profile</h1></div>
+    <div class="promo"><b>Already live here?</b><span class="mut">Pay rent and send maintenance requests in the resident portal.</span><a class="btn pri" href="https://newhorizon.residentportal.com/" target="_blank" rel="noopener">Open resident portal</a></div>
+    <div class="rows">
+      <a href="https://www.bluemoonforms.com/application/index/115028" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg><span>Apply online<small>Each adult 18+ completes an application</small></span><svg class="i g"><use href="#i-chev"/></svg></a>
+      <a href="tel:+12106004002"><svg class="i"><use href="#i-phone"/></svg><span>Call the leasing office<small>210-600-4002</small></span><svg class="i g"><use href="#i-chev"/></svg></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=4848+Goldfield+Drive+San+Antonio+TX+78218" target="_blank" rel="noopener"><svg class="i"><use href="#i-map"/></svg><span>Get directions<small>4848 Goldfield Drive, San Antonio, TX 78218</small></span><svg class="i g"><use href="#i-chev"/></svg></a>
+      <button id="hoursRow"><svg class="i"><use href="#i-cal"/></svg><span>Office hours<small id="openNow"></small></span></button>
+      <button id="clearData"><svg class="i"><use href="#i-close"/></svg><span>Clear saved homes and requests<small>Removes what this app stored on this phone</small></span></button>
+    </div>
+    <p class="foot">The New Horizon · 4848 Goldfield Drive, San Antonio, TX 78218<br>Professionally managed by Oak Leaf Management.</p>
+  </section>
+
+  <nav class="fix tabs" id="tabs" role="tablist" aria-label="Main"></nav>
+
+  <!-- DETAIL -->
+  <div class="page" id="detail" aria-hidden="true">
+    <div class="dtop" id="dtop"><button class="rb" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span class="sp"></span><button class="rb" id="dShare" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button><button class="rb" id="dHeart" aria-label="Save"><svg class="i"><use href="#i-heart"/></svg></button></div>
+    <div class="scroll" id="dScroll"></div>
+    <div class="bar" id="dBar"></div>
+  </div>
+
+  <!-- MAP -->
+  <div class="page" id="mapv" aria-hidden="true">
+    <div class="dtop"><button class="rb" data-back aria-label="Close map"><svg class="i"><use href="#i-back"/></svg></button></div>
+    <div class="site" id="site"></div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="page" id="chat" aria-hidden="true">
+    <div class="shd" style="border-bottom:1px solid var(--line)"><button class="rb" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span>Leasing office<br><small class="mut" style="font-weight:400">Automated answers from the community FAQ</small></span></div>
+    <div class="scroll"><div class="msgs" id="msgs"></div></div>
+    <div class="chips" id="qs"></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="sheet soft" id="search" aria-hidden="true">
+    <div class="shd"><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <div class="scroll" id="accs">
+      <div class="acc open" data-k="beds"><button><span>Bedrooms</span><b id="sBeds">Any</b></button><div class="in"><h2>How many bedrooms?</h2><div class="opts" id="oBeds"></div></div></div>
+      <div class="acc" data-k="rent"><button><span>Monthly rent</span><b id="sRent">Any</b></button><div class="in"><h2>What's your budget?</h2><b id="rentLab"></b><input type="range" id="rent" min="1100" max="1700" step="25" value="1700" aria-label="Maximum monthly rent"><p class="mut" style="font-size:13px">All bills included in the advertised rent. Covered utilities are confirmed at leasing.</p></div></div>
+      <div class="acc" data-k="when"><button><span>Move-in</span><b id="sWhen">Add date</b></button><div class="in"><h2>When do you want to move in?</h2><input type="date" id="when" aria-label="Move-in date"></div></div>
+      <div class="acc" data-k="who"><button><span>Who</span><b id="sWho">Add residents</b></button><div class="in"><h2>Who's moving in?</h2><div id="steps"></div></div></div>
+    </div>
+    <div class="bar"><button class="link" id="clearAll">Clear all</button><button class="btn pri" id="doSearch"><svg class="i" style="width:18px;height:18px;stroke-width:2.6"><use href="#i-search"/></svg>Search</button></div>
+  </div>
+
+  <!-- AMENITIES -->
+  <div class="sheet" id="amen" aria-hidden="true">
+    <div class="shd"><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <div class="scroll"><div class="db" style="padding-bottom:30px" id="amenAll"></div></div>
+  </div>
+
+  <!-- BOOK -->
+  <div class="sheet" id="book" aria-hidden="true">
+    <div class="shd"><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button><span id="bookTitle">Request a tour</span></div>
+    <div class="scroll" id="bookBody"></div>
+    <div class="bar" id="bookBar"></div>
+  </div>
+
+  <div class="fix toast" id="toast" role="status"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.5 15.9 4.5 10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.600-7.500 10.200-7.500 10.200z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 4l4 3.500M6 12v7h12v-7"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.500-4 5-5.500 8-5.500s6.500 1.500 8 5.500"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 13h18v6M21 13v-1a3 3 0 0 0-3-3h-6v4M7.500 10.500h.01"/></symbol>
+<symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2zM6 12V6.500a2.500 2.500 0 0 1 5 0M7 19l-1 2M17 19l1 2"/></symbol>
+<symbol id="i-area" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h3M4 14h3M10 20v-3M15 20v-3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.500h6L10 21l8-10.500h-6L13 3z"/></symbol>
+<symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="10" r="1.800"/><circle cx="11" cy="6.500" r="1.800"/><circle cx="16" cy="8" r="1.800"/><circle cx="18.500" cy="12.500" r="1.800"/><path d="M8 17c0-2.500 2-4.500 4.500-4.500S16 15 16 17s-1.500 3-4 3-4-1-4-3z"/></symbol>
+<symbol id="i-pool" viewBox="0 0 24 24"><path d="M3 16c2 0 2-1.500 4.500-1.500S10 16 12 16s2-1.500 4.500-1.500S19 16 21 16M3 20c2 0 2-1.500 4.500-1.500S10 20 12 20s2-1.500 4.500-1.500S19 20 21 20M8 12V5.500a2 2 0 0 1 4 0M14 12V5.500a2 2 0 0 1 4 0M8 9h6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.500 10a12.500 12.500 0 0 1 17 0M7 13.500a7.500 7.500 0 0 1 10 0"/><circle cx="12" cy="17.500" r="1"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.500 6a4 4 0 0 0 5 5L11 19.500a2.100 2.100 0 0 1-3-3L16.500 8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4V8zM4 8l8 4 8-4M12 12v9"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2M20 16v2M7 13h.01M17 13h.01"/></symbol>
+<symbol id="i-wash" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M11 6h.01"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 20L10 5h4l5 15M8 12h8M12 5v15"/></symbol>
+<symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.500"/><path d="M12 10.500C12 7 10 4 7.500 5.500S9 10 12 10.500zM13.300 12.800c3 1.700 6.600 1.500 6.600-1.500s-4-2.500-6.600 0M10.700 12.800c-3 1.700-4.600 5-2 6.400s3.500-2.500 2-6.400"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L16 12.500l5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7V3zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 11h14M8 17v2.500M16 17v2.500M8.500 14h.01M15.500 14h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+</defs></svg>
+
+<script>
+/* ============ Data (edit here) ============ */
+var PHONE='210-600-4002', TEL='tel:+12106004002', APPLY='https://www.bluemoonforms.com/application/index/115028';
+var ADDRESS='4848 Goldfield Drive, San Antonio, TX 78218';
+// Paste a Matterport model ID per key to embed its tour.
+var TOURS={elm:'',ash:'',oak:'',pine:''};
+// Set a plan's count above 0 when homes open up.
+var AVAILABLE={elm:0,ash:0,oak:0,pine:0};
+var MEDIA='https://media.apts247.info/29/29d598249fff44c99f360f304c40823b/';
+function rs(p){return {src:'https://thumbs.apts247.info/resize/?img='+MEDIA+p+'&w=900&output=webp',raw:MEDIA+p};}
+var PH={hero:rs('hero_shot/community/012A2158.jpg'),com:rs('amenity_lists/community-amenities.jpg'),apt:rs('amenity_lists/apartment-features.jpg')};
+var CAP={hero:'The New Horizon community',com:'Community amenities',apt:'Apartment interiors'};
+// rooms: [label,type,x,y,w,h] in feet. Illustrative layouts sized to each plan's square footage.
+var PLANS=[
+ {id:'elm',name:'The Elm',letter:'A',beds:1,baths:1,sqft:630,rent:1090,homes:44,bldgs:[9,11],shots:['hero','plan','apt','com'],
+  rooms:[['Living','living',0,0,16,13],['Kitchen & dining','kitchen',0,13,16,8],['Bedroom','bed',16,0,14,13],['Bath','bath',16,13,8,8],['Closet','closet',24,13,6,8]]},
+ {id:'ash',name:'The Ash',letter:'C',beds:2,baths:1.5,sqft:860,rent:1195,homes:64,bldgs:[1,2,7,14],shots:['apt','plan','com','hero'],
+  rooms:[['Living','living',0,0,16,13.5],['Kitchen & dining','kitchen',0,13.5,16,8],['Bedroom 1','bed',16,0,13,13.5],['Bedroom 2','bed',29,0,11,13.5],['Bath','bath',16,13.5,8,8],['Half bath','bath',24,13.5,5,8],['Closet','closet',29,13.5,11,8]]},
+ {id:'oak',name:'The Oak',letter:'B',beds:2,baths:1.5,sqft:930,rent:1325,homes:74,bldgs:[3,4,5,6,10,12,15],shots:['com','plan','hero','apt'],
+  rooms:[['Living','living',0,0,17,14],['Kitchen & dining','kitchen',0,14,17,9],['Bedroom 1','bed',17,0,12,14],['Bedroom 2','bed',29,0,11,14],['Bath','bath',17,14,8,9],['Half bath','bath',25,14,5,9],['Walk-in closet','closet',30,14,10,9]]},
+ {id:'pine',name:'The Pine',letter:'D',beds:3,baths:2,sqft:1180,rent:1630,homes:22,bldgs:[8,13],shots:['hero','plan','com','apt'],
+  rooms:[['Living','living',0,0,18,14],['Kitchen & dining','kitchen',0,14,18,9.5],['Bedroom 1','bed',18,0,12,14],['Bedroom 2','bed',30,0,10,14],['Bedroom 3','bed',40,0,10,14],['Bath 1','bath',18,14,8,9.5],['Bath 2','bath',26,14,7,9.5],['Closets','closet',33,14,17,9.5]]}
+];
+var COMMUNITY=[['pool','2 swimming pools','Seasonal hours may vary'],['play','Playground',''],['lock','Gated access','Two gated entrances'],['home','Clubhouse',''],['car','Guest parking',''],['wash','Laundry facilities','Two laundry rooms on site'],['box','Package lockers',''],['tool','On-call maintenance',''],['wifi','High-speed internet included',''],['tv','Cable included',''],['paw','Pet friendly','Upon approval'],['bus','Public transportation nearby','']];
+var APT=[['bolt','All bills included','Covered utilities confirmed at leasing'],['snow','Central air and heating',''],['fan','Ceiling fans',''],['check','All-electric kitchen',''],['check','Refrigerator',''],['check','Dishwasher',''],['check','Tile floors',''],['check','Walk-in closets','In select homes'],['check','Renovated interiors','In select homes']];
+var NEAR=[['pin','Downtown San Antonio','About 15 minutes'],['pin','San Antonio Botanical Garden','Nearby'],['pin','Fort Sam Houston Theater','Nearby'],['pin','Alamo Heights','Shopping and dining'],['pin','TruFit Athletic Club','Nearby'],['pin','Schools','Camelot Elementary, Krueger Middle, Roosevelt High']];
+var CHECKS=['Locks rekeyed for every new resident','Every window opens, closes and locks','Each faucet, drain and toilet tested for leaks','Hot water reaching every tap','AC and heat tested, with a fresh filter','Every light, outlet and smoke alarm tested','Every burner, the oven and the fridge checked'];
+var FAQ=[
+ ['Office hours','We are open Monday to Friday 8 AM to 6 PM and Saturday 10 AM to 4 PM. The office is closed on Sunday.'],
+ ['Pets','Cats and dogs are welcome upon approval, up to two dogs and two cats per home. Breed restrictions apply, so call '+PHONE+' with your pet\'s details.'],
+ ['What\'s included','The community advertises all bills included, with high-speed internet and cable. Exactly which utilities are covered is confirmed for your lease and home during leasing.'],
+ ['How to apply','Apply online from the Profile tab or any floor plan. Every adult 18 or older who will live in the home fills out a separate application. Ask the office for the current application fee.'],
+ ['Parking','Guest parking is available. How much is open depends on the time of day.'],
+ ['Laundry','Yes, there are laundry facilities on site.'],
+ ['Packages','Package lockers are provided for deliveries.'],
+ ['Schools','Nearby schools include Camelot Elementary, Krueger Middle, Roosevelt High and SETA Design and Technology Academy. St. Philip\'s College is close for higher education.'],
+ ['Maintenance','Residents can send non-emergency requests through the resident portal. On-call maintenance is also available.']
+];
+// Schematic positions (percent) for the community map. Not surveyed.
+var BLD={1:[22,20],2:[44,17],3:[66,20],4:[84,28],5:[14,36],6:[33,35],7:[55,34],8:[74,42],9:[20,52],10:[40,52],11:[60,55],12:[82,58],13:[26,70],14:[48,71],15:[70,74]};
+
+/* ============ Helpers ============ */
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function ic(n,st){return '<svg class="i"'+(st?' style="'+st+'"':'')+'><use href="#i-'+n+'"/></svg>'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return '$'+n.toLocaleString('en-US')}
+function plan(id){return PLANS.filter(function(p){return p.id===id})[0]}
+function spec(p){return p.beds+(p.beds>1?' beds':' bed')+' · '+p.baths+(p.baths>1?' baths':' bath')+' · '+p.sqft.toLocaleString('en-US')+' sq ft'}
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var saved=store.get('nh_saved',[]), requests=store.get('nh_requests',[]);
+var F={beds:0,max:1700,date:'',ad:1,ch:0,pets:0}, sort='';
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
+function imgFail(im){if(im.dataset.raw&&im.src!==im.dataset.raw){im.src=im.dataset.raw}else{im.remove()}}
+
+var COL={living:'#fbe3c8',kitchen:'#f9d2b8',bed:'#cfe3f1',bath:'#cdeadf',closet:'#e7e0d6'};
+function planSVG(p,labels){
+  var W=0,H=0;p.rooms.forEach(function(r){W=Math.max(W,r[2]+r[4]);H=Math.max(H,r[3]+r[5])});
+  var s='<svg viewBox="-1 -1 '+(W+2)+' '+(H+2)+'" role="img" aria-label="Illustrative floor plan of '+p.name+'">';
+  p.rooms.forEach(function(r){
+    s+='<rect x="'+r[2]+'" y="'+r[3]+'" width="'+r[4]+'" height="'+r[5]+'" fill="'+COL[r[1]]+'" stroke="#3a3a3a" stroke-width=".35"/>';
+    if(labels){s+='<text x="'+(r[2]+r[4]/2)+'" y="'+(r[3]+r[5]/2)+'" font-size="1.25" text-anchor="middle" fill="#333" font-family="sans-serif">'+esc(r[0])+'</text><text x="'+(r[2]+r[4]/2)+'" y="'+(r[3]+r[5]/2+1.7)+'" font-size="1" text-anchor="middle" fill="#777" font-family="sans-serif">'+r[4]+' × '+r[5]+' ft</text>'}
+  });
+  return s+'</svg>';
+}
+function slides(p){
+  return p.shots.map(function(k){
+    if(k==='plan')return '<div class="sl plan">'+planSVG(p,true)+'<span class="tag">Illustrative layout</span></div>';
+    return '<div class="sl"><span class="cap">'+CAP[k]+'</span><img alt="'+CAP[k]+'" loading="lazy" src="'+PH[k].src+'" data-raw="'+PH[k].raw+'" onerror="imgFail(this)"></div>';
+  }).join('');
+}
+function dotsHTML(n){var s='';for(var i=0;i<n;i++)s+='<i'+(i?'':' class="on"')+'></i>';return s}
+function wireCar(root){
+  $$('.car',root).forEach(function(c){
+    c.addEventListener('scroll',function(){
+      var i=Math.round(c.scrollLeft/c.clientWidth), box=c.parentNode;
+      $$('.dots i',box).forEach(function(d,j){d.classList.toggle('on',j===i)});
+      var ct=$('.count',box);if(ct)ct.textContent=(i+1)+' / '+c.children.length;
+    },{passive:true});
+  });
+}
+function availText(p){var n=AVAILABLE[p.id];return n>0?n+(n>1?' homes':' home')+' available':'Waitlist open'}
+
+/* ============ Explore ============ */
+var CATS=[['','home','All homes'],['b1','bed','1 bedroom'],['b2','bed','2 bedrooms'],['b3','bed','3 bedrooms'],['low','bolt','Lowest rent'],['big','area','Most space']];
+var cat='';
+function renderCats(){
+  $('#cats').innerHTML=CATS.map(function(c){return '<button class="cat" role="tab" data-c="'+c[0]+'" aria-selected="'+(cat===c[0])+'">'+ic(c[1])+c[2]+'</button>'}).join('');
+}
+$('#cats').addEventListener('click',function(e){var b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;
+  if(cat[0]==='b'){F.beds=+cat[1];sort=''}else{F.beds=0;sort=cat}
+  renderCats();renderList();syncSearch();});
+function matches(){
+  var a=PLANS.filter(function(p){return (!F.beds||p.beds===F.beds)&&p.rent<=F.max});
+  if(sort==='low')a.sort(function(x,y){return x.rent-y.rent});
+  if(sort==='big')a.sort(function(x,y){return y.sqft-x.sqft});
+  return a;
+}
+function cardHTML(p,small){
+  var on=saved.indexOf(p.id)>-1;
+  return '<div class="card" data-id="'+p.id+'"><div class="media"><div class="car">'+(small?slides(p).split('</div><div class="sl')[0]+'</div>':slides(p))+'</div>'+
+    (small?'':'<span class="badge">All bills included</span><div class="dots">'+dotsHTML(p.shots.length)+'</div>')+
+    '<button class="heart'+(on?' on':'')+'" data-heart="'+p.id+'" aria-label="'+(on?'Remove '+p.name+' from wishlist':'Save '+p.name)+'" aria-pressed="'+on+'">'+ic('heart')+'</button></div>'+
+    '<div class="meta"><div class="r1"><span>'+p.name+'</span>'+(small?'':'<span style="font-weight:400">Plan '+p.letter+'</span>')+'</div>'+
+    '<span class="mut">'+spec(p)+'</span>'+(small?'':'<span class="mut">'+p.homes+' homes · '+availText(p)+'</span>')+
+    '<span class="pr"><b>'+money(p.rent)+'</b> month</span></div></div>';
+}
+function renderList(){
+  var a=matches(), el=$('#list');
+  el.innerHTML=a.length?a.map(function(p){return cardHTML(p)}).join(''):
+    '<div class="empty" style="padding:30px 0"><h3>No exact matches</h3><p class="mut">Try a different number of bedrooms or a higher budget.</p><button class="btn" id="resetF">Remove all filters</button></div>';
+  wireCar(el);
+  var r=$('#resetF');if(r)r.onclick=function(){resetFilters();};
+  var parts=[];if(F.beds)parts.push(F.beds+(F.beds>1?' beds':' bed'));if(F.max<1700)parts.push('Up to '+money(F.max));if(F.date)parts.push(fmtDate(F.date));
+  var who=F.ad+F.ch;if(who>1||F.pets)parts.push(who+' resident'+(who>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):''));
+  $('#pillTx').innerHTML=parts.length?'Homes at The New Horizon<small>'+parts.join(' · ')+'</small>':'Start your search';
+}
+function resetFilters(){F={beds:0,max:1700,date:'',ad:1,ch:0,pets:0};sort='';cat='';renderCats();renderList();syncSearch()}
+function fmtDate(s){var d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function tileRow(el,a){el.innerHTML=a.map(function(x){return '<div class="tile">'+ic(x[0])+'<span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></div>'}).join('')}
+
+document.addEventListener('click',function(e){
+  var h=e.target.closest('[data-heart]');
+  if(h){e.stopPropagation();toggleSave(h.dataset.heart);return}
+  var b=e.target.closest('[data-back]');if(b){history.back();return}
+  var c=e.target.closest('.card');if(c&&c.dataset.id){openDetail(c.dataset.id)}
+});
+function toggleSave(id){
+  var i=saved.indexOf(id), p=plan(id);
+  if(i>-1){saved.splice(i,1);toast('Removed from wishlist')}else{saved.push(id);toast('Saved '+p.name+' to your wishlist')}
+  store.set('nh_saved',saved);renderList();renderSaved();
+  if(cur===id)$('#dHeart').classList.toggle('on',saved.indexOf(id)>-1);
+}
+
+/* ============ Tabs & overlays ============ */
+var TABS=[['explore','search','Explore'],['saved','heart','Wishlists'],['tours','cal','Tours'],['inbox','chat','Messages'],['profile','user','Profile']];
+function renderTabs(t){$('#tabs').innerHTML=TABS.map(function(x){return '<button class="tab" role="tab" data-t="'+x[0]+'" aria-selected="'+(x[0]===t)+'">'+ic(x[1])+x[2]+'</button>'}).join('')}
+function go(t){$$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+t)});renderTabs(t);window.scrollTo(0,0)}
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)go(b.dataset.t)});
+var stack=[];
+function show(id){var el=$('#'+id);el.style.zIndex=(el.classList.contains('sheet')?40:20)+stack.length;el.classList.add('on');el.setAttribute('aria-hidden','false');stack.push(id);history.pushState({d:stack.length},'');document.body.style.overflow='hidden'}
+window.addEventListener('popstate',function(e){var to=(e.state&&e.state.d)||0;if(to>stack.length){history.go(stack.length-to);return}
+  while(stack.length>to){var id=stack.pop(),el=$('#'+id);el.classList.remove('on');el.setAttribute('aria-hidden','true');if(id==='detail')cur=null}
+  if(!stack.length)document.body.style.overflow=''});
+function closeAll(){var n=stack.length;if(n)history.go(-n)}
+
+/* ============ Detail ============ */
+var cur=null;
+function rows(a){return '<div class="al">'+a.map(function(x){return '<div>'+ic(x[0])+'<span>'+x[1]+(x[2]?'<br><small class="mut">'+x[2]+'</small>':'')+'</span></div>'}).join('')+'</div>'}
+function openDetail(id){
+  var p=plan(id);cur=id;
+  var beds='';for(var i=1;i<=p.beds;i++)beds+='<div class="sleep">'+ic('bed')+'<b>Bedroom'+(p.beds>1?' '+i:'')+'</b><small>'+p.rooms.filter(function(r){return r[1]==='bed'})[i-1].slice(4).join(' × ')+' ft, illustrative</small></div>';
+  var t=TOURS[id];
+  $('#dScroll').innerHTML=
+   '<div class="dhero"><div class="car">'+slides(p)+'</div><span class="count">1 / '+p.shots.length+'</span></div>'+
+   '<div class="db"><h1>'+p.name+' at The New Horizon</h1><p style="margin-top:6px">'+spec(p)+'</p><p class="mut">Plan '+p.letter+' · San Antonio, Texas</p>'+
+   '<div class="stats"><div><b>'+p.beds+'</b>'+(p.beds>1?'bedrooms':'bedroom')+'</div><div><b>'+p.baths+'</b>'+(p.baths>1?'baths':'bath')+'</div><div><b>'+p.sqft.toLocaleString('en-US')+'</b>sq ft</div><div><b>'+p.homes+'</b>homes</div></div>'+
+   '<div class="blk"><div class="hl">'+ic('bolt')+'<div><b>All bills included</b><span>Internet and cable come with the home. Covered utilities are confirmed at leasing.</span></div></div>'+
+     '<div class="hl">'+ic('paw')+'<div><b>Pets welcome upon approval</b><span>Up to two dogs and two cats. Breed restrictions apply.</span></div></div>'+
+     '<div class="hl">'+ic('lock')+'<div><b>Gated community</b><span>Entry details are given at move-in.</span></div></div></div>'+
+   '<div class="blk"><p>'+p.name+' is a '+p.beds+'-bedroom, '+p.baths+'-bath home with '+p.sqft.toLocaleString('en-US')+' square feet, central air and heat, ceiling fans, tile floors and an all-electric kitchen with a refrigerator and dishwasher. You\'ll find it in Building'+(p.bldgs.length>1?'s ':' ')+p.bldgs.join(', ').replace(/, (\d+)$/,' and $1')+'.</p></div>'+
+   '<div class="blk"><h2>Where you\'ll sleep</h2><div class="hs" style="margin:0 -20px">'+beds+'</div></div>'+
+   '<div class="blk"><h2>What this home offers</h2>'+rows(APT.slice(0,5))+'<button class="btn w" style="margin-top:20px" id="allAmen">Show all '+(APT.length+COMMUNITY.length)+' amenities</button></div>'+
+   '<div class="blk"><h2>Take a virtual tour</h2><div class="tour">'+(t?'<iframe allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" title="'+p.name+' virtual tour" src="https://my.matterport.com/show/?m='+encodeURIComponent(t)+'&play=1"></iframe>':'<div><b style="font-size:17px">3D walkthrough coming soon</b><br><span style="opacity:.8;font-size:13px">Tour '+p.name+' in person in the meantime.</span></div>')+'</div></div>'+
+   '<div class="blk"><h2>Where you\'ll be</h2><p class="mut" style="margin-bottom:12px">'+ADDRESS+'</p><div class="mapbox"><iframe loading="lazy" title="Map of The New Horizon" src="https://www.google.com/maps?q='+encodeURIComponent(ADDRESS)+'&output=embed"></iframe></div><p style="margin-top:12px">About 15 minutes from downtown, near the San Antonio Botanical Garden, Fort Sam Houston and Alamo Heights shopping and dining.</p></div>'+
+   '<div class="blk"><h2>Move-in ready</h2><p class="mut" style="margin-bottom:14px">Every home goes through a 49-point inspection before you get the keys, including:</p>'+rows(CHECKS.map(function(c){return ['check',c,'']}))+'</div>'+
+   '<div class="blk"><h2>Meet your leasing team</h2><div style="display:flex;gap:14px;align-items:center"><span class="av">'+ic('home')+'</span><div><b>The New Horizon leasing office</b><br><span class="mut">Managed by Oak Leaf Management</span></div></div><p style="margin:14px 0">Mon to Fri 8 AM to 6 PM · Sat 10 AM to 4 PM · Closed Sun</p><div style="display:flex;gap:10px"><a class="btn" style="flex:1" href="'+TEL+'">Call</a><button class="btn" style="flex:1" id="dMsg">Message</button></div></div>'+
+   '<div class="blk"><h2>Things to know</h2><div class="kv"><div><b>Applying</b><span class="mut">Each adult 18+ completes a separate application online.</span></div><div><b>Pets</b><span class="mut">Welcome upon approval. A restricted breed list applies, so call first.</span></div><div><b>Rent</b><span class="mut">'+money(p.rent)+' a month as listed on December 6, 2026. Confirm today\'s rate with the office.</span></div></div><a class="btn w" style="margin-top:18px" href="'+APPLY+'" target="_blank" rel="noopener">Apply online</a></div></div>';
+  $('#dBar').innerHTML='<div class="p"><b>'+money(p.rent)+'</b> month<small>'+availText(p)+' · All bills included</small></div><button class="btn pri" id="dBook">Request tour</button>';
+  $('#dHeart').classList.toggle('on',saved.indexOf(id)>-1);
+  $('#dScroll').scrollTop=0;$('#dtop').classList.remove('solid');
+  wireCar($('#dScroll'));
+  $('#allAmen').onclick=function(){show('amen')};
+  $('#dBook').onclick=function(){openBook(id,'tour')};
+  $('#dMsg').onclick=openChat;
+  if(stack.indexOf('detail')<0)show('detail');
+}
+$('#dScroll').addEventListener('scroll',function(){$('#dtop').classList.toggle('solid',this.scrollTop>this.clientWidth*.75-60)},{passive:true});
+$('#dHeart').onclick=function(){if(cur)toggleSave(cur)};
+$('#dShare').onclick=function(){var p=plan(cur),d={title:p.name+' at The New Horizon',text:p.name+': '+spec(p)+', '+money(p.rent)+' a month.',url:location.href.split('#')[0]+'#'+p.id};
+  if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){toast('Link copied')})}else toast(d.url)};
+$('#amenAll').innerHTML='<h1 style="margin-bottom:6px">What this home offers</h1><div class="blk"><h2>In your home</h2>'+rows(APT)+'</div><div class="blk"><h2>In the community</h2>'+rows(COMMUNITY)+'</div>';
+
+/* ============ Search sheet ============ */
+$('#openSearch').onclick=function(){syncSearch();show('search')};
+$('#accs').addEventListener('click',function(e){var a=e.target.closest('.acc>button');if(!a)return;$$('.acc').forEach(function(x){x.classList.toggle('open',x===a.parentNode)})});
+function syncSearch(){
+  $('#oBeds').innerHTML=[[0,'Any'],[1,'1 bedroom'],[2,'2 bedrooms'],[3,'3 bedrooms']].map(function(o){return '<button class="chip" data-b="'+o[0]+'" aria-pressed="'+(F.beds===o[0])+'">'+o[1]+'</button>'}).join('');
+  $('#sBeds').textContent=F.beds?F.beds+(F.beds>1?' bedrooms':' bedroom'):'Any';
+  $('#rent').value=F.max;$('#rentLab').textContent=F.max>=1700?'Any rent':'Up to '+money(F.max)+' a month';$('#sRent').textContent=F.max>=1700?'Any':'Up to '+money(F.max);
+  $('#when').value=F.date;$('#when').min=new Date().toISOString().slice(0,10);$('#sWhen').textContent=F.date?fmtDate(F.date):'Add date';
+  var S=[['ad','Adults','Ages 18 or above',1],['ch','Children','Ages 0 to 17',0],['pets','Pets','Up to 2 dogs and 2 cats, upon approval',0]];
+  $('#steps').innerHTML=S.map(function(s){var max=s[0]==='pets'?4:8;return '<div class="step"><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span><span class="c"><button data-s="'+s[0]+'" data-d="-1" aria-label="Fewer '+s[1].toLowerCase()+'"'+(F[s[0]]<=s[3]?' disabled':'')+'>−</button><span>'+F[s[0]]+'</span><button data-s="'+s[0]+'" data-d="1" aria-label="More '+s[1].toLowerCase()+'"'+(F[s[0]]>=max?' disabled':'')+'>+</button></span></div>'}).join('');
+  var n=F.ad+F.ch;$('#sWho').textContent=(n>1||F.pets)?n+' resident'+(n>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):''):'Add residents';
+}
+$('#oBeds').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;F.beds=+b.dataset.b;syncSearch()});
+$('#rent').addEventListener('input',function(){F.max=+this.value;$('#rentLab').textContent=F.max>=1700?'Any rent':'Up to '+money(F.max)+' a month';$('#sRent').textContent=F.max>=1700?'Any':'Up to '+money(F.max)});
+$('#when').addEventListener('change',function(){F.date=this.value;syncSearch()});
+$('#steps').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;F[b.dataset.s]+=+b.dataset.d;syncSearch()});
+$('#clearAll').onclick=function(){F={beds:0,max:1700,date:'',ad:1,ch:0,pets:0};syncSearch()};
+$('#doSearch').onclick=function(){sort='';cat=F.beds?'b'+F.beds:'';renderCats();renderList();history.back();go('explore')};
+
+/* ============ Map ============ */
+function bldPlan(n){return PLANS.filter(function(p){return p.bldgs.indexOf(n)>-1})[0]}
+$('#openMap').onclick=function(){
+  var ok=matches().map(function(p){return p.id}), s='<svg class="g" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8h100" stroke="#fff" stroke-width="5"/><path d="M6 0v100" stroke="#fff" stroke-width="4"/><path d="M6 44h90M52 8v84M6 82h90" stroke="#f1f1ee" stroke-width="2.4" fill="none"/><ellipse cx="47" cy="43" rx="5" ry="2.6" fill="#8fd0e8"/><ellipse cx="62" cy="65" rx="5" ry="2.6" fill="#8fd0e8"/><rect x="28" y="59" width="7" height="4" rx="1" fill="#f0c98a"/>'+Object.keys(BLD).map(function(n){var on=ok.indexOf(bldPlan(+n).id)>-1;return '<rect x="'+(BLD[n][0]-7)+'" y="'+(BLD[n][1]-1)+'" width="14" height="5.5" rx=".8" fill="'+(on?'#f6efe6':'#e6ebe2')+'" stroke="'+(on?'#b9a58d':'#cfd8cb')+'" stroke-width=".3"/>'}).join('')+'</svg><span class="mnote">Schematic community map, not to scale</span>';
+  Object.keys(BLD).forEach(function(n){var p=bldPlan(+n);if(ok.indexOf(p.id)<0)return;s+='<button class="pp" data-n="'+n+'" data-id="'+p.id+'" style="left:'+BLD[n][0]+'%;top:'+(BLD[n][1]+1.7)+'%" aria-label="Building '+n+', '+p.name+', '+money(p.rent)+' a month">'+money(p.rent)+'</button>'});
+  $('#site').innerHTML=s+'<div id="mcard"></div>';show('mapv');
+};
+$('#site').addEventListener('click',function(e){
+  var b=e.target.closest('.pp');
+  if(b){$$('.pp').forEach(function(x){x.classList.toggle('on',x===b)});var p=plan(b.dataset.id);
+    $('#mcard').innerHTML='<button class="mcard" data-open="'+p.id+'"><span class="th">'+planSVG(p)+'</span><span class="tx"><b>'+p.name+' · Building '+b.dataset.n+'</b><span class="mut">'+spec(p)+'</span><span class="mut">'+availText(p)+'</span><span><b>'+money(p.rent)+'</b> month</span></span></button>';return}
+  var c=e.target.closest('[data-open]');if(c){openDetail(c.dataset.open);return}
+  $('#mcard').innerHTML='';$$('.pp').forEach(function(x){x.classList.remove('on')});
+});
+
+/* ============ Tour / waitlist request ============ */
+var B={};
+function openBook(id,mode){B={id:id,mode:mode,day:'',time:'',done:false};renderBook();show('book')}
+function slots(d){var sat=new Date(d+'T12:00:00').getDay()===6,a=[],h;for(h=sat?10:9;h<=(sat?15:17);h++)a.push((h>12?h-12:h)+':00 '+(h<12?'AM':'PM'));return a}
+function renderBook(){
+  var p=plan(B.id), body=$('#bookBody'), bar=$('#bookBar');
+  $('#bookTitle').textContent=B.done?'':(B.mode==='tour'?'Request a tour':'Join the waitlist');
+  if(B.done){
+    body.innerHTML='<div class="done"><span class="ok">'+ic('check','width:30px;height:30px;stroke-width:2.6')+'</span><h1 style="font-size:24px">'+(B.mode==='tour'?'Tour request saved':'Waitlist request saved')+'</h1><p>'+p.name+(B.mode==='tour'?' · '+fmtDate(B.day)+' at '+B.time:'')+'</p><div class="notice" style="text-align:left">This request is stored on your phone and has not been sent to the leasing office yet. Call '+PHONE+' to confirm it.</div><a class="btn pri w" href="'+TEL+'">Call to confirm</a><button class="btn w" id="seeTours">View my requests</button></div>';
+    bar.style.display='none';$('#seeTours').onclick=function(){closeAll();setTimeout(function(){go('tours')},60)};return;
+  }
+  bar.style.display='';
+  var days='',d=new Date(),n=0;
+  while(n<14){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    days+='<button class="day'+(B.day===k?' on':'')+'" data-day="'+k+'">'+d.toLocaleDateString('en-US',{weekday:'short'})+'<b>'+d.getDate()+'</b>'+d.toLocaleDateString('en-US',{month:'short'})+'</button>';n++}
+  var who=F.ad+F.ch;
+  body.innerHTML='<div class="seg" role="tablist"><button role="tab" data-mode="tour" aria-selected="'+(B.mode==='tour')+'">Schedule a tour</button><button role="tab" data-mode="wait" aria-selected="'+(B.mode==='wait')+'">Join the waitlist</button></div>'+
+   '<div class="db"><div class="sum"><span class="th">'+planSVG(p)+'</span><div><b>'+p.name+'</b><br><span class="mut">'+spec(p)+'</span><br><span>'+money(p.rent)+' month</span></div></div>'+
+   (B.mode==='tour'?
+     '<div class="blk"><h2>Pick a day</h2><div class="days">'+days+'</div></div>'+
+     '<div class="blk"><h2>Pick a time</h2>'+(B.day?'<div class="opts">'+slots(B.day).map(function(t){return '<button class="chip" data-time="'+t+'" aria-pressed="'+(B.time===t)+'">'+t+'</button>'}).join('')+'</div>':'<p class="mut">Choose a day to see tour times.</p>')+'</div>'
+    :'<div class="blk"><h2>When would you like to move in?</h2><input type="date" id="bWhen" value="'+esc(B.day||F.date)+'" min="'+new Date().toISOString().slice(0,10)+'" aria-label="Preferred move-in date"><p class="mut" style="margin-top:10px;font-size:13px">No '+p.name+' homes are listed as open today. The office can tell you what\'s coming up.</p></div>')+
+   '<div class="blk"><h2>Your details</h2><label class="f" style="margin-top:0">Full name<input type="text" id="bName" autocomplete="name" value="'+esc(B.name||'')+'"></label><label class="f">Phone number<input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" value="'+esc(B.phone||'')+'"></label><p class="mut" style="margin-top:12px;font-size:13px">'+who+' resident'+(who>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):'')+', from your search.</p></div></div>';
+  bar.innerHTML='<div class="p"><b>'+(B.mode==='tour'?(B.day&&B.time?fmtDate(B.day)+', '+B.time:'Tour'):'Waitlist')+'</b><small>'+p.name+'</small></div><button class="btn pri" id="bGo">'+(B.mode==='tour'?'Request tour':'Join waitlist')+'</button>';
+  $('#bGo').onclick=submitBook;
+}
+function keep(){var n=$('#bName'),p=$('#bPhone'),w=$('#bWhen');if(n)B.name=n.value;if(p)B.phone=p.value;if(w)B.day=w.value}
+$('#bookBody').addEventListener('click',function(e){
+  var m=e.target.closest('[data-mode]'),d=e.target.closest('[data-day]'),t=e.target.closest('[data-time]');
+  if(!m&&!d&&!t)return;keep();
+  if(m){B.mode=m.dataset.mode;B.day='';B.time=''}
+  if(d){B.day=d.dataset.day;B.time=''}
+  if(t)B.time=t.dataset.time;
+  var st=$('#bookBody').scrollTop, dl=$('.days')?$('.days').scrollLeft:0;renderBook();$('#bookBody').scrollTop=st;if($('.days'))$('.days').scrollLeft=dl;
+});
+function submitBook(){
+  keep();
+  if(B.mode==='tour'&&!(B.day&&B.time)){toast('Pick a day and a time');return}
+  if(B.mode==='wait'&&!B.day){toast('Add a move-in date');return}
+  if(!(B.name||'').trim()){toast('Add your name');$('#bName').focus();return}
+  if((B.phone||'').replace(/\D/g,'').length<10){toast('Add a 10-digit phone number');$('#bPhone').focus();return}
+  requests.unshift({id:B.id,mode:B.mode,day:B.day,time:B.time,name:B.name.trim(),phone:B.phone.trim(),at:Date.now()});
+  store.set('nh_requests',requests);B.done=true;renderBook();renderTours();
+}
+
+/* ============ Saved, tours, chat, profile ============ */
+function renderSaved(){
+  var a=saved.map(plan).filter(Boolean);
+  $('#saved').innerHTML=a.length?'<div class="grid2">'+a.map(function(p){return cardHTML(p,true)}).join('')+'</div>':
+   '<div class="empty"><h3>Create your first wishlist</h3><p class="mut">As you explore, tap the heart on any floor plan to save it here.</p><div><button class="btn dark" data-go="explore">Start exploring</button></div></div>';
+}
+function renderTours(){
+  $('#tours').innerHTML=requests.length?requests.map(function(r,i){var p=plan(r.id);if(!p)return '';
+    return '<div class="trip"><span class="st">'+(r.mode==='tour'?'TOUR REQUEST':'WAITLIST')+' · NOT YET CONFIRMED</span><b>'+p.name+'</b><span>'+(r.mode==='tour'?new Date(r.day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+r.time:'Move-in around '+fmtDate(r.day))+'</span><span class="mut">'+esc(r.name)+' · '+esc(r.phone)+'</span><span class="mut" style="font-size:13px">Saved on this phone only. Call the office to confirm.</span><div class="row"><a class="btn pri" href="'+TEL+'">Call to confirm</a><button class="btn" data-cancel="'+i+'">Cancel</button></div></div>'}).join(''):
+   '<div class="empty"><h3>No tours booked... yet!</h3><p class="mut">Pick a floor plan and request a time to walk through it with the leasing team.</p><div><button class="btn dark" data-go="explore">Find a home</button></div></div>';
+}
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  var c=e.target.closest('[data-cancel]');if(c){requests.splice(+c.dataset.cancel,1);store.set('nh_requests',requests);renderTours();toast('Request removed')}
+});
+function say(t,me){var d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;$('#msgs').appendChild(d);d.scrollIntoView({block:'end'})}
+function openChat(){if(!$('#msgs').children.length)say('Hi! Tap a topic below for a quick answer. For anything else, call us at '+PHONE+'.');show('chat')}
+$('#openChat').onclick=openChat;
+$('#qs').innerHTML=FAQ.map(function(f,i){return '<button class="chip" data-q="'+i+'">'+f[0]+'</button>'}).join('');
+$('#qs').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var f=FAQ[+b.dataset.q];say(f[0],true);setTimeout(function(){say(f[1])},350)});
+function openNow(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'})),w=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+  var o=w>=1&&w<=5?h>=8&&h<18:w===6?h>=10&&h<16:false;return (o?'Open now':'Closed now')+' · Mon to Fri 8 AM to 6 PM, Sat 10 AM to 4 PM'}
+$('#openNow').textContent=openNow();
+$('#hoursRow').onclick=function(){toast(openNow().split(' · ')[0]+'. Closed Sundays.')};
+$('#clearData').onclick=function(){saved=[];requests=[];store.set('nh_saved',saved);store.set('nh_requests',requests);renderList();renderSaved();renderTours();toast('Saved homes and requests cleared')};
+
+/* ============ Boot ============ */
+renderCats();renderList();renderTabs('explore');renderSaved();renderTours();
+tileRow($('#life'),COMMUNITY.slice(0,8));tileRow($('#near'),NEAR);
+if(location.hash&&plan(location.hash.slice(1))){var h=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);openDetail(h)}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
