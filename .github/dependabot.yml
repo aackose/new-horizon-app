@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # The 3D scene is written against three r128. Upgrade it deliberately, with visual testing.
+      - dependency-name: three
+      - dependency-name: "@types/three"
+    groups:
+      next-and-react:
+        patterns: ["next", "react", "react-dom", "eslint-config-next", "@types/react*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
