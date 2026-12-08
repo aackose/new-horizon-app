@@ -11,11 +11,11 @@ import { loadUnits } from "@/lib/server";
 
 export const revalidate = 300;
 
-export const metadata = pageMeta({
-  title: "Apartments for Rent in San Antonio, TX",
-  description: SITE.description,
-  path: "/",
-});
+// The root page shares a segment with the layout, so the title template does not apply to it.
+export const metadata = {
+  ...pageMeta({ title: "Apartments for Rent in San Antonio, TX", description: SITE.description, path: "/" }),
+  title: { absolute: `${SITE.name} | Apartments for Rent in San Antonio, TX` },
+};
 
 export default async function HomePage() {
   const { units, now } = await loadUnits();

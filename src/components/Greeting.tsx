@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** A greeting that matches the visitor's local time of day. */
+const subscribe = () => () => {};
+
+function greeting(): string {
+  const hour = new Date().getHours();
+  return hour < 5 ? "Hello, night owl" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+}
+
+/** A greeting that matches the visitor's local time of day. The server renders a neutral one. */
 export function Greeting() {
-  const [part, setPart] = useState("Hello");
-  useEffect(() => {
-    const hour = new Date().getHours();
-    setPart(hour < 5 ? "Hello, night owl" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening");
-  }, []);
+  const part = useSyncExternalStore(subscribe, greeting, () => "Hello");
   return <>{part}. Welcome home.</>;
 }

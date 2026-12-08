@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { ACCESS_NEEDS } from "@/data/content";
 import { PLANS, planBySlug } from "@/data/plans";
 import { SITE } from "@/data/site";
@@ -54,8 +54,8 @@ export function VisitForm() {
   const unitParam = Number(params.get("unit"));
   const unit = Number.isInteger(unitParam) && unitParam >= 1 && unitParam <= 204 ? unitParam : undefined;
   const plan = planBySlug(planSlug) ?? PLANS[0];
-  const days = useMemo(() => upcomingDays(14), []);
-  const today = useMemo(() => isoDay(new Date()), []);
+  const [days] = useState(() => upcomingDays(14));
+  const [today] = useState(() => isoDay(new Date()));
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();

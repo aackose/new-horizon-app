@@ -67,7 +67,7 @@ export default async function PlanPage({ params }: Props) {
       </nav>
       <div className="dgrid">
         <div className="stack">
-          <div style={{ position: "relative" }}>
+          <div className="o1" style={{ position: "relative" }}>
             <div className="shots" tabIndex={0} aria-label={`${plan.name} photos. Swipe or scroll sideways for more.`}>
               {plan.photos.map((photo, i) => (
                 <figure key={photo.path}>
@@ -110,7 +110,7 @@ export default async function PlanPage({ params }: Props) {
         </div>
 
         <div className="stack side">
-          <header className="dh">
+          <header className="dh o2">
             <h1>{plan.name}</h1>
             <p style={{ opacity: 0.78 }}>Plan {plan.letter} · {buildings.length > 1 ? "Buildings" : "Building"} {buildings.join(", ")}</p>
             <div className="g4">
@@ -122,7 +122,7 @@ export default async function PlanPage({ params }: Props) {
             <p style={{ marginTop: 14, opacity: 0.9 }}>{plan.summary}</p>
           </header>
 
-          <section className="card" aria-labelledby="open-title">
+          <section className="card o3" aria-labelledby="open-title">
             <h2 id="open-title">Open homes</h2>
             {open.length ? (
               <>
@@ -145,7 +145,7 @@ export default async function PlanPage({ params }: Props) {
             )}
           </section>
 
-          <section className="card" aria-labelledby="cost-title">
+          <section className="card o4" aria-labelledby="cost-title">
             <h2 id="cost-title">Monthly cost</h2>
             <div className="cost">
               <div><span>List rent</span><b>{money(plan.rent)}</b></div>

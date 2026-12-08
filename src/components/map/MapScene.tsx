@@ -24,7 +24,7 @@ export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFa
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<SceneApi | null>(null);
   const latest = useRef({ state, onPickUnit, onPickBuilding, onFail });
-  const [ready, setReady] = useState(false);
+  const [readyFor, setReadyFor] = useState<string | null>(null);
 
   useEffect(() => {
     latest.current = { state, onPickUnit, onPickBuilding, onFail };
@@ -37,12 +37,12 @@ export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFa
 
   // Rebuild only when the availability itself changes.
   const signature = units.map((u) => `${u.number}${u.status[0]}${u.expected ?? ""}`).join("|");
+  const ready = readyFor === signature;
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
     let cancelled = false;
-    setReady(false);
     import("./scene")
       .then(({ createScene }) => {
         if (cancelled) return;
@@ -54,7 +54,7 @@ export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFa
           onPickBuilding: (b) => latest.current.onPickBuilding(b),
         });
         api.current.update(latest.current.state);
-        setReady(true);
+        setReadyFor(signature);
       })
       .catch((error: unknown) => {
         console.error("[map] 3D model failed to start:", error);

@@ -36,8 +36,6 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "media.apts247.info", pathname: "/29/**" }],
   },
-  // Linting runs in CI (npm run lint) rather than inside the production build.
-  eslint: { ignoreDuringBuilds: true },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
