@@ -3,8 +3,8 @@ import { EXTRA_MONTHLY } from "@/data/site";
 import { money, plural } from "@/lib/format";
 import type { Plan, Unit } from "@/lib/types";
 import { openForPlan } from "@/lib/units";
-import { GalleryImage } from "./GalleryImage";
 import { Icon } from "./Icon";
+import { PhotoCarousel } from "./PhotoCarousel";
 import { SaveButton } from "./SaveButton";
 
 export function AvailabilityTags({ plan, units }: { plan: Plan; units: readonly Unit[] }) {
@@ -21,14 +21,14 @@ export function AvailabilityTags({ plan, units }: { plan: Plan; units: readonly 
 }
 
 export function PlanCard({ plan, units, priority = false }: { plan: Plan; units: readonly Unit[]; priority?: boolean }) {
-  const photo = plan.photos[0];
   return (
     <article className="pc">
-      <Link href={`/floor-plans/${plan.slug}`} className="pc-link">
-        <div className="media">
-          <GalleryImage path={photo.path} alt={`${photo.caption}, ${plan.name}`} sizes="(min-width: 900px) 280px, 100vw" priority={priority} />
-          <h3 className="nm">{plan.name}</h3>
-        </div>
+      <div className="media">
+        <PhotoCarousel photos={plan.photos} subject={plan.name} sizes="(min-width: 900px) 280px, 100vw" priority={priority} />
+        <h3 className="nm">{plan.name}</h3>
+      </div>
+      <SaveButton slug={plan.slug} name={plan.name} />
+      <Link href={`/floor-plans/${plan.slug}`} className="pc-link" aria-label={`${plan.name}: ${plural(plan.beds, "bed")}, ${plural(plan.baths, "bath")}, ${money(plan.rent)} a month. View floor plan`}>
         <div className="body">
           <p className="facts">
             <span><Icon name="bed" size={17} />{plural(plan.beds, "bed")}</span>
@@ -39,9 +39,9 @@ export function PlanCard({ plan, units, priority = false }: { plan: Plan; units:
             <p className="price"><b>{money(plan.rent)}</b> /mo<small>Rent · about {money(plan.rent + EXTRA_MONTHLY)} all in</small></p>
             <p className="tags"><AvailabilityTags plan={plan} units={units} /></p>
           </div>
+          <span className="link">View floor plan<Icon name="arrow" size={18} /></span>
         </div>
       </Link>
-      <SaveButton slug={plan.slug} name={plan.name} />
     </article>
   );
 }

@@ -18,7 +18,7 @@ export default function ManagementLoginPage() {
           <span className="ic"><Icon name="building" size={26} /></span>
           <h2>Staff sign-in is coming soon</h2>
           <p className="mut">This is where {SITE.manager} staff will update availability and review visit requests once sign-in is connected.</p>
-          <Link className="btn ol" href="/">Back to the site</Link>
+          <Link className="btn ol" href="/"><Icon name="home" size={18} />Back to the site</Link>
         </div>
       </div>
     </div>

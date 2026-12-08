@@ -3,6 +3,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/data/site";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { NewTab } from "@/components/NewTab";
 
 export const metadata = pageMeta({
   title: "Help and Contact",
@@ -39,16 +40,16 @@ export default function HelpPage() {
           <div className="hl"><Icon name="cal" /><div><b>Office hours</b><span>Monday to Friday, 8 AM to 6 PM<br />Saturday, 10 AM to 4 PM<br />Closed Sunday</span></div></div>
           <div className="hl"><Icon name="pin" /><div><b>Address</b><span>{SITE.address}</span></div></div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
-            <a className="btn go f" href={SITE.phoneHref}>Call now</a>
-            <a className="btn ol f" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`} target="_blank" rel="noopener noreferrer">Directions (new tab)</a>
+            <a className="btn go f" href={SITE.phoneHref}><Icon name="phone" size={18} />Call now</a>
+            <a className="btn ol f" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={18} />Directions<NewTab /></a>
           </div>
         </section>
 
         <section className="card" aria-labelledby="residents-title">
           <h2 id="residents-title">Applicants and residents</h2>
           <ul className="pl">
-            <li><a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer"><Icon name="doc" /><span>Apply online<small>Each adult 18+ completes an application. Opens in a new tab.</small></span><Icon name="chev" className="g" /></a></li>
-            <li><a href={SITE.residentPortalUrl} target="_blank" rel="noopener noreferrer"><Icon name="key" /><span>Resident portal<small>Pay rent and request maintenance. Opens in a new tab.</small></span><Icon name="chev" className="g" /></a></li>
+            <li><a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer"><Icon name="doc" /><span>Apply online<small>Each adult 18+ completes an application.</small><span className="sr-only"> (opens in a new tab)</span></span><Icon name="external" size={18} className="g" /></a></li>
+            <li><a href={SITE.residentPortalUrl} target="_blank" rel="noopener noreferrer"><Icon name="key" /><span>Resident portal<small>Pay rent and request maintenance.</small><span className="sr-only"> (opens in a new tab)</span></span><Icon name="external" size={18} className="g" /></a></li>
             <li><Link href="/login/management"><Icon name="building" /><span>Property management<small>Staff sign-in.</small></span><Icon name="chev" className="g" /></Link></li>
           </ul>
           <p className="notice" style={{ marginTop: 12 }}><b>Specials:</b> none are listed right now. Call the office to ask what is coming up.</p>

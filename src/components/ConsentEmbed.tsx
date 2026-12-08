@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useConsent } from "@/lib/consent";
+import { NewTab } from "./NewTab";
 
 interface Props {
   src: string;
@@ -35,7 +36,7 @@ export function ConsentEmbed({ src, title, provider, what, allow, fallbackHref }
           <button type="button" className="btn" onClick={() => setOnce(true)}>Show {what}</button>
           <button type="button" className="btn ol" onClick={() => save(true)}>Always allow maps and tours</button>
         </div>
-        {fallbackHref && <p className="small"><a href={fallbackHref} target="_blank" rel="noopener noreferrer">Open in {provider} instead (new tab)</a></p>}
+        {fallbackHref && <p className="small"><a href={fallbackHref} target="_blank" rel="noopener noreferrer">Open in {provider} instead<NewTab /></a></p>}
       </div>
     </div>
   );

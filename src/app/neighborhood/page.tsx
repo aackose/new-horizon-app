@@ -34,9 +34,9 @@ export default function NeighborhoodPage() {
           />
           <p className="lab">Directions here</p>
           <div className="go3">
-            <a href={directionsTo("driving")} target="_blank" rel="noopener noreferrer" aria-label="Driving directions (opens Google Maps in a new tab)"><Icon name="car" />Drive</a>
-            <a href={directionsTo("transit")} target="_blank" rel="noopener noreferrer" aria-label="Transit directions (opens Google Maps in a new tab)"><Icon name="bus" />Transit</a>
-            <a href={directionsTo("walking")} target="_blank" rel="noopener noreferrer" aria-label="Walking directions (opens Google Maps in a new tab)"><Icon name="walk" />Walk</a>
+            <a href={directionsTo("driving")} target="_blank" rel="noopener noreferrer" aria-label="Driving directions (opens Google Maps in a new tab)"><Icon name="car" /><span className="lbl">Drive<Icon name="external" size={13} /></span></a>
+            <a href={directionsTo("transit")} target="_blank" rel="noopener noreferrer" aria-label="Transit directions (opens Google Maps in a new tab)"><Icon name="bus" /><span className="lbl">Transit<Icon name="external" size={13} /></span></a>
+            <a href={directionsTo("walking")} target="_blank" rel="noopener noreferrer" aria-label="Walking directions (opens Google Maps in a new tab)"><Icon name="walk" /><span className="lbl">Walk<Icon name="external" size={13} /></span></a>
           </div>
         </section>
 
@@ -50,7 +50,7 @@ export default function NeighborhoodPage() {
             {NEARBY.map(([name, detail, query]) => (
               <li key={name}>
                 <a href={directionsFrom(query)} target="_blank" rel="noopener noreferrer" aria-label={`Directions from ${SITE.name} to ${name} (opens Google Maps in a new tab)`}>
-                  <Icon name="pin" /><span>{name}<small>{detail}</small></span><Icon name="chev" className="g" />
+                  <Icon name="pin" /><span>{name}<small>{detail}</small></span><Icon name="external" size={18} className="g" />
                 </a>
               </li>
             ))}
@@ -73,8 +73,8 @@ export default function NeighborhoodPage() {
           <div className="hl"><Icon name="stairs" /><div><b>Ground-floor homes</b><span>Homes marked Floor 1 on the map have no stairs to climb. Floors are indicative until confirmed.</span></div></div>
           <div className="hl"><Icon name="access" /><div><b>Tell us what you need</b><span>Accessible parking, a step-free route or a change to your home: the leasing team will go through what is possible.</span></div></div>
           <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
-            <Link className="btn ol f" href="/availability?floor=1">See Floor 1 homes</Link>
-            <a className="btn ol f" href={SITE.phoneHref}>Call {SITE.phone}</a>
+            <Link className="btn ol f" href="/availability?floor=1"><Icon name="list" size={18} />See Floor 1 homes</Link>
+            <a className="btn ol f" href={SITE.phoneHref}><Icon name="phone" size={18} />Call {SITE.phone}</a>
           </div>
         </section>
       </div>

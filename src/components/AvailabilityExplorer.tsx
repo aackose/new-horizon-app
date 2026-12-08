@@ -11,6 +11,7 @@ import type { Availability, Unit } from "@/lib/types";
 import { useAvailability } from "@/lib/useAvailability";
 import { windowOf, WINDOW_LABEL } from "@/lib/units";
 import { FilterBar } from "./FilterBar";
+import { Icon } from "./Icon";
 
 const bedsOf = (u: Unit) => planByLetter(u.plan).beds;
 
@@ -54,7 +55,7 @@ export function AvailabilityExplorer({ initial, now }: { initial: Availability; 
         <div className="card">
           <p><b>No open homes match these filters.</b></p>
           <p className="mut">Clear a filter, or join the waitlist and the office will call when one comes up.</p>
-          <p style={{ marginTop: 12 }}><Link className="btn" href="/visit?mode=waitlist">Join the waitlist</Link></p>
+          <p style={{ marginTop: 12 }}><Link className="btn" href="/visit?mode=waitlist"><Icon name="list" size={18} />Join the waitlist</Link></p>
         </div>
       )}
     </div>

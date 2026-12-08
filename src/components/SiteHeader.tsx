@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
 import { HEADER_NAV } from "@/lib/seo";
+import { Icon } from "./Icon";
 import { LoginMenu } from "./LoginMenu";
 
 export function Logo() {
@@ -33,7 +34,7 @@ export function SiteHeader() {
         </nav>
         <div className="actions">
           <LoginMenu />
-          <Link href="/visit" className="btn go only-wide">Book a Visit</Link>
+          <Link href="/visit" className="btn go visit-cta"><Icon name="cal" size={18} />Book a Visit</Link>
         </div>
       </div>
     </header>

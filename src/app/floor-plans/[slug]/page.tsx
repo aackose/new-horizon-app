@@ -15,6 +15,7 @@ import { money, planSpec, plural } from "@/lib/format";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 import { loadUnits } from "@/lib/server";
 import { buildingsForPlan, homesForPlan, openForPlan, windowOf, WINDOW_LABEL } from "@/lib/units";
+import { NewTab } from "@/components/NewTab";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -166,14 +167,14 @@ export default async function PlanPage({ params }: Props) {
             <div className="stack">
               <p><b>Applying</b><br /><span className="mut">Each adult 18+ completes a separate application online. Deposits are quoted after screening.</span></p>
               <p><b>Pets</b><br /><span className="mut">Welcome upon approval, typically $25 a month. <Link href="/pets">See the pet policy</Link>.</span></p>
-              <a className="btn ol" href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online (new tab)</a>
+              <a className="btn ol" href={SITE.applyUrl} target="_blank" rel="noopener noreferrer"><Icon name="doc" />Apply online<NewTab /></a>
             </div>
           </section>
 
           <div className="sticky-cta">
             <p className="p"><b>{money(plan.rent)}</b> /mo<small>{ready ? `${ready} ready now` : open.length ? `${open.length} opening soon` : "Waitlist open"}</small></p>
             <a className="btn ol" href={SITE.phoneHref} aria-label="Call the leasing office"><Icon name="phone" /></a>
-            <Link className="btn go" href={`/visit?plan=${plan.slug}${open.length ? "" : "&mode=waitlist"}`}>{open.length ? "Book a Visit" : "Join waitlist"}</Link>
+            <Link className="btn go" href={`/visit?plan=${plan.slug}${open.length ? "" : "&mode=waitlist"}`}><Icon name={open.length ? "cal" : "list"} size={18} />{open.length ? "Book a Visit" : "Join waitlist"}</Link>
           </div>
         </div>
       </div>

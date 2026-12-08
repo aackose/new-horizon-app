@@ -117,8 +117,8 @@ export function MapExplorer({ initial, now }: { initial: Availability; now: stri
                 <p className="small">{whenText(selected, today)}</p>
                 <p><b>{money(planByLetter(selected.plan).rent)} /mo rent · about {money(planByLetter(selected.plan).rent + EXTRA_MONTHLY)} all in</b></p>
                 <div className="acts">
-                  <Link className="btn ol f" href={`/floor-plans/${planByLetter(selected.plan).slug}`}>Plan details</Link>
-                  {isOpen(selected) && <Link className="btn go f" href={`/visit?plan=${planByLetter(selected.plan).slug}&unit=${selected.number}`}>Book a Visit</Link>}
+                  <Link className="btn ol f" href={`/floor-plans/${planByLetter(selected.plan).slug}`}><Icon name="area" size={18} />Plan details</Link>
+                  {isOpen(selected) && <Link className="btn go f" href={`/visit?plan=${planByLetter(selected.plan).slug}&unit=${selected.number}`}><Icon name="cal" size={18} />Book a Visit</Link>}
                 </div>
               </>
             ) : (
