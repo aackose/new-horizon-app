@@ -28,8 +28,16 @@ export function PhotoCarousel({ photos, subject, sizes, priority = false }: Prop
       if (!el) return;
       const target = Math.max(0, Math.min(last, next));
       const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({ left: target * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
+      const left = target * el.clientWidth;
+      const start = el.scrollLeft;
+      el.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
       setIndex(target);
+      // Some browsers pause smooth scrolling (background tabs, battery saver). Make sure the photo still changes.
+      if (smooth) {
+        window.setTimeout(() => {
+          if (el.scrollLeft === start && left !== start) el.scrollTo({ left, behavior: "auto" });
+        }, 350);
+      }
     },
     [last],
   );
