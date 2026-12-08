@@ -27,9 +27,9 @@ export const PLANS: Plan[] = [
     summary: "A two-bedroom home with a full bath, a half bath for guests and an open kitchen and dining area.",
     photos: [
       { path: "2-bed-15-bath/01b.jpg", caption: "Living room, 2-bedroom home" },
-      { path: "2-bed-15-bath/02b.jpg", caption: "Kitchen" },
+      { path: "/photos/two-bedroom/kitchen-sink.jpg", caption: "Kitchen, virtually staged" },
       { path: "2-bed-15-bath/04a.jpg", caption: "Bedroom" },
-      { path: "2-bed-15-bath/04e.jpg", caption: "Bathroom" },
+      { path: "/photos/two-bedroom/bathroom.jpg", caption: "Bathroom, virtually staged" },
       { path: "amenities/012A2198.jpg", caption: "Pool" },
     ],
     rooms: [
@@ -67,7 +67,7 @@ export const PLANS: Plan[] = [
     summary: "The three-bedroom home, with two full baths and the most space in the community.",
     photos: [
       { path: "amenities/012A2274.jpg", caption: "Community buildings" },
-      { path: "2-bed-15-bath/02c.jpg", caption: "Kitchen finishes, shown in a 2-bedroom home" },
+      { path: "/photos/two-bedroom/kitchen.jpg", caption: "Kitchen finishes, shown in a 2-bedroom home, virtually staged" },
       { path: "amenities/012A2158.jpg", caption: "Pool and lawn" },
       { path: "amenities/012A2209.jpg", caption: "Playground" },
     ],
