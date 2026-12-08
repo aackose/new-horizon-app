@@ -14,7 +14,7 @@ export interface Room {
 }
 
 export interface Photo {
-  /** Path under the gallery root, e.g. "amenities/012A2158.jpg". */
+  /** Path under the gallery root, e.g. "amenities/012A2158.jpg", or a file in `public/` starting with "/". */
   path: string;
   caption: string;
 }

@@ -9,11 +9,11 @@ interface Props {
   className?: string;
 }
 
-/** A gallery photo that fills its positioned parent. */
+/** A photo that fills its positioned parent. Paths starting with "/" are files in `public/`; others are under the gallery root. */
 export function GalleryImage({ path, alt, sizes, priority = false, className }: Props) {
   return (
     <Image
-      src={`${GALLERY_ROOT}${path}`}
+      src={path.startsWith("/") ? path : `${GALLERY_ROOT}${path}`}
       alt={alt}
       fill
       sizes={sizes}

@@ -9,7 +9,8 @@ description: Add or change a floor plan, its photos, its room layout, or the bui
    redirect in `next.config.ts`), `letter`, beds, baths, sqft, rent, `summary`, `photos`, `rooms`.
 2. **Buildings** in `src/data/site.ts`: `BUILDINGS` maps each building to a plan letter and
    home count, in unit-number order. `POSITIONS` places buildings on the 3D map.
-3. **Photos** are paths under `GALLERY_ROOT`. A new image host must be added to
+3. **Photos** are paths under `GALLERY_ROOT`, or files in `public/photos/` referenced with a leading `/`
+   (export as JPEG, 1600px on the long side). Say so in the caption when a photo is virtually staged. A new image host must be added to
    `images.remotePatterns` and to `img-src` in the CSP, both in `next.config.ts`.
    Write a specific caption. Never show a photo of one plan as another without saying so in
    the caption.
