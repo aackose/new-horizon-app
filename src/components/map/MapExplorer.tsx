@@ -48,10 +48,14 @@ export function MapExplorer({ initial, now }: { initial: Availability; now: stri
   const onFail = useCallback(() => { setFailed(true); setView("list"); }, []);
 
   const shown = useMemo(() => shownUnits(units, filters, bedsOf, today), [units, filters, today]);
-  const sceneState = useMemo<SceneState>(
-    () => ({ visible: new Set(units.filter((u) => matchesFilters(u, filters, bedsOf, today)).map((u) => u.number)), building: activeBuilding ?? null, unit }),
-    [units, filters, today, activeBuilding, unit],
-  );
+  const sceneState = useMemo<SceneState>(() => {
+    const current = unit ? byNumber.get(unit) : undefined;
+    return {
+      visible: new Set(units.filter((u) => matchesFilters(u, filters, bedsOf, today)).map((u) => u.number)),
+      building: current ? current.building : building,
+      unit,
+    };
+  }, [units, filters, today, unit, building, byNumber]);
 
   const inBuilding = activeBuilding ? units.filter((u) => u.building === activeBuilding) : [];
   const openInBuilding = inBuilding.filter(isOpen);
