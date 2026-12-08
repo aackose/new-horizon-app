@@ -34,7 +34,7 @@ export function Hero({ units, now }: { units: readonly Unit[]; now: Date }) {
         <h1 id="hero-title">One of these doors is <em>yours.</em></h1>
         <p className="lede">
           {counts.now} homes at {SITE.name} are ready to move into today, and {open.length - counts.now} more are opening soon.
-          Tell us how you live and we will show you the ones that fit. Apartments for rent in San Antonio, TX.
+          Tell us your needs and we will show you the ones that fit. Apartments for rent in San Antonio, TX.
         </p>
         <div className="cta">
           <Link href="/find-my-match" className="btn go"><Icon name="spark" />Find my match</Link>
