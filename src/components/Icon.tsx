@@ -6,6 +6,7 @@ const PATHS = {
   mark: <path d="M7 4h10v16l-5-4-5 4V4z" />,
   cal: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></>,
   help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.100 1.700M12 17h.01" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 20c1.500-4 5-5.500 8-5.500s6.500 1.500 8 5.500" /></>,
   key: <><circle cx="8" cy="15" r="4" /><path d="M11 12l8-8M15.5 7.5L18 10" /></>,
   building: <path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" />,
   phone: <path d="M6 3h4l1.5 5L9 9.500a12 12 0 0 0 5.500 5.500L16 12.500l5 1.500v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" />,
