@@ -6,10 +6,12 @@ export const PLANS: Plan[] = [
     slug: "the-elm", letter: "A", name: "The Elm", beds: 1, baths: 1, sqft: 630, rent: 1090,
     summary: "A one-bedroom home with a separate living room, an all-electric kitchen and a closet off the bedroom.",
     photos: [
-      { path: "1-bed-1-bath/01a.jpg", caption: "Living room" },
-      { path: "1-bed-1-bath/04a.jpg", caption: "Bedroom" },
-      { path: "1-bed-1-bath/04g.jpg", caption: "Bathroom" },
-      { path: "1-bed-1-bath/04d.jpg", caption: "Closet" },
+      { path: "/photos/one-bedroom/living-room.jpg", caption: "Living room, virtually staged" },
+      { path: "/photos/one-bedroom/bedroom.jpg", caption: "Bedroom, virtually staged" },
+      { path: "/photos/one-bedroom/kitchen.jpg", caption: "Kitchen, virtually staged" },
+      { path: "/photos/one-bedroom/dining.jpg", caption: "Dining area, virtually staged" },
+      { path: "/photos/one-bedroom/bathroom.jpg", caption: "Bathroom vanity, virtually staged" },
+      { path: "/photos/one-bedroom/closet.jpg", caption: "Closet, virtually staged" },
       { path: "amenities/012A2136.jpg", caption: "Pool" },
     ],
     rooms: [

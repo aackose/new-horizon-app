@@ -52,12 +52,12 @@ export const GALLERY: ReadonlyArray<{ title: string; photos: Photo[] }> = [
   {
     title: "One-bedroom home",
     photos: [
-      { path: "1-bed-1-bath/01a.jpg", caption: "Living room" },
-      { path: "1-bed-1-bath/01b.jpg", caption: "Living room" },
-      { path: "1-bed-1-bath/04a.jpg", caption: "Bedroom" },
-      { path: "1-bed-1-bath/04d.jpg", caption: "Closet" },
-      { path: "1-bed-1-bath/04f.jpg", caption: "Vanity" },
-      { path: "1-bed-1-bath/04g.jpg", caption: "Bathroom" },
+      { path: "/photos/one-bedroom/living-room.jpg", caption: "Living room, virtually staged" },
+      { path: "/photos/one-bedroom/bedroom.jpg", caption: "Bedroom, virtually staged" },
+      { path: "/photos/one-bedroom/kitchen.jpg", caption: "Kitchen, virtually staged" },
+      { path: "/photos/one-bedroom/dining.jpg", caption: "Dining area, virtually staged" },
+      { path: "/photos/one-bedroom/bathroom.jpg", caption: "Bathroom vanity, virtually staged" },
+      { path: "/photos/one-bedroom/closet.jpg", caption: "Closet, virtually staged" },
     ],
   },
   {
