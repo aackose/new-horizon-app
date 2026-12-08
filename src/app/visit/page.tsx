@@ -15,7 +15,7 @@ export default function VisitPage() {
   return (
     <div className="wrap">
       <header className="page-head">
-        <h1>Book a visit</h1>
+        <h1>Book a Visit</h1>
         <p>Pick a floor plan, a day and a time. The leasing office is open {SITE.hours}.</p>
       </header>
       <div className="section cols2" style={{ paddingTop: 18, alignItems: "start" }}>
@@ -27,7 +27,7 @@ export default function VisitPage() {
           <VisitList />
         </section>
       </div>
-      <JsonLd data={breadcrumbs([["Home", "/"], ["Book a visit", "/visit"]])} />
+      <JsonLd data={breadcrumbs([["Home", "/"], ["Book a Visit", "/visit"]])} />
     </div>
   );
 }

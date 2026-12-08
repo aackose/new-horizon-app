@@ -31,7 +31,7 @@ export default function FaqPage() {
           <p>The leasing team is in {SITE.hours}.</p>
           <div className="cta">
             <a className="btn go" href={SITE.phoneHref}>Call {SITE.phone}</a>
-            <Link className="btn glass" href="/visit">Book a visit</Link>
+            <Link className="btn glass" href="/visit">Book a Visit</Link>
             <Link className="btn glass" href="/help">More help</Link>
           </div>
         </div>

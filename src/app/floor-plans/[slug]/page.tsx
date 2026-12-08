@@ -173,7 +173,7 @@ export default async function PlanPage({ params }: Props) {
           <div className="sticky-cta">
             <p className="p"><b>{money(plan.rent)}</b> /mo<small>{ready ? `${ready} ready now` : open.length ? `${open.length} opening soon` : "Waitlist open"}</small></p>
             <a className="btn ol" href={SITE.phoneHref} aria-label="Call the leasing office"><Icon name="phone" /></a>
-            <Link className="btn go" href={`/visit?plan=${plan.slug}${open.length ? "" : "&mode=waitlist"}`}>{open.length ? "Book a visit" : "Join waitlist"}</Link>
+            <Link className="btn go" href={`/visit?plan=${plan.slug}${open.length ? "" : "&mode=waitlist"}`}>{open.length ? "Book a Visit" : "Join waitlist"}</Link>
           </div>
         </div>
       </div>

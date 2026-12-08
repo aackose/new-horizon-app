@@ -52,7 +52,7 @@ export const WINDOW_LABEL: Record<MoveWindow, string> = {
 };
 
 export function whenText(u: Unit, today: Date): string {
-  if (u.status === "available") return "Ready now. Book a visit or apply.";
+  if (u.status === "available") return "Ready now. Book a Visit or apply.";
   if (u.status !== "soon") return "Not available right now.";
   if (!u.expected) return "The current resident has given notice. Leasing confirms the move-in date.";
   const days = daysUntil(u.expected, today);

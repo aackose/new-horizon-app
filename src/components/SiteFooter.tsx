@@ -29,7 +29,7 @@ export function SiteFooter() {
         <nav aria-label="Help and residents">
           <p className="ft-title">Help and residents</p>
           <ul>
-            <li><Link href="/visit">Book a visit</Link></li>
+            <li><Link href="/visit">Book a Visit</Link></li>
             <li><Link href="/brochure">E-brochure</Link></li>
             <li><Link href="/refer">Refer a friend</Link></li>
             <li><Link href="/pets">Pet policy</Link></li>

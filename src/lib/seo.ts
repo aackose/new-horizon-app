@@ -34,6 +34,16 @@ export const NAV: ReadonlyArray<readonly [string, string]> = [
   ["/help", "Help"],
 ];
 
+/** The short list shown in the header. Everything else is reachable from Help and the footer. */
+export const HEADER_NAV: ReadonlyArray<readonly [string, string]> = [
+  ["/floor-plans", "Floor plans"],
+  ["/availability", "Availability"],
+  ["/map", "3D map"],
+  ["/amenities", "Amenities"],
+  ["/neighborhood", "Neighborhood"],
+  ["/help", "Help"],
+];
+
 export const LEGAL_NAV: ReadonlyArray<readonly [string, string]> = [
   ["/disclaimer", "Disclaimer"],
   ["/accessibility", "Web Accessibility"],

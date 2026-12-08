@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
-import { NAV } from "@/lib/seo";
-import { Icon } from "./Icon";
+import { HEADER_NAV } from "@/lib/seo";
+import { LoginMenu } from "./LoginMenu";
 
 export function Logo() {
   return (
@@ -27,18 +27,13 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Main" className="nav-desktop">
-          {NAV.map(([href, label]) => (
+          {HEADER_NAV.map(([href, label]) => (
             <Link key={href} href={href}>{label}</Link>
           ))}
         </nav>
         <div className="actions">
-          <Link href="/login/resident" className="icon-btn" aria-label="Resident login" title="Resident login">
-            <Icon name="key" />
-          </Link>
-          <Link href="/login/management" className="icon-btn" aria-label="Property management login" title="Property management login">
-            <Icon name="building" />
-          </Link>
-          <Link href="/visit" className="btn go only-wide">Book a visit</Link>
+          <LoginMenu />
+          <Link href="/visit" className="btn go only-wide">Book a Visit</Link>
         </div>
       </div>
     </header>

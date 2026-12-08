@@ -38,7 +38,7 @@ export function Hero({ units, now }: { units: readonly Unit[]; now: Date }) {
         </p>
         <div className="cta">
           <Link href="/find-my-match" className="btn go"><Icon name="spark" />Find my match</Link>
-          <Link href="/map" className="btn glass"><Icon name="cube" />Fly over the community</Link>
+          <Link href="/map" className="btn glass"><Icon name="cube" />Fly over in 3D</Link>
         </div>
         <p className="beds">
           <span>I need</span>

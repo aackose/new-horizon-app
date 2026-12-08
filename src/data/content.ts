@@ -122,7 +122,7 @@ export const FAQ_GROUPS: ReadonlyArray<FaqGroup> = [
       ["Where is The New Horizon located?", `${SITE.address}. It is close to downtown San Antonio, shopping and major roads.`],
       ["What are the office hours?", "The leasing office is open Monday to Friday 8 AM to 6 PM and Saturday 10 AM to 4 PM. It is closed on Sunday."],
       ["How do I contact the leasing office?", `Call ${SITE.phone} during office hours. TTY users can dial 711. You can also request a visit on this site and the office will call you.`],
-      ["How do I book a tour?", "Use Book a visit to pick a floor plan, a day and a time, in person or virtual. The office calls to confirm."],
+      ["How do I book a tour?", "Use Book a Visit to pick a floor plan, a day and a time, in person or virtual. The office calls to confirm."],
     ],
   },
   {

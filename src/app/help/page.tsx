@@ -16,6 +16,7 @@ const TOPICS: ReadonlyArray<readonly [string, IconName, string, string]> = [
   ["/refer", "share", "Refer a friend", "Send this website to someone who is looking for a home."],
   ["/pets", "paw", "Pet policy", "What is allowed, how many pets, and breed rules."],
   ["/faq", "help", "Frequently asked questions", "Bills, applying, parking, laundry, schools and more."],
+  ["/gallery", "area", "Photo gallery", "The grounds, the pools and inside the homes."],
   ["/neighborhood", "pin", "Points of interest", "What is nearby, getting around and directions."],
   ["/availability", "list", "Available homes", "Everything open now or opening soon."],
   ["/saved", "mark", "Saved plans", "Floor plans you bookmarked on this device."],

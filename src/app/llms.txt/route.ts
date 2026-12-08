@@ -43,7 +43,7 @@ export async function GET() {
     `- [Amenities](${SITE.url}/amenities)`,
     `- [Neighborhood and getting around](${SITE.url}/neighborhood)`,
     `- [Photo gallery](${SITE.url}/gallery)`,
-    `- [Book a visit](${SITE.url}/visit): in person or virtual`,
+    `- [Book a Visit](${SITE.url}/visit): in person or virtual`,
     `- [E-brochure](${SITE.url}/brochure): printable summary of plans and amenities`,
     `- [Pet policy](${SITE.url}/pets)`,
     `- [Help and contact](${SITE.url}/help)`,
