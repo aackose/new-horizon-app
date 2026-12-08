@@ -8,8 +8,8 @@ const TABS: ReadonlyArray<readonly [string, IconName, string]> = [
   ["/", "home", "Home"],
   ["/availability", "list", "Homes"],
   ["/map", "cube", "Map"],
-  ["/saved", "mark", "Saved"],
   ["/visit", "cal", "Visit"],
+  ["/help", "help", "Help"],
 ];
 
 /** Bottom navigation for phones. Desktop uses the header links. */

@@ -6,6 +6,7 @@ import { countByWindow, sortOpen, windowOf, WINDOW_LABEL } from "@/lib/units";
 import { GalleryImage } from "./GalleryImage";
 import { Greeting } from "./Greeting";
 import { Icon } from "./Icon";
+import { MotionToggle } from "./MotionToggle";
 
 const COUNT_TILES: ReadonlyArray<readonly [MoveWindow, string, string]> = [
   ["now", "Ready now", "now"],
@@ -67,7 +68,10 @@ export function Hero({ units, now }: { units: readonly Unit[]; now: Date }) {
             </div>
           </div>
         )}
-        <a href="#floor-plans" className="scroll-cue" aria-label="Scroll to floor plans"><Icon name="down" size={26} /></a>
+        <div className="hero-foot">
+          <MotionToggle />
+          <a href="#floor-plans" className="scroll-cue" aria-label="Skip to floor plans"><Icon name="down" size={26} /></a>
+        </div>
       </div>
     </section>
   );

@@ -10,6 +10,7 @@ import { EXTRA_MONTHLY } from "@/data/site";
 import { type Filters, filtersFromParams, filtersToQuery, matchesFilters, shownUnits } from "@/lib/filters";
 import { money, planSpec } from "@/lib/format";
 import type { Availability, Unit } from "@/lib/types";
+import { useMotionPaused } from "@/lib/motion";
 import { useAvailability } from "@/lib/useAvailability";
 import { isOpen, whenText, windowOf, WINDOW_LABEL } from "@/lib/units";
 import { MapScene, type MapSceneHandle } from "./MapScene";
@@ -32,6 +33,7 @@ export function MapExplorer({ initial, now }: { initial: Availability; now: stri
   const [building, setBuilding] = useState<number | null>(null);
   const [view, setView] = useState<"3d" | "list">("3d");
   const [failed, setFailed] = useState(false);
+  const [motionPaused, setMotionPaused] = useMotionPaused();
 
   const byNumber = useMemo(() => new Map(units.map((u) => [u.number, u])), [units]);
   const selected = unit ? byNumber.get(unit) : undefined;
@@ -74,12 +76,15 @@ export function MapExplorer({ initial, now }: { initial: Availability; now: stri
       <div className="stage" style={view === "list" ? { height: "auto", minHeight: 0, background: "transparent", boxShadow: "none" } : undefined}>
         {view === "3d" && !failed && (
           <>
-            <MapScene ref={scene} units={units} today={today} state={sceneState} onPickUnit={pickUnit} onPickBuilding={pickBuilding} onFail={onFail} />
-            <p className="mnote">Schematic model. Drag to turn, pinch or scroll to zoom, tap a building.</p>
+            <MapScene ref={scene} units={units} today={today} state={sceneState} onPickUnit={pickUnit} onPickBuilding={pickBuilding} onFail={onFail} motionPaused={motionPaused} />
+            <p className="mnote">Schematic model. Drag or use the arrow buttons to turn, pinch or scroll to zoom, tap a building. Every open home is also listed below the map and in the List view.</p>
             <div className="zc">
               <button type="button" aria-label="Zoom in" onClick={() => scene.current?.zoom(0.7)}><Icon name="plus" /></button>
               <button type="button" aria-label="Zoom out" onClick={() => scene.current?.zoom(1.35)}><Icon name="minus" /></button>
+              <button type="button" aria-label="Turn left" onClick={() => scene.current?.rotate(-Math.PI / 8)}><Icon name="rotl" /></button>
+              <button type="button" aria-label="Turn right" onClick={() => scene.current?.rotate(Math.PI / 8)}><Icon name="rotr" /></button>
               <button type="button" aria-label="Reset view" onClick={() => scene.current?.home()}><Icon name="home" /></button>
+              <button type="button" aria-label={motionPaused ? "Play motion" : "Pause motion"} aria-pressed={motionPaused} onClick={() => setMotionPaused(!motionPaused)}><Icon name={motionPaused ? "motion" : "pause"} /></button>
             </div>
           </>
         )}
@@ -139,10 +144,10 @@ export function MapExplorer({ initial, now }: { initial: Availability; now: stri
       </div>
 
       {view === "3d" && (
-        <div className="filters" aria-label="Open homes">
+        <div className="filters" role="group" aria-label="Open homes">
           {shown.map((u) => (
             <button key={u.number} type="button" className="chip" aria-pressed={unit === u.number} onClick={() => pickUnit(u.number)}>
-              <span className={`dot${u.status === "soon" ? " soon" : ""}`} />{u.number} <em>{planByLetter(u.plan).name.replace("The ", "")}</em>
+              <span className={`dot${u.status === "soon" ? " soon" : ""}`} />{u.number} <em>{planByLetter(u.plan).name.replace("The ", "")} · {u.status === "available" ? "now" : "soon"}</em>
             </button>
           ))}
         </div>

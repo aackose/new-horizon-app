@@ -1,4 +1,4 @@
-import { COMMUNITY_AMENITIES, FAQ, HOME_FEATURES } from "@/data/content";
+import { COMMUNITY_AMENITIES, FAQ, HOME_FEATURES, PET_POLICY } from "@/data/content";
 import { PLANS } from "@/data/plans";
 import { CHARGES, EXTRA_MONTHLY, SITE } from "@/data/site";
 import { money } from "@/lib/format";
@@ -16,7 +16,7 @@ export async function GET() {
     "",
     `> ${SITE.legalName} is a ${SITE.totalHomes}-home apartment community at ${SITE.address}. One, two and three bedroom homes, two pools, a playground and gated entry. Managed by ${SITE.manager}.`,
     "",
-    `Leasing office: ${SITE.phone}. Hours: ${SITE.hours}.`,
+    `Leasing office: ${SITE.phone} (TTY ${SITE.tty}). Hours: ${SITE.hours}.`,
     `Availability as of ${availability.updatedAt}: ${counts.now} homes ready now, ${counts["30"]} within 30 days, ${counts["60"]} in 31 to 60 days, ${counts.tbd} with a date to confirm. Availability changes often; the leasing office confirms.`,
     "",
     "## Floor plans",
@@ -33,6 +33,9 @@ export async function GET() {
     `Community: ${COMMUNITY_AMENITIES.map(([, title]) => title).join(", ")}.`,
     `Homes: ${HOME_FEATURES.map(([, title]) => title).join(", ")}.`,
     "",
+    "## Pets",
+    PET_POLICY.map(([title, text]) => `${title}: ${text}`).join(" "),
+    "",
     "## Pages",
     `- [Available homes](${SITE.url}/availability): every home that is open now or opening soon, with filters`,
     `- [3D community map](${SITE.url}/map): interactive model of all 15 buildings`,
@@ -41,6 +44,10 @@ export async function GET() {
     `- [Neighborhood and getting around](${SITE.url}/neighborhood)`,
     `- [Photo gallery](${SITE.url}/gallery)`,
     `- [Book a visit](${SITE.url}/visit): in person or virtual`,
+    `- [E-brochure](${SITE.url}/brochure): printable summary of plans and amenities`,
+    `- [Pet policy](${SITE.url}/pets)`,
+    `- [Help and contact](${SITE.url}/help)`,
+    `- [Web accessibility](${SITE.url}/accessibility), [Privacy Policy](${SITE.url}/privacy), [Equal Housing Opportunity](${SITE.url}/fair-housing)`,
     `- [Apply online](${SITE.applyUrl})`,
     "",
     "## Frequently asked questions",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ConsentEmbed } from "@/components/ConsentEmbed";
 import { GalleryImage } from "@/components/GalleryImage";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
@@ -68,7 +69,7 @@ export default async function PlanPage({ params }: Props) {
       <div className="dgrid">
         <div className="stack">
           <div className="o1" style={{ position: "relative" }}>
-            <div className="shots" tabIndex={0} aria-label={`${plan.name} photos. Swipe or scroll sideways for more.`}>
+            <div className="shots" tabIndex={0} role="region" aria-label={`${plan.name} photos. Scroll sideways or use the arrow keys for more.`}>
               {plan.photos.map((photo, i) => (
                 <figure key={photo.path}>
                   <GalleryImage path={photo.path} alt={`${photo.caption}, ${plan.name}`} sizes="(min-width: 900px) 600px, 100vw" priority={i === 0} />
@@ -88,9 +89,14 @@ export default async function PlanPage({ params }: Props) {
           <section className="card" aria-labelledby="tour-title">
             <h2 id="tour-title">Walk through it</h2>
             {tour ? (
-              <div className="frame">
-                <iframe title={`${plan.name} virtual tour`} loading="lazy" allow="fullscreen; xr-spatial-tracking" allowFullScreen src={`https://my.matterport.com/show/?m=${encodeURIComponent(tour)}&play=1`} />
-              </div>
+              <ConsentEmbed
+                provider="Matterport"
+                what="the virtual tour"
+                title={`${plan.name} virtual tour`}
+                allow="fullscreen; xr-spatial-tracking"
+                src={`https://my.matterport.com/show/?m=${encodeURIComponent(tour)}&play=1`}
+                fallbackHref={`https://my.matterport.com/show/?m=${encodeURIComponent(tour)}`}
+              />
             ) : (
               <div className="frame dark"><div><b>3D walkthrough coming soon</b><br /><span className="small">Book an in-person or virtual visit in the meantime.</span></div></div>
             )}
@@ -159,8 +165,8 @@ export default async function PlanPage({ params }: Props) {
             <h2 id="apply-title">Before you apply</h2>
             <div className="stack">
               <p><b>Applying</b><br /><span className="mut">Each adult 18+ completes a separate application online. Deposits are quoted after screening.</span></p>
-              <p><b>Pets</b><br /><span className="mut">Welcome upon approval, typically $25 a month. Call first about breed rules.</span></p>
-              <a className="btn ol" href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online</a>
+              <p><b>Pets</b><br /><span className="mut">Welcome upon approval, typically $25 a month. <Link href="/pets">See the pet policy</Link>.</span></p>
+              <a className="btn ol" href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online (new tab)</a>
             </div>
           </section>
 

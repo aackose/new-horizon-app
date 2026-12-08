@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Icon } from "@/components/Icon";
 import { PhotoFigure, Tiles } from "@/components/Lists";
 import { PlanCard } from "@/components/PlanCard";
-import { COMMUNITY_AMENITIES, COMMUNITY_PHOTOS, FAQ, NEARBY } from "@/data/content";
+import { COMMUNITY_AMENITIES, COMMUNITY_PHOTOS, FAQ_TOP, NEARBY } from "@/data/content";
 import { PLANS } from "@/data/plans";
 import { SITE } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
@@ -49,7 +49,7 @@ export default async function HomePage() {
             <h2 id="photos-title">Around the community</h2>
             <Link className="link" href="/gallery">Gallery<Icon name="arrow" size={18} /></Link>
           </div>
-          <div className="strip">
+          <div className="strip" tabIndex={0} role="region" aria-label="Community photos. Scroll sideways or use the arrow keys for more.">
             {COMMUNITY_PHOTOS.map((photo) => <PhotoFigure key={photo.path} photo={photo} sizes="300px" />)}
           </div>
         </section>
@@ -75,7 +75,7 @@ export default async function HomePage() {
           <div className="card">
             <h2>Common questions</h2>
             <div className="stack">
-              {FAQ.slice(0, 3).map(([q, a]) => (
+              {FAQ_TOP.map(([q, a]) => (
                 <div key={q}><b>{q}</b><p className="mut">{a}</p></div>
               ))}
             </div>

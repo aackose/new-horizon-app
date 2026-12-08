@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ACCESS_NEEDS } from "@/data/content";
@@ -8,7 +9,7 @@ import { SITE } from "@/data/site";
 import { isoDay, money, planSpec, shortDate } from "@/lib/format";
 import { useStoredList, VISITS_KEY } from "@/lib/storage";
 import type { VisitRequest } from "@/lib/types";
-import { parseVisitRequest } from "@/lib/visits";
+import { parseVisitRequest, type VisitField } from "@/lib/visits";
 import { PlanDiagram } from "./PlanDiagram";
 
 export interface StoredVisit extends VisitRequest {
@@ -48,6 +49,7 @@ export function VisitForm() {
   const [company, setCompany] = useState("");
   const [needs, setNeeds] = useState<string[]>([]);
   const [error, setError] = useState("");
+  const [errorField, setErrorField] = useState<VisitField | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<StoredVisit | null>(null);
 
@@ -61,8 +63,14 @@ export function VisitForm() {
     e.preventDefault();
     const draft = { mode, plan: plan.slug, unit, kind, day: mode === "visit" ? day : moveIn, time, name, phone, needs, company };
     const parsed = parseVisitRequest(draft);
-    if (!parsed.ok) { setError(parsed.error); return; }
+    if (!parsed.ok) {
+      setError(parsed.error);
+      setErrorField(parsed.field ?? null);
+      if (parsed.field === "name" || parsed.field === "phone") document.getElementById(`visit-${parsed.field}`)?.focus();
+      return;
+    }
     setError("");
+    setErrorField(null);
     setBusy(true);
     let delivered = false;
     try {
@@ -162,10 +170,10 @@ export function VisitForm() {
 
       <div className="card stack">
         <label className="f">Full name
-          <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required />
+          <input id="visit-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required aria-invalid={errorField === "name" || undefined} aria-describedby={errorField === "name" ? "visit-error" : undefined} />
         </label>
         <label className="f">Phone number
-          <input type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={30} required />
+          <input id="visit-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={30} required aria-invalid={errorField === "phone" || undefined} aria-describedby={errorField === "phone" ? "visit-error" : undefined} />
         </label>
         <label className="sr-only" aria-hidden="true">Company
           <input type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
@@ -180,9 +188,9 @@ export function VisitForm() {
         </fieldset>
       </div>
 
-      {error && <p className="notice" role="alert">{error}</p>}
+      {error && <p id="visit-error" className="notice" role="alert">{error}</p>}
       <button type="submit" className="btn go" disabled={busy}>{busy ? "Sending…" : mode === "visit" ? "Request visit" : "Join waitlist"}</button>
-      <p className="mut small">We use your name and phone number only to arrange this request.</p>
+      <p className="mut small">We use your name and phone number only to arrange this request. See the <Link href="/privacy">Privacy Policy</Link>.</p>
     </form>
   );
 }

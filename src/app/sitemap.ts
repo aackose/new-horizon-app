@@ -17,5 +17,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/gallery", 0.5, "monthly"),
     page("/faq", 0.6, "monthly"),
     page("/visit", 0.7, "monthly"),
+    page("/help", 0.6, "monthly"),
+    page("/pets", 0.6, "monthly"),
+    page("/brochure", 0.5, "monthly"),
+    page("/refer", 0.3, "monthly"),
+    page("/accessibility", 0.3, "monthly"),
+    page("/privacy", 0.3, "monthly"),
+    page("/cookies", 0.3, "monthly"),
+    page("/disclaimer", 0.3, "monthly"),
+    page("/fair-housing", 0.3, "monthly"),
   ];
 }
