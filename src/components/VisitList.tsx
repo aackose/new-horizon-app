@@ -5,6 +5,7 @@ import { SITE } from "@/data/site";
 import { parseDay, shortDate } from "@/lib/format";
 import { useStoredList, VISITS_KEY } from "@/lib/storage";
 import type { StoredVisit } from "./VisitForm";
+import { Icon } from "./Icon";
 
 export function VisitList() {
   const [visits, setVisits] = useStoredList<StoredVisit>(VISITS_KEY);
@@ -26,8 +27,8 @@ export function VisitList() {
             {v.needs.length > 0 && <span className="mut">Access needs: {v.needs.join(", ")}</span>}
             {!v.delivered && <span className="mut small">Saved on this device only. Call the office to confirm.</span>}
             <div className="row">
-              <a className="btn go" href={SITE.phoneHref}>Call to confirm</a>
-              <button type="button" className="btn ol" onClick={() => setVisits(visits.filter((x) => x.id !== v.id))}>Remove</button>
+              <a className="btn go" href={SITE.phoneHref}><Icon name="phone" size={18} />Call to confirm</a>
+              <button type="button" className="btn ol" onClick={() => setVisits(visits.filter((x) => x.id !== v.id))}><Icon name="close" size={16} />Remove</button>
             </div>
           </li>
         );

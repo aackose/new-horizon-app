@@ -27,8 +27,8 @@ export default function PetsPage() {
             <div key={title} className="hl"><Icon name="paw" /><div><b>{title}</b><span>{text}</span></div></div>
           ))}
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
-            <a className="btn go f" href={SITE.phoneHref}>Call {SITE.phone}</a>
-            <Link className="btn ol f" href="/faq#pets">Pet questions</Link>
+            <a className="btn go f" href={SITE.phoneHref}><Icon name="phone" size={18} />Call {SITE.phone}</a>
+            <Link className="btn ol f" href="/faq#pets"><Icon name="help" size={18} />Pet questions</Link>
           </div>
         </section>
         <figure className="ph" style={{ flex: "none" }}>

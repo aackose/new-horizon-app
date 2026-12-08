@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/data/site";
 import { LEGAL_NAV, NAV } from "@/lib/seo";
 import { ConsentSettingsButton } from "./ConsentBanner";
+import { NewTab } from "./NewTab";
 
 export function SiteFooter() {
   return (
@@ -34,7 +35,7 @@ export function SiteFooter() {
             <li><Link href="/refer">Refer a friend</Link></li>
             <li><Link href="/pets">Pet policy</Link></li>
             <li><Link href="/saved">Saved plans</Link></li>
-            <li><a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online (new tab)</a></li>
+            <li><a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online<NewTab size={13} /></a></li>
             <li><Link href="/login/resident">Resident login</Link></li>
             <li><Link href="/login/management">Property management login</Link></li>
           </ul>

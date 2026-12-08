@@ -78,7 +78,7 @@ export function MatchFinder({ initial, now }: { initial: Availability; now: stri
               <div key={m.unit.number} className="mrow">
                 <span className="score" style={{ "--v": m.score } as CSSProperties} aria-label={`Match score ${m.score} out of 99`}><span>{m.score}</span></span>
                 <span><b>Unit {m.unit.number}, {plan.name}</b><br />{money(m.cost)} a month all in<br /><span className="why">{m.reasons.join(" · ")}</span></span>
-                <Link className="btn" href={`/map?unit=${m.unit.number}`}>View</Link>
+                <Link className="btn" href={`/map?unit=${m.unit.number}`} aria-label={`View unit ${m.unit.number} on the map`}><Icon name="cube" size={16} />View</Link>
               </div>
             );
           }) : <p className="card mut">No open homes right now. Join the waitlist and the office will call when one comes up.</p>}

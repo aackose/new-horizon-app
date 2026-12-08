@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { FAQ, FAQ_GROUPS } from "@/data/content";
 import { SITE } from "@/data/site";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { Icon } from "@/components/Icon";
 
 export const metadata = pageMeta({
   title: "Frequently Asked Questions",
@@ -30,9 +31,9 @@ export default function FaqPage() {
           <h2>Still have a question?</h2>
           <p>The leasing team is in {SITE.hours}.</p>
           <div className="cta">
-            <a className="btn go" href={SITE.phoneHref}>Call {SITE.phone}</a>
-            <Link className="btn glass" href="/visit">Book a Visit</Link>
-            <Link className="btn glass" href="/help">More help</Link>
+            <a className="btn go" href={SITE.phoneHref}><Icon name="phone" size={18} />Call {SITE.phone}</a>
+            <Link className="btn glass" href="/visit"><Icon name="cal" size={18} />Book a Visit</Link>
+            <Link className="btn glass" href="/help"><Icon name="help" size={18} />More help</Link>
           </div>
         </div>
       </div>

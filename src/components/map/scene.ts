@@ -382,12 +382,12 @@ export function createScene(host: HTMLElement, opts: SceneOptions): SceneApi {
   }
 
   // Selection markers
-  const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.25, 48), new THREE.MeshBasicMaterial({ color: 0x3d5afe, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.25, 48), new THREE.MeshBasicMaterial({ color: 0x0f4c81, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
   ring.rotation.x = -Math.PI / 2;
   ring.position.y = 0.12;
   ring.visible = false;
   scene.add(ring);
-  const pickBox = new THREE.Mesh(new THREE.PlaneGeometry(CELL - 0.1, FLOOR_H - 0.35), new THREE.MeshBasicMaterial({ color: 0x3d5afe, transparent: true, opacity: 0.95 }));
+  const pickBox = new THREE.Mesh(new THREE.PlaneGeometry(CELL - 0.1, FLOOR_H - 0.35), new THREE.MeshBasicMaterial({ color: 0x0f4c81, transparent: true, opacity: 0.95 }));
   pickBox.visible = false;
   scene.add(pickBox);
 

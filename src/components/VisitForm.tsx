@@ -11,6 +11,7 @@ import { useStoredList, VISITS_KEY } from "@/lib/storage";
 import type { VisitRequest } from "@/lib/types";
 import { parseVisitRequest, type VisitField } from "@/lib/visits";
 import { PlanDiagram } from "./PlanDiagram";
+import { Icon } from "./Icon";
 
 export interface StoredVisit extends VisitRequest {
   id: string;
@@ -97,8 +98,8 @@ export function VisitForm() {
           <p className="notice">This request is saved on your device and has not reached the leasing office yet. Call {SITE.phone} to confirm it.</p>
         )}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <a className="btn go" href={SITE.phoneHref}>Call {SITE.phone}</a>
-          <button type="button" className="btn ol" onClick={() => { setDone(null); setDay(""); setTime(""); }}>Make another request</button>
+          <a className="btn go" href={SITE.phoneHref}><Icon name="phone" size={18} />Call {SITE.phone}</a>
+          <button type="button" className="btn ol" onClick={() => { setDone(null); setDay(""); setTime(""); }}><Icon name="plus" size={18} />Make another request</button>
         </div>
       </div>
     );
@@ -189,7 +190,7 @@ export function VisitForm() {
       </div>
 
       {error && <p id="visit-error" className="notice" role="alert">{error}</p>}
-      <button type="submit" className="btn go" disabled={busy}>{busy ? "Sending…" : mode === "visit" ? "Request visit" : "Join waitlist"}</button>
+      <button type="submit" className="btn go" disabled={busy}><Icon name={mode === "visit" ? "cal" : "list"} size={18} />{busy ? "Sending…" : mode === "visit" ? "Request visit" : "Join waitlist"}</button>
       <p className="mut small">We use your name and phone number only to arrange this request. See the <Link href="/privacy">Privacy Policy</Link>.</p>
     </form>
   );

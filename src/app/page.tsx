@@ -89,7 +89,7 @@ export default async function HomePage() {
             <p>Pick a day and time and the leasing team will walk you through the homes that fit. {SITE.hours}.</p>
             <div className="cta">
               <Link href="/visit" className="btn go"><Icon name="cal" />Book a Visit</Link>
-              <a href={SITE.phoneHref} className="btn glass"><Icon name="phone" />{SITE.phone}</a>
+              <a href={SITE.phoneHref} className="btn glass"><Icon name="phone" />Call {SITE.phone}</a>
             </div>
           </div>
         </section>
