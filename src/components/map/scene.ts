@@ -24,6 +24,10 @@ export interface SceneApi {
   update: (state: SceneState) => void;
   home: () => void;
   zoom: (factor: number) => void;
+  /** Turn the view around the current target, in radians. The single-tap alternative to dragging. */
+  rotate: (angle: number) => void;
+  /** Pause or resume decorative motion (traffic). */
+  setMotion: (on: boolean) => void;
   dispose: () => void;
 }
 
@@ -533,12 +537,13 @@ export function createScene(host: HTMLElement, opts: SceneOptions): SceneApi {
 
   const clock = new THREE.Clock();
   let frameId = 0;
+  let motion = true;
   const frame = () => {
     frameId = requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), 0.05);
     if (document.visibilityState !== "visible") return;
     for (const c of loopCars) {
-      c.dist += c.speed * dt;
+      if (motion) c.dist += c.speed * dt;
       const [x, z, r] = loopPoint(c.dist);
       c.mesh.position.set(x, 0, z);
       c.mesh.rotation.y = -r;
@@ -567,6 +572,11 @@ export function createScene(host: HTMLElement, opts: SceneOptions): SceneApi {
       const offset = camera.position.clone().sub(controls.target).multiplyScalar(factor);
       fly(controls.target.clone().add(offset), controls.target.clone());
     },
+    rotate: (angle) => {
+      const offset = camera.position.clone().sub(controls.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+      fly(controls.target.clone().add(offset), controls.target.clone());
+    },
+    setMotion: (on) => { motion = on; },
     dispose: () => {
       cancelAnimationFrame(frameId);
       observer.disconnect();

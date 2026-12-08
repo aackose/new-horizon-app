@@ -13,6 +13,7 @@ export const SITE = {
   ).replace(/\/$/, ""),
   phone: "210-600-4002",
   phoneHref: "tel:+12106004002",
+  tty: "711",
   street: "4848 Goldfield Drive",
   city: "San Antonio",
   region: "TX",
@@ -21,6 +22,8 @@ export const SITE = {
   applyUrl: "https://www.bluemoonforms.com/application/index/115028",
   residentPortalUrl: "https://newhorizon.residentportal.com/",
   manager: "Oak Leaf Management",
+  /** Date the privacy, cookie and accessibility pages were last revised. */
+  policyDate: "December 8, 2026",
   hours: "Mon to Fri 8 AM to 6 PM · Sat 10 AM to 4 PM · Closed Sun",
   totalHomes: 204,
   totalBuildings: 15,

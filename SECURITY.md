@@ -16,6 +16,7 @@ Please do not open a public issue for a vulnerability.
 - **Input validation**: `/api/visits` checks origin, content type and size, validates every
   field and strips control characters before forwarding. A honeypot field filters basic bots.
 - **Backend data is validated** before use, and only renter-facing fields are kept.
+- **Consent before third parties**: Google Maps and Matterport frames load only after the visitor allows them. Photos are proxied through the site, and fonts are self-hosted, so no other third party sees a visit.
 - **No resident data** is stored in the repo or in the browser beyond what a visitor types
   into their own visit request.
 - **Dependencies** are watched by Dependabot, and CI runs `npm audit` on production dependencies.

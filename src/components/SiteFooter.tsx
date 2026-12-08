@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/data/site";
-import { NAV } from "@/lib/seo";
+import { LEGAL_NAV, NAV } from "@/lib/seo";
+import { ConsentSettingsButton } from "./ConsentBanner";
 
 export function SiteFooter() {
   return (
@@ -11,9 +12,10 @@ export function SiteFooter() {
           <address>
             {SITE.street}<br />
             {SITE.city}, {SITE.region} {SITE.postalCode}<br />
-            <a href={SITE.phoneHref}>{SITE.phone}</a>
+            <a href={SITE.phoneHref}>{SITE.phone}</a> · TTY: {SITE.tty}
           </address>
           <p>{SITE.hours}</p>
+          <p>Professionally managed by {SITE.manager}</p>
         </div>
         <nav aria-label="Footer">
           <p className="ft-title">Explore</p>
@@ -24,20 +26,36 @@ export function SiteFooter() {
             <li><Link href="/find-my-match">Find my match</Link></li>
           </ul>
         </nav>
-        <nav aria-label="Residents and applicants">
-          <p className="ft-title">Residents and applicants</p>
+        <nav aria-label="Help and residents">
+          <p className="ft-title">Help and residents</p>
           <ul>
             <li><Link href="/visit">Book a visit</Link></li>
-            <li><a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online</a></li>
+            <li><Link href="/brochure">E-brochure</Link></li>
+            <li><Link href="/refer">Refer a friend</Link></li>
+            <li><Link href="/pets">Pet policy</Link></li>
+            <li><Link href="/saved">Saved plans</Link></li>
+            <li><a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">Apply online (new tab)</a></li>
             <li><Link href="/login/resident">Resident login</Link></li>
             <li><Link href="/login/management">Property management login</Link></li>
           </ul>
         </nav>
       </div>
-      <p className="wrap fine">
-        Rents, availability, floors and move-in dates are indicative and change often. Confirm with the leasing office.
-        Professionally managed by {SITE.manager}.
-      </p>
+      <div className="wrap legal">
+        <p>Copyright © {new Date().getFullYear()} {SITE.name}. All designs, content, and images are subject to copyright laws. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <ul>
+            {LEGAL_NAV.map(([href, label]) => (
+              <li key={href}><Link href={href}>{label}</Link></li>
+            ))}
+            <li><ConsentSettingsButton /></li>
+          </ul>
+        </nav>
+        <p><Link href="/fair-housing">Equal Housing Opportunity Policy</Link></p>
+        <p className="fine">
+          Availability of apartments, prices, special offers and specifications are subject to change without notice.
+          Square footage shown for the floor plans is approximate.
+        </p>
+      </div>
     </footer>
   );
 }

@@ -8,31 +8,33 @@ const clean = (value: unknown, max: number): string =>
   typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max) : "";
 
 /** Validate and normalise a visit or waitlist request. Returns an error message or the clean request. */
-export function parseVisitRequest(body: unknown): { ok: true; value: VisitRequest } | { ok: false; error: string } {
+export type VisitField = "mode" | "plan" | "name" | "phone" | "day" | "time";
+
+export function parseVisitRequest(body: unknown): { ok: true; value: VisitRequest } | { ok: false; error: string; field?: VisitField } {
   if (typeof body !== "object" || body === null) return { ok: false, error: "Invalid request." };
   const b = body as Record<string, unknown>;
 
   const mode = b.mode === "waitlist" ? "waitlist" : b.mode === "visit" ? "visit" : null;
-  if (!mode) return { ok: false, error: "Choose a visit or the waitlist." };
+  if (!mode) return { ok: false, error: "Choose a visit or the waitlist.", field: "mode" };
 
   const plan = clean(b.plan, 40);
-  if (!planBySlug(plan)) return { ok: false, error: "Choose a floor plan." };
+  if (!planBySlug(plan)) return { ok: false, error: "Choose a floor plan.", field: "plan" };
 
   const name = clean(b.name, 80);
-  if (name.length < 2) return { ok: false, error: "Add your name." };
+  if (name.length < 2) return { ok: false, error: "Add your name.", field: "name" };
 
   const phone = clean(b.phone, 30);
   const digits = phone.replace(/\D/g, "");
-  if (digits.length < 10 || digits.length > 15) return { ok: false, error: "Add a phone number with at least 10 digits." };
+  if (digits.length < 10 || digits.length > 15) return { ok: false, error: "Add a phone number with at least 10 digits.", field: "phone" };
 
   const day = clean(b.day, 10);
-  if (!DAY.test(day) || Number.isNaN(Date.parse(day))) return { ok: false, error: mode === "visit" ? "Pick a day." : "Add a move-in date." };
+  if (!DAY.test(day) || Number.isNaN(Date.parse(day))) return { ok: false, error: mode === "visit" ? "Pick a day." : "Add a move-in date.", field: "day" };
 
   const value: VisitRequest = { mode, plan, name, phone, day, needs: [] };
 
   if (mode === "visit") {
     const time = clean(b.time, 10);
-    if (!TIME.test(time)) return { ok: false, error: "Pick a time." };
+    if (!TIME.test(time)) return { ok: false, error: "Pick a time.", field: "time" };
     value.time = time;
     value.kind = b.kind === "Virtual" ? "Virtual" : "In person";
   }

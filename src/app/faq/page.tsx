@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { FaqExplorer } from "@/components/FaqExplorer";
 import { JsonLd } from "@/components/JsonLd";
-import { FAQ } from "@/data/content";
+import { FAQ, FAQ_GROUPS } from "@/data/content";
 import { SITE } from "@/data/site";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Frequently Asked Questions",
-  description: "Answers about pets, monthly costs, applying, parking, laundry, accessibility and office hours at The New Horizon apartments in San Antonio, TX.",
+  description: "Answers about pets, monthly costs, applying, parking, laundry, accessibility, schools and office hours at The New Horizon apartments in San Antonio, TX.",
   path: "/faq",
 });
 
@@ -21,17 +22,20 @@ export default function FaqPage() {
     <div className="wrap">
       <header className="page-head">
         <h1>Frequently asked questions</h1>
-        <p>Not here? Call the leasing office at <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+        <p>{FAQ.length} answers about living at {SITE.name}. Not here? Call the leasing office at <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
       </header>
-      <section className="section stack" style={{ maxWidth: 780, gap: 10 }} aria-label="Questions and answers">
-        {FAQ.map(([question, answer], i) => (
-          <details key={question} className="faq" open={i === 0}>
-            <summary>{question}</summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-        <p style={{ marginTop: 14 }}><Link className="btn go" href="/visit">Book a visit</Link></p>
-      </section>
+      <div className="section" style={{ maxWidth: 820, paddingTop: 18 }}>
+        <FaqExplorer groups={FAQ_GROUPS} />
+        <div className="band" style={{ marginTop: 24 }}>
+          <h2>Still have a question?</h2>
+          <p>The leasing team is in {SITE.hours}.</p>
+          <div className="cta">
+            <a className="btn go" href={SITE.phoneHref}>Call {SITE.phone}</a>
+            <Link className="btn glass" href="/visit">Book a visit</Link>
+            <Link className="btn glass" href="/help">More help</Link>
+          </div>
+        </div>
+      </div>
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbs([["Home", "/"], ["FAQ", "/faq"]])} />
     </div>

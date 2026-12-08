@@ -7,6 +7,7 @@ import type { SceneApi, SceneState } from "./scene";
 export interface MapSceneHandle {
   home: () => void;
   zoom: (factor: number) => void;
+  rotate: (angle: number) => void;
 }
 
 interface Props {
@@ -16,11 +17,12 @@ interface Props {
   onPickUnit: (unit: number) => void;
   onPickBuilding: (building: number) => void;
   onFail: () => void;
+  motionPaused: boolean;
   ref?: Ref<MapSceneHandle>;
 }
 
 /** Hosts the three.js scene. three.js is loaded on demand so other pages stay light. */
-export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFail, ref }: Props) {
+export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFail, motionPaused, ref }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<SceneApi | null>(null);
   const latest = useRef({ state, onPickUnit, onPickBuilding, onFail });
@@ -33,6 +35,7 @@ export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFa
   useImperativeHandle(ref, () => ({
     home: () => api.current?.home(),
     zoom: (factor: number) => api.current?.zoom(factor),
+    rotate: (angle: number) => api.current?.rotate(angle),
   }), []);
 
   // Rebuild only when the availability itself changes.
@@ -71,6 +74,10 @@ export function MapScene({ units, today, state, onPickUnit, onPickBuilding, onFa
   useEffect(() => {
     api.current?.update(state);
   }, [state, ready]);
+
+  useEffect(() => {
+    api.current?.setMotion(!motionPaused);
+  }, [motionPaused, ready]);
 
   return (
     <>

@@ -26,4 +26,6 @@ Deployed on Vercel from `main`.
 - Do not state a feature, price or accessibility claim the property has not confirmed.
   Placeholders are labelled as such (illustrative layouts, "coming soon" tours and logins).
 - Styles are plain CSS in `src/app/globals.css` using the custom properties at the top.
+- Third-party embeds go through `ConsentEmbed`. Nothing optional loads before the visitor allows it.
+- UI changes must keep WCAG 2.2 AA: see the `a11y-check` skill.
 - Follow the skills in `.claude/skills/` for common tasks.

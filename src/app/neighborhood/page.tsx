@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConsentEmbed } from "@/components/ConsentEmbed";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ACCESS_FEATURES, NEARBY, SCHOOLS } from "@/data/content";
@@ -24,14 +25,18 @@ export default function NeighborhoodPage() {
       <div className="section cols2" style={{ alignItems: "start" }}>
         <section className="card" aria-labelledby="map-title">
           <h2 id="map-title">Where we are</h2>
-          <div className="frame">
-            <iframe title={`Map showing ${SITE.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}&output=embed`} />
-          </div>
+          <ConsentEmbed
+            provider="Google Maps"
+            what="the map"
+            title={`Map showing ${SITE.name}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}&output=embed`}
+            fallbackHref={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`}
+          />
           <p className="lab">Directions here</p>
           <div className="go3">
-            <a href={directionsTo("driving")} target="_blank" rel="noopener noreferrer"><Icon name="car" />Drive</a>
-            <a href={directionsTo("transit")} target="_blank" rel="noopener noreferrer"><Icon name="bus" />Transit</a>
-            <a href={directionsTo("walking")} target="_blank" rel="noopener noreferrer"><Icon name="walk" />Walk</a>
+            <a href={directionsTo("driving")} target="_blank" rel="noopener noreferrer" aria-label="Driving directions (opens Google Maps in a new tab)"><Icon name="car" />Drive</a>
+            <a href={directionsTo("transit")} target="_blank" rel="noopener noreferrer" aria-label="Transit directions (opens Google Maps in a new tab)"><Icon name="bus" />Transit</a>
+            <a href={directionsTo("walking")} target="_blank" rel="noopener noreferrer" aria-label="Walking directions (opens Google Maps in a new tab)"><Icon name="walk" />Walk</a>
           </div>
         </section>
 
@@ -44,7 +49,7 @@ export default function NeighborhoodPage() {
           <ul className="pl">
             {NEARBY.map(([name, detail, query]) => (
               <li key={name}>
-                <a href={directionsFrom(query)} target="_blank" rel="noopener noreferrer" aria-label={`Directions from ${SITE.name} to ${name}`}>
+                <a href={directionsFrom(query)} target="_blank" rel="noopener noreferrer" aria-label={`Directions from ${SITE.name} to ${name} (opens Google Maps in a new tab)`}>
                   <Icon name="pin" /><span>{name}<small>{detail}</small></span><Icon name="chev" className="g" />
                 </a>
               </li>

@@ -31,6 +31,14 @@ export const NAV: ReadonlyArray<readonly [string, string]> = [
   ["/neighborhood", "Neighborhood"],
   ["/gallery", "Gallery"],
   ["/faq", "FAQ"],
+  ["/help", "Help"],
+];
+
+export const LEGAL_NAV: ReadonlyArray<readonly [string, string]> = [
+  ["/disclaimer", "Disclaimer"],
+  ["/accessibility", "Web Accessibility"],
+  ["/cookies", "Cookie Policy"],
+  ["/privacy", "Privacy Policy"],
 ];
 
 export function breadcrumbs(items: ReadonlyArray<readonly [string, string]>): Record<string, unknown> {
