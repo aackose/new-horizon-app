@@ -27,10 +27,10 @@ main { min-height: 60vh; padding-bottom: 40px; }
 .site-header .bar { height: 100%; display: flex; align-items: center; gap: 18px; }
 .skip { position: absolute; left: 12px; top: -60px; background: #fff; color: var(--ink); padding: 10px 14px; border-radius: 10px; font-weight: 700; z-index: 40; }
 .skip:focus { top: 10px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; line-height: 1.15; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; line-height: 1.15; white-space: nowrap; flex: none; }
 .brand small { display: block; font-weight: 500; font-size: 12px; opacity: .7; }
-.nav-desktop { display: none; gap: 4px; margin-left: 8px; }
-.nav-desktop a { padding: 8px 11px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14.5px; color: rgba(255, 255, 255, .82); }
+.nav-desktop { display: none; gap: 2px; margin-left: 4px; }
+.nav-desktop a { padding: 8px 8px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; color: rgba(255, 255, 255, .86); }
 .nav-desktop a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .icon-btn { width: 42px; height: 42px; border-radius: 13px; background: rgba(255, 255, 255, .12); display: grid; place-items: center; }
@@ -38,6 +38,7 @@ main { min-height: 60vh; padding-bottom: 40px; }
 .only-wide { display: none; }
 
 /* Buttons, chips, tags */
+.actions { flex: none; } .actions .btn { white-space: nowrap; }
 .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; text-align: center; }
 .btn.go { background: var(--go); }
 .btn.lt { background: #fff; color: var(--ink); }
@@ -96,7 +97,7 @@ main { min-height: 60vh; padding-bottom: 40px; }
 .page-head h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .page-head p { margin-top: 10px; max-width: 62ch; color: var(--ink2); font-size: 17px; }
 .crumbs { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); margin-bottom: 10px; }
-.crumbs a { text-decoration: none; font-weight: 600; }
+.crumbs a { text-decoration: underline; font-weight: 600; min-height: 24px; display: inline-flex; align-items: center; } .crumbs span { min-height: 24px; display: inline-flex; align-items: center; }
 .link { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: var(--pick); white-space: nowrap; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
 .card { background: var(--card); border-radius: var(--r); padding: 18px; }
