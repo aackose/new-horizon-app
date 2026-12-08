@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Home - The New Horizon - San Antonio, TX">
 <meta name="twitter:description" content="Experience elevated living at our pet-friendly apartments for rent in San Antonio, TX, with renovated interiors, pools, a playground, and easy access to downtown.">
 <meta name="twitter:image" content="https://media.apts247.info/29/29d598249fff44c99f360f304c40823b/hero_shot/community/012A2158.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14213D">
 <meta name="color-scheme" content="light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,172 +32,197 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#F0563B;--ac2:#D93F6A;--ink:#222;--mut:#6a6a6a;--line:#ebebeb;--soft:#f7f7f7;--r:14px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root{--ink:#14213D;--ink2:#51607A;--faint:#A7B2C2;--bg:#EEF3F8;--card:#fff;--line:#DCE4EE;--go:#0B8F5A;--goBg:#E2F4EC;--soon:#F29F05;--soonBg:#FDF1DA;--pick:#3D5AFE;--r:20px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--tabs:calc(78px + var(--sb))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#eceae7;color:var(--ink);font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:#dfe6ee;color:var(--ink);font:400 15px/1.45 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
-svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#app{position:relative;max-width:480px;margin:0 auto;min-height:100dvh;background:#fff;padding-bottom:calc(72px + var(--sb))}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{position:relative;max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);padding-bottom:calc(var(--tabs) + 14px)}
 .view{display:none}.view.on{display:block}
 .fix{position:fixed;left:0;right:0;margin-inline:auto;max-width:480px}
+.mut{color:var(--ink2)}
+h2.s{font-size:19px;font-weight:800;padding:26px 18px 12px;letter-spacing:-.01em}
 
-/* Explore header */
-.top{position:sticky;top:0;z-index:5;background:#fff;padding-top:calc(10px + var(--st));box-shadow:0 1px 0 var(--line)}
-.brandrow{display:flex;align-items:center;gap:8px;padding:0 20px 8px;font-weight:700;font-size:15px;color:var(--ac)}
-.brandrow svg{width:22px;height:22px}
-.brandrow span{color:var(--mut);font-weight:500;font-size:12px;margin-left:auto}
-.pill{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 20px;height:54px;border-radius:999px;border:1px solid #e3e3e3;box-shadow:0 4px 14px rgba(0,0,0,.09);width:calc(100% - 40px);font-weight:600}
-.pill small{display:block;font-weight:400;color:var(--mut);font-size:12px}
-.pill .tx{text-align:left;line-height:1.2}
-.cats{display:flex;gap:26px;overflow-x:auto;padding:12px 20px 0;scrollbar-width:none}
-.cats::-webkit-scrollbar,.hs::-webkit-scrollbar,.car::-webkit-scrollbar,.days::-webkit-scrollbar{display:none}
-.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:10px;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;border-bottom:2px solid transparent;opacity:.8}
-.cat[aria-selected=true]{color:var(--ink);border-color:var(--ink);opacity:1}
-
-/* Cards */
-.list{padding:20px 20px 8px;display:grid;gap:30px}
-.card{display:block;text-align:left;width:100%}
-.media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:20/19;background:#ddd}
+/* Home */
+.hero{background:var(--ink);color:#fff;padding:calc(16px + var(--st)) 18px 22px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.brand svg.mark{width:30px;height:30px}
+.brand small{display:block;font-weight:500;font-size:12px;opacity:.7}
+.brand a{margin-left:auto;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.hero h1{font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:22px 0 6px}
+.hero p{opacity:.78}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.cnt button{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 6px;text-align:center;font-size:11px;line-height:1.25;color:rgba(255,255,255,.8)}
+.cnt b{display:block;font-size:24px;font-weight:800;color:#fff}
+.cnt .now b{color:#5FE0A8}.cnt .soon b{color:#FFC964}
+.cta{display:flex;gap:10px;margin-top:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;text-align:center}
+.btn.go{background:var(--go)}
+.btn.lt{background:#fff;color:var(--ink)}
+.btn.ol{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.w{width:100%}.btn.f{flex:1}
+.list{padding:0 18px;display:grid;gap:16px}
+.pc{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line);cursor:pointer}
+.media{position:relative;aspect-ratio:16/9;background:#cfd8e3}
 .car{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.sl{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#ffd9b0,#f7a58c 55%,#c26a8f)}
+.car::-webkit-scrollbar,.hs::-webkit-scrollbar,.days::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.sl{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#25345A,#3b5b8a)}
 .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sl .cap{position:relative;color:#fff;font-weight:600;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.3);padding:0 20px;text-align:center}
-.sl.plan{background:#f4f1ec}.sl.plan svg{width:88%;height:auto;max-height:86%}
-.sl .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px}
-.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;pointer-events:none}
-.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);transition:.2s}.dots i.on{background:#fff;transform:scale(1.15)}
-.badge{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.heart{position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center}
-.heart svg{width:26px;height:26px;fill:rgba(0,0,0,.45);stroke:#fff;stroke-width:2}
-.heart.on svg{fill:var(--ac);animation:pop .3s}
-@keyframes pop{50%{transform:scale(1.3)}}
-.meta{padding-top:10px;display:grid;gap:1px}
-.meta .r1{display:flex;justify-content:space-between;gap:10px;font-weight:600}
-.meta .mut{color:var(--mut)}
-.meta .pr{margin-top:4px}.meta .pr b{font-weight:600}
-.mut{color:var(--mut)}
-.sec{padding:26px 0 0}.sec h2{font-size:21px;font-weight:600;padding:0 20px 12px}
-.hs{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
-.tile{flex:0 0 150px;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;font-weight:600;font-size:14px}
-.tile small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-.tile svg{color:var(--ac)}
-.foot{padding:26px 20px 10px;color:var(--mut);font-size:12px}
-.mapbtn{bottom:calc(86px + var(--sb));width:max-content;z-index:6;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.mapbtn svg{width:18px;height:18px}
+.sl .cap{position:absolute;left:10px;bottom:16px;background:rgba(20,33,61,.78);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:8px;z-index:1}
+.sl.plan{background:#F6F8FB}.sl.plan svg{width:84%;height:auto;max-height:80%}
+.segs{position:absolute;left:10px;right:10px;bottom:7px;display:flex;gap:4px;pointer-events:none}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.45)}.segs i.on{background:#fff}
+.sl.plan~.x{display:none}
+.nm{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;border-radius:0 0 16px 0}
+.sv{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:13px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(20,33,61,.2)}
+.sv.on{background:var(--pick);color:#fff}.sv.on svg{fill:#fff}
+.pin{padding:14px 16px 16px}
+.facts{display:flex;gap:16px;color:var(--ink2);font-size:13px;font-weight:600}
+.facts span{display:flex;align-items:center;gap:6px}.facts svg{width:17px;height:17px}
+.prow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px}
+.price b{font-size:22px;font-weight:800;letter-spacing:-.02em}.price small{display:block;color:var(--ink2);font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:9px;background:#E9EEF5;color:var(--ink2);white-space:nowrap}
+.tag.A{background:var(--goBg);color:#06603c}.tag.S{background:var(--soonBg);color:#7a4d00}
+.tag i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px}
+.quick a{background:var(--card);border-radius:16px;padding:14px 4px;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;text-decoration:none}
+.quick svg{color:var(--go)}
+.hs{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+.ph{flex:0 0 210px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--card)}
+.ph .im{aspect-ratio:4/3;background:linear-gradient(135deg,#25345A,#3b5b8a);position:relative}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph b{display:block;padding:10px 12px;font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.tile{background:var(--card);border-radius:16px;padding:13px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:13px;line-height:1.25}
+.tile small{display:block;color:var(--ink2);font-weight:500;font-size:11.5px}
+.tile svg{color:var(--pick)}
+.foot{padding:24px 18px 6px;color:var(--ink2);font-size:12px}
 
 /* Tabs */
-.tabs{bottom:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + var(--sb))}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--mut)}
-.tab[aria-selected=true]{color:var(--ac)}
+.tabs{bottom:calc(10px + var(--sb));z-index:8;width:calc(100% - 24px);max-width:456px;background:var(--ink);border-radius:24px;display:flex;padding:8px;box-shadow:0 10px 30px rgba(20,33,61,.35)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.6);padding:7px 0;border-radius:17px}
+.tab[aria-selected=true]{color:var(--ink);background:#fff}
 
 /* Simple views */
-.vh{padding:calc(34px + var(--st)) 20px 14px}.vh h1{font-size:30px;font-weight:600}
-.empty{padding:10px 20px 30px;display:grid;gap:10px}.empty h3{font-size:20px;font-weight:600}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--ink);background:#fff}
-.btn.pri{border:0;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.btn.dark{border:0;color:#fff;background:var(--ink)}
-.btn.w{width:100%}
-.btn:disabled{opacity:.35}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 20px}
-.grid2 .media{aspect-ratio:1}
-.trip{margin:0 20px 14px;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-.trip b{font-size:17px}.trip .st{font-size:12px;font-weight:700;color:var(--ac)}
-.trip .row{display:flex;gap:10px;margin-top:8px}.trip .row>*{flex:1;height:42px}
-.rows a,.rows button{display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;text-decoration:none;text-align:left;border-bottom:1px solid var(--line)}
-.rows .g{margin-left:auto;color:#b0b0b0}
-.rows small{display:block;color:var(--mut)}
-.promo{margin:0 20px 10px;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 5px 16px rgba(0,0,0,.08);display:grid;gap:8px}
-.promo b{font-size:18px}
-/* Inbox */
-.thread{display:flex;gap:14px;padding:14px 20px;align-items:center;width:100%;text-align:left}
-.av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffcf9a,var(--ac));display:grid;place-items:center;color:#fff;flex:none}
-.msgs{padding:16px 20px;display:grid;gap:10px;align-content:start}
-.m{max-width:84%;padding:10px 14px;border-radius:18px;background:var(--soft);justify-self:start}
-.m.me{background:var(--ink);color:#fff;justify-self:end}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 20px calc(12px + var(--sb));border-top:1px solid var(--line);scrollbar-width:none}
-.chip{flex:none;border:1px solid #ddd;border-radius:999px;padding:9px 15px;font-weight:500;white-space:nowrap}
-.chip[aria-pressed=true],.chip.on{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}
-
-/* Overlays */
-.page,.sheet{position:fixed;inset:0;margin-inline:auto;max-width:480px;background:#fff;z-index:20;display:flex;flex-direction:column;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
-.page{transform:translateX(100%)}.sheet{transform:translateY(100%);z-index:30}
-.page.on,.sheet.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.sheet.soft{background:var(--soft)}
-.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.shd{display:flex;align-items:center;gap:12px;padding:calc(12px + var(--st)) 16px 12px;font-weight:600;font-size:16px}
-.rb{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);flex:none}
-.rb svg{width:18px;height:18px;stroke-width:2.2}
-.rb.on svg{fill:var(--ac);stroke:var(--ac)}
-.bar{border-top:1px solid var(--line);padding:14px 20px calc(14px + var(--sb));display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff}
-.bar .p b{font-size:17px}.bar small{display:block;color:var(--mut);font-size:12px}
-.link{text-decoration:underline;font-weight:600}
-
-/* Detail */
-.dtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:10px;padding:calc(12px + var(--st)) 16px 10px;transition:background .2s}
-.dtop{pointer-events:none}.dtop>*{pointer-events:auto}.dtop .sp{flex:1;pointer-events:none}.dtop.solid{background:#fff;box-shadow:0 1px 0 var(--line)}
-.dhero{position:relative;aspect-ratio:4/3;background:#ddd}
-.count{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px}
-.db{padding:22px 20px 0}
-.db h1{font-size:26px;font-weight:600;line-height:1.2}
-.blk{padding:22px 0;border-bottom:1px solid var(--line)}.blk:last-child{border:0}
-.blk h2{font-size:21px;font-weight:600;margin-bottom:14px}
-.hl{display:flex;gap:16px;align-items:flex-start;padding:8px 0}.hl b{display:block;font-weight:600}.hl span{color:var(--mut);font-size:14px}
-.stats{display:flex;border:1px solid var(--line);border-radius:var(--r);margin-top:18px}
-.stats div{flex:1;text-align:center;padding:12px 4px;font-size:12px;color:var(--mut)}.stats div+div{border-left:1px solid var(--line)}
-.stats b{display:block;font-size:17px;color:var(--ink)}
-.sleep{flex:0 0 150px;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;display:grid;gap:6px}
-.sleep small{color:var(--mut)}
-.al{display:grid;gap:14px}.al div{display:flex;gap:14px;align-items:center}
-.tour{aspect-ratio:16/10;border-radius:var(--r);background:linear-gradient(135deg,#1c2440,#523a5e 60%,#b7604f);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
-.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mapbox{aspect-ratio:16/11;border-radius:var(--r);overflow:hidden;background:#e8eef0;border:1px solid var(--line)}
-.mapbox iframe{width:100%;height:100%;border:0}
-.kv{display:grid;gap:14px}.kv b{display:block}
-.go{display:flex;gap:8px;margin:14px 0 4px}.go a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid #ddd;border-radius:12px;text-decoration:none;font-weight:600;font-size:13px}
-.pl a{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}.pl a:last-child{border:0}.pl small{display:block;color:var(--mut)}.pl .g{margin-left:auto;color:#b0b0b0}
-.notice{background:var(--soft);border-radius:var(--r);padding:14px;font-size:13px;color:var(--mut)}
-
-/* Search sheet */
-.acc{background:#fff;border-radius:22px;margin:0 12px 12px;box-shadow:0 2px 12px rgba(0,0,0,.08);overflow:hidden}
-.acc>button{display:flex;justify-content:space-between;width:100%;padding:20px;color:var(--mut);font-weight:500}
-.acc>button b{color:var(--ink);font-weight:600}
-.acc .in{display:none;padding:22px 20px}.acc .in h2{font-size:24px;font-weight:600;margin-bottom:16px}
-.acc.open>button{display:none}.acc.open .in{display:block}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-input[type=range]{width:100%;accent-color:var(--ac);height:30px}
-input[type=date],input[type=text],input[type=tel]{width:100%;height:54px;border:1px solid #b0b0b0;border-radius:10px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
-label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
-.step{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
-.step small{display:block;color:var(--mut)}
-.step .c{display:flex;align-items:center;gap:14px}
-.step .c button{width:34px;height:34px;border-radius:50%;border:1px solid #b0b0b0;font-size:20px;line-height:1;color:var(--mut)}
-.step .c button:disabled{opacity:.3}
+.vh{padding:calc(26px + var(--st)) 18px 14px}.vh h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.empty{margin:0 18px;background:var(--card);border-radius:var(--r);padding:22px;display:grid;gap:10px;justify-items:start}.empty h3{font-size:18px;font-weight:800}
+.trip{margin:0 18px 14px;background:var(--card);border-radius:var(--r);padding:16px;display:grid;gap:5px;border-left:5px solid var(--soon)}
+.trip b{font-size:17px}.trip .st{font-size:11px;font-weight:800;letter-spacing:.05em;color:#7a4d00}
+.trip .row{display:flex;gap:10px;margin-top:10px}.trip .row>*{flex:1;min-height:44px}
+.rows{margin:0 18px;background:var(--card);border-radius:var(--r);overflow:hidden}
+.rows a,.rows button{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;text-decoration:none;text-align:left;border-bottom:1px solid var(--bg);font-weight:700}
+.rows>:last-child{border:0}
+.rows .g{margin-left:auto;color:var(--faint)}
+.rows small{display:block;color:var(--ink2);font-weight:500}
+.rows svg:first-child{color:var(--pick)}
+.promo{margin:0 18px 14px;background:var(--ink);color:#fff;border-radius:var(--r);padding:18px;display:grid;gap:8px}
+.promo b{font-size:18px}.promo span{opacity:.78}
 
 /* Map */
-.site{position:relative;flex:1;background:#dfe9dc;overflow:hidden}
-.site svg.g{position:absolute;inset:0;width:100%;height:100%}
-.pp{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:5px 9px;font-weight:700;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap;transition:.15s}
-.pp.on{background:var(--ink);color:#fff;transform:translate(-50%,-50%) scale(1.12);z-index:2}
-.mcard{position:absolute;left:16px;right:16px;bottom:calc(20px + var(--sb));background:#fff;border-radius:var(--r);box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;overflow:hidden;text-align:left}
-.mcard .th{flex:0 0 116px;position:relative;background:#f4f1ec;display:grid;place-items:center}.mcard .th svg{width:90%}
-.mcard .tx{padding:12px;display:grid;gap:2px;font-size:14px}
-.mnote{position:absolute;left:0;right:0;top:calc(64px + var(--st));text-align:center;font-size:11px;color:#5d6b5a}
+#v-map.on{display:flex;flex-direction:column;height:calc(100dvh - var(--tabs) - 14px)}
+.mtop{padding:calc(12px + var(--st)) 18px 8px;display:flex;align-items:center;gap:10px}
+.mtop h1{font-size:22px;font-weight:800;letter-spacing:-.02em;flex:1}
+.seg{display:flex;background:#dfe6ee;border-radius:12px;padding:3px}
+.seg button{padding:7px 12px;border-radius:10px;font-weight:700;font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.18)}
+.seg svg{width:16px;height:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 10px;scrollbar-width:none;flex:none}
+.chip{flex:none;background:#fff;border-radius:11px;padding:8px 12px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;gap:6px;align-items:center}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.chip.m{background:var(--pick);color:#fff;box-shadow:none}
+.chip em{font-style:normal;opacity:.65;font-weight:600}
+.chip .d{width:8px;height:8px;border-radius:50%}
+.chips .sep{flex:none;width:1px;background:var(--line);margin:6px 2px}
+.stage{position:relative;flex:1;min-height:0;margin:0 12px;border-radius:22px;overflow:hidden;background:#EEF3F8;box-shadow:inset 0 0 0 1px var(--line)}
+#scene{position:absolute;inset:0;touch-action:none}#scene canvas{display:block}
+.zc{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:2}
+.zc button{width:40px;height:40px;border-radius:13px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(20,33,61,.18)}
+.mnote{position:absolute;left:10px;top:10px;right:60px;font-size:11px;color:var(--ink2);background:rgba(255,255,255,.85);border-radius:10px;padding:6px 9px;z-index:2;max-width:max-content}
+.mload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--ink2)}
+#listv{position:absolute;inset:0;overflow-y:auto;padding:10px;background:var(--bg);display:grid;gap:8px;align-content:start}
+.urow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px;text-align:left;width:100%}
+.un{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;background:var(--go);flex:none}
+.un.S{background:var(--soon);color:#1c1300}
+.urow small{display:block;color:var(--ink2)}
+.urow .pr{margin-left:auto;text-align:right;font-weight:800;white-space:nowrap}
+.strip{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 18px 0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.mcard{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(20,33,61,.28);padding:14px;z-index:3;display:grid;gap:8px}
+.mcard .hd{display:flex;gap:12px;align-items:center}
+.mcard .x{margin-left:auto;width:34px;height:34px;border-radius:11px;background:var(--bg);display:grid;place-items:center;flex:none}
+.mcard .x svg{width:16px;height:16px}
+.mcard .acts{display:flex;gap:8px}.mcard .acts .btn{min-height:44px;font-size:14px;padding:0 10px}
+.mcard .us{display:flex;gap:6px;flex-wrap:wrap}
 
-/* Booking */
-.seg{display:flex;background:var(--soft);border-radius:10px;padding:4px;margin:0 20px}
-.seg button{flex:1;height:38px;border-radius:8px;font-weight:600;color:var(--mut)}.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.days{display:flex;gap:10px;overflow-x:auto;padding:2px 20px;margin:0 -20px;scrollbar-width:none}
-.day{flex:0 0 62px;height:76px;border:1px solid #ddd;border-radius:12px;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--mut)}
+/* Overlays */
+.page,.sheet{position:fixed;inset:0;margin-inline:auto;max-width:480px;background:var(--bg);z-index:20;display:flex;flex-direction:column;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.page{transform:translateX(100%)}.sheet{transform:translateY(100%);z-index:30;top:calc(28px + var(--st));border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(20,33,61,.3)}
+.page.on,.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.scrim{position:fixed;inset:0;background:rgba(20,33,61,.45);z-index:19;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.shd{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;font-weight:800;font-size:18px}
+.sheet .shd::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--faint)}
+.page .shd{padding-top:calc(14px + var(--st))}
+.rb{width:40px;height:40px;border-radius:13px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(20,33,61,.16);flex:none}
+.rb svg{width:18px;height:18px;stroke-width:2.3}
+.rb.on{background:var(--pick);color:#fff}.rb.on svg{fill:#fff}
+.shd .rb{margin-left:auto}.page .shd .rb{margin:0}
+.bar{padding:12px 18px calc(12px + var(--sb));display:flex;align-items:center;gap:10px;background:#fff;box-shadow:0 -1px 0 var(--line)}
+.bar .p{flex:1;min-width:0}.bar .p b{font-size:18px;font-weight:800}.bar small{display:block;color:var(--ink2);font-size:12px}
+.bar .sq{width:50px;padding:0;flex:none}
+.dtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:10px;padding:calc(12px + var(--st)) 14px 10px;pointer-events:none;transition:background .2s}
+.dtop>*{pointer-events:auto}.dtop .sp{flex:1;pointer-events:none}.dtop.solid{background:var(--bg)}
+.dhero{position:relative;aspect-ratio:4/3;background:#cfd8e3}
+.dhero .cap{bottom:46px}
+.count{position:absolute;right:12px;top:calc(62px + var(--st));background:rgba(20,33,61,.78);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:9px}
+.dh{background:var(--ink);color:#fff;margin:-22px 12px 0;position:relative;border-radius:22px;padding:18px}
+.dh h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.dh .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.dh .g4 div{background:rgba(255,255,255,.1);border-radius:13px;text-align:center;padding:9px 2px;font-size:11px;opacity:.9}.dh .g4 b{display:block;font-size:17px}
+.blk{background:var(--card);border-radius:var(--r);margin:12px;padding:18px}
+.blk h2{font-size:18px;font-weight:800;margin-bottom:12px;letter-spacing:-.01em}
+.hl{display:flex;gap:14px;align-items:flex-start;padding:7px 0}.hl b{display:block}.hl span{color:var(--ink2);font-size:14px}.hl svg{color:var(--pick);margin-top:2px}
+.al{display:grid;gap:12px}.al div{display:flex;gap:12px;align-items:center}.al svg{color:var(--go)}
+.cost{display:grid;gap:8px}.cost div{display:flex;justify-content:space-between}.cost .t{border-top:1.5px solid var(--line);padding-top:10px;font-weight:800;font-size:17px}
+.tour{aspect-ratio:16/10;border-radius:16px;background:linear-gradient(135deg,#14213D,#2b3f6e);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapbox{aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:#dfe6ee}
+.mapbox iframe{width:100%;height:100%;border:0}
+.kv{display:grid;gap:12px}.kv b{display:block}
+.notice{background:var(--soonBg);border-radius:14px;padding:12px 14px;font-size:13px;color:#5c3b00}
+.go3{display:flex;gap:8px;margin:12px 0 4px}.go3 a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;background:var(--bg);border-radius:14px;text-decoration:none;font-weight:700;font-size:13px}
+.pl a{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg);text-decoration:none;font-weight:600}.pl a:last-child{border:0}.pl small{display:block;color:var(--ink2);font-weight:500}.pl .g{margin-left:auto;color:var(--faint)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.lab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:18px 0 8px}
+input[type=range]{width:100%;accent-color:var(--go);height:30px}
+input[type=date],input[type=text],input[type=tel]{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:700;margin-top:12px}
+.mrow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px;margin-top:8px}
+.score{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:conic-gradient(var(--go) calc(var(--v)*1%),#cfd8e3 0);position:relative;flex:none;font-size:14px}
+.score::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}.score span{position:relative}
+.mrow .why{color:var(--ink2);font-size:12.5px}
+.mrow .btn{min-height:38px;padding:0 12px;font-size:13px;margin-left:auto}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.day{flex:0 0 60px;height:72px;background:var(--bg);border-radius:14px;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--ink2)}
 .day b{font-size:19px;color:var(--ink)}
-.day.on{background:var(--ink);border-color:var(--ink);color:#ddd}.day.on b{color:#fff}
-.sum{display:flex;gap:14px;align-items:center;padding:0 0 18px;border-bottom:1px solid var(--line)}
-.sum .th{width:96px;height:80px;border-radius:10px;background:#f4f1ec;display:grid;place-items:center;flex:none}.sum .th svg{width:88%}
-.done{padding:40px 24px;display:grid;gap:14px;text-align:center;justify-items:center}
-.done .ok{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center}
-.toast{bottom:calc(92px + var(--sb));z-index:60;width:max-content;max-width:90%;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+.day.on{background:var(--ink);color:#c9d3e4}.day.on b{color:#fff}
+.sum{display:flex;gap:14px;align-items:center}
+.sum .th{width:92px;height:74px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}.sum .th svg{width:86%}
+.done{padding:36px 24px;display:grid;gap:14px;text-align:center;justify-items:center}
+.done .ok{width:64px;height:64px;border-radius:22px;background:var(--go);color:#fff;display:grid;place-items:center}
+.msgs{padding:16px 18px;display:grid;gap:10px;align-content:start}
+.m{max-width:84%;padding:10px 14px;border-radius:6px 18px 18px 18px;background:#fff;justify-self:start}
+.m.me{background:var(--ink);color:#fff;justify-self:end;border-radius:18px 6px 18px 18px}
+.qs{display:flex;gap:8px;overflow-x:auto;padding:10px 18px calc(12px + var(--sb));background:#fff;scrollbar-width:none}
+.qs::-webkit-scrollbar{display:none}
+.toast{bottom:calc(var(--tabs) + 22px);z-index:60;width:max-content;max-width:90%;background:var(--pick);color:#fff;padding:11px 16px;border-radius:13px;font-weight:700;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
 .toast.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -205,87 +230,109 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
 <body>
 <div id="app">
 
-  <!-- EXPLORE -->
-  <section class="view on" id="v-explore">
-    <div class="top">
-      <div class="brandrow"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="#F0563B"/><rect y="18" width="32" height="14" fill="#fff"/><path d="M3 19h26M8 24h16M12 28.5h8" stroke="#F0563B" stroke-width="2.2" stroke-linecap="round"/></svg>The New Horizon<span>San Antonio, TX</span></div>
-      <button class="pill" id="openSearch"><svg class="i" style="width:18px;height:18px;stroke-width:2.6"><use href="#i-search"/></svg><span class="tx" id="pillTx">Start your search</span></button>
-      <div class="cats" id="cats" role="tablist"></div>
-    </div>
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <header class="hero">
+      <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#0B8F5A"/><circle cx="16" cy="17" r="6.5" fill="#FFC964"/><rect x="4" y="17" width="24" height="11" fill="#0B8F5A"/><path d="M7 18h18M10 22h12M13 26h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span>The New Horizon<small>San Antonio, Texas</small></span><a href="tel:+12106004002" aria-label="Call the leasing office"><svg class="i"><use href="#i-phone"/></svg></a></div>
+      <h1>See what's open today.</h1>
+      <p id="heroSub"></p>
+      <div class="cnt" id="cnt"></div>
+      <div class="cta"><button class="btn go f" id="openFinder"><svg class="i"><use href="#i-spark"/></svg>Find my match</button><button class="btn lt f" data-go="map"><svg class="i"><use href="#i-cube"/></svg>3D map</button></div>
+    </header>
+    <h2 class="s">Floor plans</h2>
     <div class="list" id="list"></div>
-    <div class="sec"><h2>Life at The New Horizon</h2><div class="hs" id="life"></div></div>
-    <div class="sec"><h2>Around the neighborhood</h2><div class="hs" id="near"></div></div>
-    <p class="foot">Rents and availability as listed on newhorizonapts.com on December 6, 2026. They change often, so confirm with the leasing office. Professionally managed by Oak Leaf Management.</p>
-    <button class="fix mapbtn" id="openMap">Map <svg class="i"><use href="#i-map"/></svg></button>
+    <h2 class="s">Shortcuts</h2>
+    <div class="quick">
+      <a href="https://www.bluemoonforms.com/application/index/115028" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>Apply</a>
+      <a href="tel:+12106004002"><svg class="i"><use href="#i-phone"/></svg>Call</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=4848+Goldfield+Drive+San+Antonio+TX+78218" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>Directions</a>
+      <a href="https://newhorizon.residentportal.com/" target="_blank" rel="noopener"><svg class="i"><use href="#i-key"/></svg>Residents</a>
+    </div>
+    <h2 class="s">Around the community</h2>
+    <div class="hs" id="photos"></div>
+    <h2 class="s">What's here</h2>
+    <div class="tiles" id="life"></div>
+    <h2 class="s">Nearby</h2>
+    <div class="tiles" id="near"></div>
+    <p class="foot">Rents as listed on newhorizonapts.com. Availability, floors and move-in dates are indicative and change often, so confirm with the leasing office. Professionally managed by Oak Leaf Management.</p>
+  </section>
+
+  <!-- MAP -->
+  <section class="view" id="v-map">
+    <div class="mtop"><h1>Community map</h1><div class="seg" role="tablist" id="mview"><button role="tab" data-v="3d" aria-selected="true"><svg class="i"><use href="#i-cube"/></svg>3D</button><button role="tab" data-v="list" aria-selected="false"><svg class="i"><use href="#i-list"/></svg>List</button></div></div>
+    <div class="chips" id="filters"></div>
+    <div class="stage">
+      <div id="scene"></div>
+      <div class="mload" id="mload">Loading the 3D model…</div>
+      <span class="mnote" id="mnote">Schematic model. Drag to turn, pinch to zoom, tap a building.</span>
+      <div class="zc" id="zc"><button id="zin" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><button id="zhome" aria-label="Reset view"><svg class="i"><use href="#i-home"/></svg></button></div>
+      <div id="listv" hidden></div>
+      <div id="mcard"></div>
+    </div>
+    <div class="strip" id="strip"></div>
   </section>
 
   <!-- SAVED -->
-  <section class="view" id="v-saved"><div class="vh"><h1>Wishlists</h1></div><div id="saved"></div></section>
+  <section class="view" id="v-saved"><div class="vh"><h1>Saved plans</h1></div><div id="saved"></div></section>
 
-  <!-- TOURS -->
-  <section class="view" id="v-tours"><div class="vh"><h1>Tours</h1></div><div id="tours"></div></section>
+  <!-- VISITS -->
+  <section class="view" id="v-visits"><div class="vh"><h1>Your visits</h1></div><div id="visits"></div></section>
 
-  <!-- INBOX -->
-  <section class="view" id="v-inbox"><div class="vh"><h1>Messages</h1></div>
-    <button class="thread" id="openChat"><span class="av"><svg class="i"><use href="#i-home"/></svg></span><span><b>Leasing office</b><br><span class="mut">Quick answers about pets, bills, hours and applying</span></span></button>
-  </section>
-
-  <!-- PROFILE -->
-  <section class="view" id="v-profile"><div class="vh"><h1>Profile</h1></div>
-    <div class="promo"><b>Already live here?</b><span class="mut">Pay rent and send maintenance requests in the resident portal.</span><a class="btn pri" href="https://newhorizon.residentportal.com/" target="_blank" rel="noopener">Open resident portal</a></div>
+  <!-- HELP -->
+  <section class="view" id="v-help"><div class="vh"><h1>Help</h1></div>
+    <div class="promo"><b>Already live here?</b><span>Pay rent and send maintenance requests in the resident portal.</span><a class="btn go" href="https://newhorizon.residentportal.com/" target="_blank" rel="noopener">Open resident portal</a></div>
     <div class="rows">
+      <button id="openChat"><svg class="i"><use href="#i-chat"/></svg><span>Quick answers<small>Pets, bills, hours, parking, applying</small></span><svg class="i g"><use href="#i-chev"/></svg></button>
       <a href="https://www.bluemoonforms.com/application/index/115028" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg><span>Apply online<small>Each adult 18+ completes an application</small></span><svg class="i g"><use href="#i-chev"/></svg></a>
       <a href="tel:+12106004002"><svg class="i"><use href="#i-phone"/></svg><span>Call the leasing office<small>210-600-4002</small></span><svg class="i g"><use href="#i-chev"/></svg></a>
       <a href="https://www.google.com/maps/search/?api=1&query=4848+Goldfield+Drive+San+Antonio+TX+78218" target="_blank" rel="noopener"><svg class="i"><use href="#i-map"/></svg><span>Get directions<small>4848 Goldfield Drive, San Antonio, TX 78218</small></span><svg class="i g"><use href="#i-chev"/></svg></a>
       <button id="hoursRow"><svg class="i"><use href="#i-cal"/></svg><span>Office hours<small id="openNow"></small></span></button>
-      <button id="clearData"><svg class="i"><use href="#i-close"/></svg><span>Clear saved homes and requests<small>Removes what this app stored on this phone</small></span></button>
+      <button id="clearData"><svg class="i"><use href="#i-close"/></svg><span>Clear saved plans and requests<small>Removes what this app stored on this phone</small></span></button>
     </div>
     <p class="foot">The New Horizon · 4848 Goldfield Drive, San Antonio, TX 78218<br>Professionally managed by Oak Leaf Management.</p>
   </section>
 
   <nav class="fix tabs" id="tabs" role="tablist" aria-label="Main"></nav>
 
+  <div class="scrim" id="scrim"></div>
+
   <!-- DETAIL -->
   <div class="page" id="detail" aria-hidden="true">
-    <div class="dtop" id="dtop"><button class="rb" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span class="sp"></span><button class="rb" id="dShare" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button><button class="rb" id="dHeart" aria-label="Save"><svg class="i"><use href="#i-heart"/></svg></button></div>
+    <div class="dtop" id="dtop"><button class="rb" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span class="sp"></span><button class="rb" id="dShare" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button><button class="rb" id="dSave" aria-label="Save"><svg class="i"><use href="#i-mark"/></svg></button></div>
     <div class="scroll" id="dScroll"></div>
     <div class="bar" id="dBar"></div>
   </div>
 
-  <!-- MAP -->
-  <div class="page" id="mapv" aria-hidden="true">
-    <div class="dtop"><button class="rb" data-back aria-label="Close map"><svg class="i"><use href="#i-back"/></svg></button></div>
-    <div class="site" id="site"></div>
-  </div>
-
   <!-- CHAT -->
   <div class="page" id="chat" aria-hidden="true">
-    <div class="shd" style="border-bottom:1px solid var(--line)"><button class="rb" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span>Leasing office<br><small class="mut" style="font-weight:400">Automated answers from the community FAQ</small></span></div>
+    <div class="shd"><button class="rb" data-back aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><span>Quick answers<br><small class="mut" style="font-weight:500;font-size:12px">Automated, from the community FAQ</small></span></div>
     <div class="scroll"><div class="msgs" id="msgs"></div></div>
-    <div class="chips" id="qs"></div>
+    <div class="qs" id="qs"></div>
   </div>
 
-  <!-- SEARCH -->
-  <div class="sheet soft" id="search" aria-hidden="true">
-    <div class="shd"><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
-    <div class="scroll" id="accs">
-      <div class="acc open" data-k="beds"><button><span>Bedrooms</span><b id="sBeds">Any</b></button><div class="in"><h2>How many bedrooms?</h2><div class="opts" id="oBeds"></div></div></div>
-      <div class="acc" data-k="rent"><button><span>Monthly rent</span><b id="sRent">Any</b></button><div class="in"><h2>What's your budget?</h2><b id="rentLab"></b><input type="range" id="rent" min="1100" max="1700" step="25" value="1700" aria-label="Maximum monthly rent"><p class="mut" style="font-size:13px">All bills included in the advertised rent. Covered utilities are confirmed at leasing.</p></div></div>
-      <div class="acc" data-k="when"><button><span>Move-in</span><b id="sWhen">Add date</b></button><div class="in"><h2>When do you want to move in?</h2><input type="date" id="when" aria-label="Move-in date"></div></div>
-      <div class="acc" data-k="who"><button><span>Who</span><b id="sWho">Add residents</b></button><div class="in"><h2>Who's moving in?</h2><div id="steps"></div></div></div>
+  <!-- FINDER -->
+  <div class="sheet" id="finder" aria-hidden="true">
+    <div class="shd"><span>Find my match</span><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <div class="scroll" style="padding:0 18px 18px">
+      <p class="lab" style="margin-top:4px">When are you moving?</p><div class="opts" data-k="when"></div>
+      <p class="lab">Bedrooms</p><div class="opts" data-k="beds"></div>
+      <p class="lab">Monthly budget, bills included · <span id="fnBv"></span></p><input type="range" id="fnB" min="1200" max="2200" step="25" aria-label="Monthly budget with bills included">
+      <p class="lab">What matters to you</p><div class="opts" data-k="pref"></div>
+      <p class="lab">Your best matches</p><div id="fnRes"></div>
+      <p class="mut" style="font-size:12px;margin-top:12px">All-in cost adds about $280 of flat monthly charges to list rent. Floors and window direction are indicative until the site plan is confirmed.</p>
     </div>
-    <div class="bar"><button class="link" id="clearAll">Clear all</button><button class="btn pri" id="doSearch"><svg class="i" style="width:18px;height:18px;stroke-width:2.6"><use href="#i-search"/></svg>Search</button></div>
+    <div class="bar"><button class="btn ol" id="fnClr">Clear</button><button class="btn go f" id="fnMap"><svg class="i"><use href="#i-cube"/></svg>Show these on the map</button></div>
   </div>
 
   <!-- AMENITIES -->
   <div class="sheet" id="amen" aria-hidden="true">
-    <div class="shd"><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
-    <div class="scroll"><div class="db" style="padding-bottom:30px" id="amenAll"></div></div>
+    <div class="shd"><span>Everything included</span><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <div class="scroll" id="amenAll"></div>
   </div>
 
   <!-- BOOK -->
   <div class="sheet" id="book" aria-hidden="true">
-    <div class="shd"><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button><span id="bookTitle">Request a tour</span></div>
+    <div class="shd"><span id="bookTitle">Book a visit</span><button class="rb" data-back aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
     <div class="scroll" id="bookBody"></div>
     <div class="bar" id="bookBar"></div>
   </div>
@@ -294,8 +341,16 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4.5 15.9 4.5 10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.600-7.500 10.200-7.500 10.200z"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4V4z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.900-5.100L4 10l5.100-1.900L11 3zM18.500 15l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8.8-2.200z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.300c-.7.400-1.100 1-1.100 1.700M12 17h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M15.500 7.500l2.500 2.500"/></symbol>
+<symbol id="i-stairs" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -303,7 +358,6 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></symbol>
-<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.500-4 5-5.500 8-5.500s6.500 1.500 8 5.500"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z"/></symbol>
 <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 13h18v6M21 13v-1a3 3 0 0 0-3-3h-6v4M7.500 10.500h.01"/></symbol>
 <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2zM6 12V6.500a2.500 2.500 0 0 1 5 0M7 19l-1 2M17 19l1 2"/></symbol>
@@ -334,271 +388,500 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:600;margin-top:14px}
 /* ============ Data (edit here) ============ */
 var PHONE='210-600-4002', TEL='tel:+12106004002', APPLY='https://www.bluemoonforms.com/application/index/115028';
 var ADDRESS='4848 Goldfield Drive, San Antonio, TX 78218';
-// Paste a Matterport model ID per key to embed its tour.
+// Paste a Matterport model ID per plan to embed its tour.
 var TOURS={elm:'',ash:'',oak:'',pine:''};
-// Set a plan's count above 0 when homes open up.
-var AVAILABLE={elm:0,ash:0,oak:0,pine:0};
-var MEDIA='https://media.apts247.info/29/29d598249fff44c99f360f304c40823b/';
-function rs(p){return {src:'https://thumbs.apts247.info/resize/?img='+MEDIA+p+'&w=900&output=webp',raw:MEDIA+p};}
-var PH={hero:rs('hero_shot/community/012A2158.jpg'),com:rs('amenity_lists/community-amenities.jpg'),apt:rs('amenity_lists/apartment-features.jpg')};
-var CAP={hero:'The New Horizon community',com:'Community amenities',apt:'Apartment interiors'};
-// rooms: [label,type,x,y,w,h] in feet. Illustrative layouts sized to each plan's square footage.
+// Photos from newhorizonapts.com/gallery
+var GAL='https://media.apts247.info/29/29d598249fff44c99f360f304c40823b/galleries/community/';
+function ph(p){return {src:'https://thumbs.apts247.info/resize/?img='+GAL+p+'&w=900&output=webp',raw:GAL+p}}
+// shots: [gallery path, caption] or 'plan'. rooms: [label,type,x,y,w,h] in feet, illustrative.
 var PLANS=[
- {id:'elm',name:'The Elm',letter:'A',beds:1,baths:1,sqft:630,rent:1090,homes:44,bldgs:[9,11],shots:['hero','plan','apt','com'],
+ {id:'elm',letter:'A',name:'The Elm',beds:1,baths:1,sqft:630,rent:1090,
+  shots:[['1-bed-1-bath/01a.jpg','Living room'],['1-bed-1-bath/04a.jpg','Bedroom'],['1-bed-1-bath/04g.jpg','Bathroom'],['1-bed-1-bath/04d.jpg','Closet'],'plan',['amenities/012A2136.jpg','Pool']],
   rooms:[['Living','living',0,0,16,13],['Kitchen & dining','kitchen',0,13,16,8],['Bedroom','bed',16,0,14,13],['Bath','bath',16,13,8,8],['Closet','closet',24,13,6,8]]},
- {id:'ash',name:'The Ash',letter:'C',beds:2,baths:1.5,sqft:860,rent:1195,homes:64,bldgs:[1,2,7,14],shots:['apt','plan','com','hero'],
+ {id:'ash',letter:'C',name:'The Ash',beds:2,baths:1.5,sqft:860,rent:1195,
+  shots:[['2-bed-15-bath/01b.jpg','Living room, 2-bedroom home'],['2-bed-15-bath/02b.jpg','Kitchen'],['2-bed-15-bath/04a.jpg','Bedroom'],['2-bed-15-bath/04e.jpg','Bathroom'],'plan',['amenities/012A2198.jpg','Pool']],
   rooms:[['Living','living',0,0,16,13.5],['Kitchen & dining','kitchen',0,13.5,16,8],['Bedroom 1','bed',16,0,13,13.5],['Bedroom 2','bed',29,0,11,13.5],['Bath','bath',16,13.5,8,8],['Half bath','bath',24,13.5,5,8],['Closet','closet',29,13.5,11,8]]},
- {id:'oak',name:'The Oak',letter:'B',beds:2,baths:1.5,sqft:930,rent:1325,homes:74,bldgs:[3,4,5,6,10,12,15],shots:['com','plan','hero','apt'],
+ {id:'oak',letter:'B',name:'The Oak',beds:2,baths:1.5,sqft:930,rent:1325,
+  shots:[['2-bed-15-bath/01c.jpg','Living room, 2-bedroom home'],['2-bed-15-bath/02a.jpg','Kitchen'],['2-bed-15-bath/05a.jpg','Bedroom'],['2-bed-15-bath/07c.jpg','Vanity'],'plan',['amenities/012A2139.jpg','Courtyard and pool']],
   rooms:[['Living','living',0,0,17,14],['Kitchen & dining','kitchen',0,14,17,9],['Bedroom 1','bed',17,0,12,14],['Bedroom 2','bed',29,0,11,14],['Bath','bath',17,14,8,9],['Half bath','bath',25,14,5,9],['Walk-in closet','closet',30,14,10,9]]},
- {id:'pine',name:'The Pine',letter:'D',beds:3,baths:2,sqft:1180,rent:1630,homes:22,bldgs:[8,13],shots:['hero','plan','com','apt'],
+ {id:'pine',letter:'D',name:'The Pine',beds:3,baths:2,sqft:1180,rent:1630,
+  shots:[['amenities/012A2274.jpg','Community buildings'],'plan',['2-bed-15-bath/02c.jpg','Kitchen finishes, shown in a 2-bedroom home'],['amenities/012A2158.jpg','Pool and lawn'],['amenities/012A2209.jpg','Playground']],
   rooms:[['Living','living',0,0,18,14],['Kitchen & dining','kitchen',0,14,18,9.5],['Bedroom 1','bed',18,0,12,14],['Bedroom 2','bed',30,0,10,14],['Bedroom 3','bed',40,0,10,14],['Bath 1','bath',18,14,8,9.5],['Bath 2','bath',26,14,7,9.5],['Closets','closet',33,14,17,9.5]]}
 ];
-var COMMUNITY=[['pool','2 swimming pools','Seasonal hours may vary'],['play','Playground',''],['lock','Gated access','Two gated entrances'],['home','Clubhouse',''],['car','Guest parking',''],['wash','Laundry facilities','Two laundry rooms on site'],['box','Package lockers',''],['tool','On-call maintenance',''],['wifi','High-speed internet included',''],['tv','Cable included',''],['paw','Pet friendly','Upon approval'],['bus','Public transportation nearby','']];
-var APT=[['bolt','All bills included','Covered utilities confirmed at leasing'],['snow','Central air and heating',''],['fan','Ceiling fans',''],['check','All-electric kitchen',''],['check','Refrigerator',''],['check','Dishwasher',''],['check','Tile floors',''],['check','Walk-in closets','In select homes'],['check','Renovated interiors','In select homes']];
-var NEAR=[['pin','Downtown San Antonio','About 15 minutes'],['pin','San Antonio Botanical Garden','Nearby'],['pin','Fort Sam Houston Theater','Nearby'],['pin','Alamo Heights','Shopping and dining'],['pin','San Antonio International Airport','About 14 minutes'],['pin','TruFit Athletic Club','Nearby'],['pin','Schools','Camelot Elementary, Krueger Middle, Roosevelt High']];
-// Getting around. Drive times are approximate; the links open live directions.
+var COMMUNITY_PHOTOS=[['amenities/012A2158.jpg','Pool and lawn'],['amenities/012A2243.jpg','Leasing office'],['amenities/012A2209.jpg','Playground'],['amenities/012A2175.jpg','Laundry room'],['amenities/012A2222.jpg','Pet station'],['amenities/012A2258.jpg','Two-story buildings']];
+// Buildings in unit-number order: [building, plan letter, homes]. Units number 1 to 204 in this order.
+var BLDG=[[1,'C',24],[2,'C',12],[3,'B',14],[4,'B',8],[5,'B',12],[6,'B',8],[7,'C',12],[8,'D',12],[9,'A',24],[10,'B',10],[11,'A',20],[12,'B',12],[13,'D',10],[14,'C',16],[15,'B',10]];
+// Open homes: unit -> [status, expected date, source]. A = ready now, S = available soon. n = move-out notice, l = lease end.
+var OPEN={12:['S','2026-11-30','n'],18:['S','2026-11-30','l'],33:['S'],68:['A'],76:['A'],80:['S','2026-10-31','n'],88:['S','2026-11-30','l'],92:['A'],95:['A'],98:['S','2026-04-30','l'],111:['S','2026-11-30','n'],119:['S','2026-12-01','n'],123:['A'],135:['A'],139:['S','2027-01-01','l'],146:['S'],152:['S'],158:['S'],167:['S','2026-10-31','n'],171:['S'],199:['A'],201:['A']};
+// Site layout for the 3D model: [building, x, y, orientation h|v]. Schematic.
+var POS=[[1,150,20,'h'],[2,712,20,'h'],[3,1022,20,'h'],[4,1385,20,'v'],[5,1385,224,'v'],[6,1385,492,'v'],[7,1385,696,'v'],[11,190,190,'h'],[8,690,190,'h'],[10,190,560,'h'],[12,480,560,'h'],[9,140,880,'h'],[13,15,150,'v'],[14,15,386,'v'],[15,15,718,'v']];
+// Flat monthly charges on current leases
+var CHARGES=[['Water',100],['Electric',100],['Cable and internet',55],['Trash',15],['Pest control',10]];
+var COMMUNITY=[['pool','2 swimming pools',''],['play','Playground',''],['lock','Gated entry',''],['wash','Shared laundry rooms','On site, not in the home'],['box','Package lockers',''],['tool','On-call maintenance',''],['car','Guest parking',''],['paw','Pets welcome','Leasing confirms breed rules'],['bus','VIA bus nearby','Rittiman and Goldfield'],['home','Clubhouse','']];
+var APT=[['snow','Central air and heating',''],['fan','Ceiling fans',''],['check','All-electric kitchen',''],['check','Refrigerator',''],['check','Dishwasher',''],['check','Tile floors',''],['check','Walk-in closets','In select layouts'],['wifi','Cable and internet','Flat monthly charge']];
+var NEAR=[['pin','Downtown','About 15 min'],['pin','SAT airport','About 14 min'],['pin','Fort Sam Houston','Nearby'],['pin','Botanical Garden','Nearby'],['pin','Alamo Heights','Shops and dining'],['pin','Schools','Camelot, Krueger, Roosevelt']];
 var PLACES=[['Downtown San Antonio','About 15 min by car','Downtown San Antonio, TX'],['San Antonio International Airport','About 14 min by car','San Antonio International Airport'],['Fort Sam Houston','Nearby','Fort Sam Houston, San Antonio, TX'],['San Antonio Botanical Garden','Nearby','San Antonio Botanical Garden'],['Alamo Heights','Shopping and dining','Alamo Heights, TX']];
 // Accessibility features the property has confirmed, as [title, detail]. Leave empty until verified on site.
 var ACCESS=[];
 var NEEDS=['Ground-floor home','Step-free route','Accessible parking','Other, I\'ll explain on the call'];
-function dirTo(mode){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ADDRESS)+'&travelmode='+mode}
-function dirFrom(place){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(ADDRESS)+'&destination='+encodeURIComponent(place)}
 var CHECKS=['Locks rekeyed for every new resident','Every window opens, closes and locks','Each faucet, drain and toilet tested for leaks','Hot water reaching every tap','AC and heat tested, with a fresh filter','Every light, outlet and smoke alarm tested','Every burner, the oven and the fridge checked'];
 var FAQ=[
  ['Office hours','We are open Monday to Friday 8 AM to 6 PM and Saturday 10 AM to 4 PM. The office is closed on Sunday.'],
- ['Pets','Cats and dogs are welcome upon approval, up to two dogs and two cats per home. Breed restrictions apply, so call '+PHONE+' with your pet\'s details.'],
- ['What\'s included','The community advertises all bills included, with high-speed internet and cable. Exactly which utilities are covered is confirmed for your lease and home during leasing.'],
- ['How to apply','Apply online from the Profile tab or any floor plan. Every adult 18 or older who will live in the home fills out a separate application. Ask the office for the current application fee.'],
- ['Parking','Guest parking is available. How much is open depends on the time of day.'],
- ['Laundry','Yes, there are laundry facilities on site.'],
- ['Packages','Package lockers are provided for deliveries.'],
- ['Schools','Nearby schools include Camelot Elementary, Krueger Middle, Roosevelt High and SETA Design and Technology Academy. St. Philip\'s College is close for higher education.'],
+ ['Pets','Pets are welcome upon approval, up to two dogs and two cats per home. A typical pet charge is $25 a month. Breed rules apply, so call '+PHONE+' with your pet\'s details.'],
+ ['Monthly cost','On top of rent, current leases carry flat monthly charges of about $280: water $100, electric $100, cable and internet $55, trash $15 and pest control $10. They are flat, not metered. Leasing confirms what your lease covers.'],
+ ['How to apply','Apply online from the Home tab or any floor plan. Every adult 18 or older who will live in the home fills out a separate application. Deposits vary and are quoted after screening.'],
  ['Getting around','Rittiman Road connects you to I-35 and Loop 410. Downtown is about 15 minutes by car and the airport about 14. VIA buses stop at Rittiman and Goldfield, and every VIA bus is wheelchair accessible.'],
- ['Accessibility','Ground-floor homes are part of the community. If you need accessible parking, a step-free route or a change to your home, call '+PHONE+' and the leasing team will go through what\'s possible. You can also add your needs when you request a tour.'],
+ ['Accessibility','Ground-floor homes are marked Floor 1 on the map. If you need accessible parking, a step-free route or a change to your home, call '+PHONE+' and the leasing team will go through what\'s possible. You can also add your needs when you book a visit.'],
+ ['Parking','Guest parking is available. How much is open depends on the time of day.'],
+ ['Laundry','Laundry is in shared rooms on site, not inside the homes.'],
+ ['Schools','Nearby schools include Camelot Elementary, Krueger Middle and Roosevelt High.'],
  ['Maintenance','Residents can send non-emergency requests through the resident portal. On-call maintenance is also available.']
 ];
-// Schematic positions (percent) for the community map. Not surveyed.
-var BLD={1:[22,20],2:[44,17],3:[66,20],4:[84,28],5:[14,36],6:[33,35],7:[55,34],8:[74,42],9:[20,52],10:[40,52],11:[60,55],12:[82,58],13:[26,70],14:[48,71],15:[70,74]};
 
-/* ============ Helpers ============ */
+/* ============ Helpers and derived data ============ */
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-function ic(n,st){return '<svg class="i"'+(st?' style="'+st+'"':'')+'><use href="#i-'+n+'"/></svg>'}
+function ic(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function money(n){return '$'+n.toLocaleString('en-US')}
+var PL={};PLANS.forEach(function(p){PL[p.letter]=p});
 function plan(id){return PLANS.filter(function(p){return p.id===id})[0]}
+var EXTRA=CHARGES.reduce(function(a,c){return a+c[1]},0);
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+var all=[],byNum={};
+(function(){var n=1;BLDG.forEach(function(B){var half=Math.ceil(B[2]/2);for(var i=0;i<B[2];i++,n++){var o=OPEN[n],u={b:B[0],n:n,p:B[1],s:o?o[0]:'L',d:(o&&o[1])||'',src:(o&&o[2])||'',fl:i<half?1:2};all.push(u);byNum[n]=u}})})();
+function daysTo(d){return Math.round((new Date(d+'T00:00:00')-TODAY)/864e5)}
+function win(u){if(u.s==='A')return 'now';if(u.s!=='S')return null;if(!u.d)return 'tbd';var k=daysTo(u.d);return k<=30?'30':k<=60?'60':'tbd'}
+function fmtD(d){return new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+var WLAB={now:'Ready now','30':'Within 30 days','60':'31 to 60 days',tbd:'Soon, date to confirm'};
+function whenText(u){if(u.s==='A')return 'Ready now. Book a visit or apply.';if(u.s!=='S')return 'Not available';if(!u.d)return 'The current resident has given notice. Leasing confirms the move-in date.';
+  var k=daysTo(u.d),src=u.src==='n'?'expected move-out':'lease end';
+  return k<0?'The '+src+' was '+fmtD(u.d)+'. It could open any day. Leasing confirms the date.':'Expected around '+fmtD(u.d)+' ('+src+', about '+k+' days). Leasing confirms the date.'}
+function facingOf(u){var p=POS.filter(function(x){return x[0]===u.b})[0];return p[3]==='h'?['north','south']:['east','west']}
+function openOf(p){return all.filter(function(u){return u.p===p.letter&&u.s!=='L'})}
 function spec(p){return p.beds+(p.beds>1?' beds':' bed')+' · '+p.baths+(p.baths>1?' baths':' bath')+' · '+p.sqft.toLocaleString('en-US')+' sq ft'}
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var saved=store.get('nh_saved',[]), requests=store.get('nh_requests',[]);
-var F={beds:0,max:1700,date:'',ad:1,ch:0,pets:0}, sort='';
+// Map filters: w = move-in window, b = bedrooms, fl = floor, match = finder picks
+var state={w:null,b:null,fl:null,match:null,bldg:null,unit:null};
+function matches(u){if(state.match&&!state.match.has(u.n))return false;if(state.w&&win(u)!==state.w)return false;if(state.b&&PL[u.p].beds!==+state.b)return false;if(state.fl&&u.fl!==+state.fl)return false;return true}
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
 function imgFail(im){if(im.dataset.raw&&im.src!==im.dataset.raw){im.src=im.dataset.raw}else{im.remove()}}
+function imgTag(p,alt){var q=ph(p);return '<img alt="'+esc(alt)+'" loading="lazy" src="'+q.src+'" data-raw="'+q.raw+'" onerror="imgFail(this)">'}
+function dirTo(mode){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(ADDRESS)+'&travelmode='+mode}
+function dirFrom(place){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(ADDRESS)+'&destination='+encodeURIComponent(place)}
+function fmtDate(s){return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}
 
-var COL={living:'#fbe3c8',kitchen:'#f9d2b8',bed:'#cfe3f1',bath:'#cdeadf',closet:'#e7e0d6'};
+var COL={living:'#F3E3C9',kitchen:'#F6D3BC',bed:'#CFE0F6',bath:'#CDEBDD',closet:'#E4E9F0'};
 function planSVG(p,labels){
   var W=0,H=0;p.rooms.forEach(function(r){W=Math.max(W,r[2]+r[4]);H=Math.max(H,r[3]+r[5])});
   var s='<svg viewBox="-1 -1 '+(W+2)+' '+(H+2)+'" role="img" aria-label="Illustrative floor plan of '+p.name+'">';
   p.rooms.forEach(function(r){
-    s+='<rect x="'+r[2]+'" y="'+r[3]+'" width="'+r[4]+'" height="'+r[5]+'" fill="'+COL[r[1]]+'" stroke="#3a3a3a" stroke-width=".35"/>';
-    if(labels){s+='<text x="'+(r[2]+r[4]/2)+'" y="'+(r[3]+r[5]/2)+'" font-size="1.25" text-anchor="middle" fill="#333" font-family="sans-serif">'+esc(r[0])+'</text><text x="'+(r[2]+r[4]/2)+'" y="'+(r[3]+r[5]/2+1.7)+'" font-size="1" text-anchor="middle" fill="#777" font-family="sans-serif">'+r[4]+' × '+r[5]+' ft</text>'}
+    s+='<rect x="'+r[2]+'" y="'+r[3]+'" width="'+r[4]+'" height="'+r[5]+'" rx=".5" fill="'+COL[r[1]]+'" stroke="#14213D" stroke-width=".35"/>';
+    if(labels){s+='<text x="'+(r[2]+r[4]/2)+'" y="'+(r[3]+r[5]/2)+'" font-size="1.25" font-weight="700" text-anchor="middle" fill="#14213D" font-family="sans-serif">'+esc(r[0])+'</text><text x="'+(r[2]+r[4]/2)+'" y="'+(r[3]+r[5]/2+1.7)+'" font-size="1" text-anchor="middle" fill="#51607A" font-family="sans-serif">'+r[4]+' × '+r[5]+' ft</text>'}
   });
   return s+'</svg>';
 }
-function slides(p){
-  return p.shots.map(function(k){
-    if(k==='plan')return '<div class="sl plan">'+planSVG(p,true)+'<span class="tag">Illustrative layout</span></div>';
-    return '<div class="sl"><span class="cap">'+CAP[k]+'</span><img alt="'+CAP[k]+'" loading="lazy" src="'+PH[k].src+'" data-raw="'+PH[k].raw+'" onerror="imgFail(this)"></div>';
+function slides(p,first){
+  var a=first?p.shots.slice(0,1):p.shots;
+  return a.map(function(k){
+    if(k==='plan')return '<div class="sl plan">'+planSVG(p,true)+'<span class="cap">Illustrative layout</span></div>';
+    return '<div class="sl">'+imgTag(k[0],k[1]+', '+p.name)+'<span class="cap">'+k[1]+'</span></div>';
   }).join('');
 }
-function dotsHTML(n){var s='';for(var i=0;i<n;i++)s+='<i'+(i?'':' class="on"')+'></i>';return s}
+function segs(n){var s='';for(var i=0;i<n;i++)s+='<i'+(i?'':' class="on"')+'></i>';return s}
 function wireCar(root){
   $$('.car',root).forEach(function(c){
     c.addEventListener('scroll',function(){
       var i=Math.round(c.scrollLeft/c.clientWidth), box=c.parentNode;
-      $$('.dots i',box).forEach(function(d,j){d.classList.toggle('on',j===i)});
+      $$('.segs i',box).forEach(function(d,j){d.classList.toggle('on',j===i)});
       var ct=$('.count',box);if(ct)ct.textContent=(i+1)+' / '+c.children.length;
     },{passive:true});
   });
 }
-function availText(p){var n=AVAILABLE[p.id];return n>0?n+(n>1?' homes':' home')+' available':'Waitlist open'}
+function availTags(p){
+  var o=openOf(p),a=o.filter(function(u){return u.s==='A'}).length,s=o.length-a,h='';
+  if(a)h+='<span class="tag A"><i></i>'+a+' ready now</span>';
+  if(s)h+='<span class="tag S"><i></i>'+s+' opening soon</span>';
+  return h||'<span class="tag">Join the waitlist</span>';
+}
+function availLine(p){var o=openOf(p),a=o.filter(function(u){return u.s==='A'}).length,s=o.length-a;return a?a+' ready now':s?s+' opening soon':'Waitlist open'}
 
-/* ============ Explore ============ */
-var CATS=[['','home','All homes'],['b1','bed','1 bedroom'],['b2','bed','2 bedrooms'],['b3','bed','3 bedrooms'],['low','bolt','Lowest rent'],['big','area','Most space']];
-var cat='';
-function renderCats(){
-  $('#cats').innerHTML=CATS.map(function(c){return '<button class="cat" role="tab" data-c="'+c[0]+'" aria-selected="'+(cat===c[0])+'">'+ic(c[1])+c[2]+'</button>'}).join('');
+/* ============ Home ============ */
+function renderCounts(){
+  var c={now:0,'30':0,'60':0,tbd:0};all.forEach(function(u){var w=win(u);if(w)c[w]++});
+  var open=c.now+c['30']+c['60']+c.tbd;
+  $('#heroSub').textContent=open+' of 204 homes are open or opening soon across 15 buildings.';
+  $('#cnt').innerHTML=[['now','Ready<br>now','now'],['30','Within<br>30 days','soon'],['60','31 to 60<br>days','soon'],['tbd','Date to<br>confirm','']].map(function(x){return '<button class="'+x[2]+'" data-w="'+x[0]+'" aria-label="'+c[x[0]]+' homes, '+WLAB[x[0]]+'. Show on the map"><b>'+c[x[0]]+'</b>'+x[1]+'</button>'}).join('');
 }
-$('#cats').addEventListener('click',function(e){var b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;
-  if(cat[0]==='b'){F.beds=+cat[1];sort=''}else{F.beds=0;sort=cat}
-  renderCats();renderList();syncSearch();});
-function matches(){
-  var a=PLANS.filter(function(p){return (!F.beds||p.beds===F.beds)&&p.rent<=F.max});
-  if(sort==='low')a.sort(function(x,y){return x.rent-y.rent});
-  if(sort==='big')a.sort(function(x,y){return y.sqft-x.sqft});
-  return a;
-}
-function cardHTML(p,small){
+$('#cnt').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;state.w=b.dataset.w;state.b=state.fl=null;state.match=null;go('map')});
+function cardHTML(p){
   var on=saved.indexOf(p.id)>-1;
-  return '<div class="card" data-id="'+p.id+'"><div class="media"><div class="car">'+(small?slides(p).split('</div><div class="sl')[0]+'</div>':slides(p))+'</div>'+
-    (small?'':'<span class="badge">All bills included</span><div class="dots">'+dotsHTML(p.shots.length)+'</div>')+
-    '<button class="heart'+(on?' on':'')+'" data-heart="'+p.id+'" aria-label="'+(on?'Remove '+p.name+' from wishlist':'Save '+p.name)+'" aria-pressed="'+on+'">'+ic('heart')+'</button></div>'+
-    '<div class="meta"><div class="r1"><span>'+p.name+'</span>'+(small?'':'<span style="font-weight:400">Plan '+p.letter+'</span>')+'</div>'+
-    '<span class="mut">'+spec(p)+'</span>'+(small?'':'<span class="mut">'+p.homes+' homes · '+availText(p)+'</span>')+
-    '<span class="pr"><b>'+money(p.rent)+'</b> month</span></div></div>';
+  return '<article class="pc" data-id="'+p.id+'"><div class="media"><div class="car">'+slides(p)+'</div><div class="segs">'+segs(p.shots.length)+'</div><span class="nm">'+p.name+'</span>'+
+    '<button class="sv'+(on?' on':'')+'" data-save="'+p.id+'" aria-label="'+(on?'Remove '+p.name+' from saved plans':'Save '+p.name)+'" aria-pressed="'+on+'">'+ic('mark')+'</button></div>'+
+    '<div class="pin"><div class="facts"><span>'+ic('bed')+p.beds+(p.beds>1?' beds':' bed')+'</span><span>'+ic('bath')+p.baths+(p.baths>1?' baths':' bath')+'</span><span>'+ic('area')+p.sqft.toLocaleString('en-US')+' sq ft</span></div>'+
+    '<div class="prow"><div class="price"><b>'+money(p.rent)+'</b> /mo<small>Rent · about '+money(p.rent+EXTRA)+' all in</small></div><div class="tags">'+availTags(p)+'</div></div></div></article>';
 }
-function renderList(){
-  var a=matches(), el=$('#list');
-  el.innerHTML=a.length?a.map(function(p){return cardHTML(p)}).join(''):
-    '<div class="empty" style="padding:30px 0"><h3>No exact matches</h3><p class="mut">Try a different number of bedrooms or a higher budget.</p><button class="btn" id="resetF">Remove all filters</button></div>';
-  wireCar(el);
-  var r=$('#resetF');if(r)r.onclick=function(){resetFilters();};
-  var parts=[];if(F.beds)parts.push(F.beds+(F.beds>1?' beds':' bed'));if(F.max<1700)parts.push('Up to '+money(F.max));if(F.date)parts.push(fmtDate(F.date));
-  var who=F.ad+F.ch;if(who>1||F.pets)parts.push(who+' resident'+(who>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):''));
-  $('#pillTx').innerHTML=parts.length?'Homes at The New Horizon<small>'+parts.join(' · ')+'</small>':'Start your search';
-}
-function resetFilters(){F={beds:0,max:1700,date:'',ad:1,ch:0,pets:0};sort='';cat='';renderCats();renderList();syncSearch()}
-function fmtDate(s){var d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
-function tileRow(el,a){el.innerHTML=a.map(function(x){return '<div class="tile">'+ic(x[0])+'<span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></div>'}).join('')}
+function renderList(){var el=$('#list');el.innerHTML=PLANS.map(cardHTML).join('');wireCar(el)}
+function tiles(el,a){el.innerHTML=a.map(function(x){return '<div class="tile">'+ic(x[0])+'<span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span></div>'}).join('')}
 
 document.addEventListener('click',function(e){
-  var h=e.target.closest('[data-heart]');
-  if(h){e.stopPropagation();toggleSave(h.dataset.heart);return}
+  var h=e.target.closest('[data-save]');if(h){e.stopPropagation();toggleSave(h.dataset.save);return}
   var b=e.target.closest('[data-back]');if(b){history.back();return}
-  var c=e.target.closest('.card');if(c&&c.dataset.id){openDetail(c.dataset.id)}
+  var g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  var x=e.target.closest('[data-cancel]');if(x){requests.splice(+x.dataset.cancel,1);store.set('nh_requests',requests);renderVisits();toast('Request removed');return}
+  var c=e.target.closest('.pc');if(c&&c.dataset.id)openDetail(c.dataset.id);
 });
 function toggleSave(id){
   var i=saved.indexOf(id), p=plan(id);
-  if(i>-1){saved.splice(i,1);toast('Removed from wishlist')}else{saved.push(id);toast('Saved '+p.name+' to your wishlist')}
+  if(i>-1){saved.splice(i,1);toast('Removed from saved plans')}else{saved.push(id);toast(p.name+' saved')}
   store.set('nh_saved',saved);renderList();renderSaved();
-  if(cur===id)$('#dHeart').classList.toggle('on',saved.indexOf(id)>-1);
+  if(cur===id)$('#dSave').classList.toggle('on',saved.indexOf(id)>-1);
 }
 
-/* ============ Tabs & overlays ============ */
-var TABS=[['explore','search','Explore'],['saved','heart','Wishlists'],['tours','cal','Tours'],['inbox','chat','Messages'],['profile','user','Profile']];
-function renderTabs(t){$('#tabs').innerHTML=TABS.map(function(x){return '<button class="tab" role="tab" data-t="'+x[0]+'" aria-selected="'+(x[0]===t)+'">'+ic(x[1])+x[2]+'</button>'}).join('')}
-function go(t){$$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+t)});renderTabs(t);window.scrollTo(0,0)}
+/* ============ Tabs and overlays ============ */
+var TABS=[['home','home','Home'],['map','cube','Map'],['saved','mark','Saved'],['visits','cal','Visits'],['help','help','Help']], tab='home';
+function renderTabs(){$('#tabs').innerHTML=TABS.map(function(x){return '<button class="tab" role="tab" data-t="'+x[0]+'" aria-selected="'+(x[0]===tab)+'">'+ic(x[1])+x[2]+'</button>'}).join('')}
+function syncScroll(){document.body.style.overflow=(stack.length||tab==='map')?'hidden':''}
+function go(t){tab=t;$$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+t)});renderTabs();window.scrollTo(0,0);syncScroll();if(t==='map')enterMap()}
 $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)go(b.dataset.t)});
 var stack=[];
-function show(id){var el=$('#'+id);el.style.zIndex=(el.classList.contains('sheet')?40:20)+stack.length;el.classList.add('on');el.setAttribute('aria-hidden','false');stack.push(id);history.pushState({d:stack.length},'');document.body.style.overflow='hidden'}
+function show(id){var el=$('#'+id),sheet=el.classList.contains('sheet');el.style.zIndex=(sheet?40:20)+stack.length*2;if(sheet){$('#scrim').style.zIndex=el.style.zIndex-1;$('#scrim').classList.add('on')}
+  el.classList.add('on');el.setAttribute('aria-hidden','false');stack.push(id);history.pushState({d:stack.length},'');syncScroll()}
 window.addEventListener('popstate',function(e){var to=(e.state&&e.state.d)||0;if(to>stack.length){history.go(stack.length-to);return}
   while(stack.length>to){var id=stack.pop(),el=$('#'+id);el.classList.remove('on');el.setAttribute('aria-hidden','true');if(id==='detail')cur=null}
-  if(!stack.length)document.body.style.overflow=''});
+  var top=stack.length?$('#'+stack[stack.length-1]):null;
+  if(top&&top.classList.contains('sheet'))$('#scrim').style.zIndex=top.style.zIndex-1;else $('#scrim').classList.remove('on');
+  syncScroll()});
+$('#scrim').onclick=function(){history.back()};
 function closeAll(){var n=stack.length;if(n)history.go(-n)}
 
-/* ============ Detail ============ */
+/* ============ Plan detail ============ */
 var cur=null;
 function rows(a){return '<div class="al">'+a.map(function(x){return '<div>'+ic(x[0])+'<span>'+x[1]+(x[2]?'<br><small class="mut">'+x[2]+'</small>':'')+'</span></div>'}).join('')+'</div>'}
+function unitChip(u){return '<button class="chip" data-unit="'+u.n+'"><span class="d" style="background:'+(u.s==='A'?'var(--go)':'var(--soon)')+'"></span>Unit '+u.n+' <em>Floor '+u.fl+' · '+(u.s==='A'?'ready':WLAB[win(u)].toLowerCase())+'</em></button>'}
 function openDetail(id){
   var p=plan(id);cur=id;
-  var beds='';for(var i=1;i<=p.beds;i++)beds+='<div class="sleep">'+ic('bed')+'<b>Bedroom'+(p.beds>1?' '+i:'')+'</b><small>'+p.rooms.filter(function(r){return r[1]==='bed'})[i-1].slice(4).join(' × ')+' ft, illustrative</small></div>';
-  var t=TOURS[id];
+  var t=TOURS[id], o=openOf(p), bl=BLDG.filter(function(b){return b[1]===p.letter}).map(function(b){return b[0]}), homes=BLDG.reduce(function(a,b){return a+(b[1]===p.letter?b[2]:0)},0);
   $('#dScroll').innerHTML=
-   '<div class="dhero"><div class="car">'+slides(p)+'</div><span class="count">1 / '+p.shots.length+'</span></div>'+
-   '<div class="db"><h1>'+p.name+' at The New Horizon</h1><p style="margin-top:6px">'+spec(p)+'</p><p class="mut">Plan '+p.letter+' · San Antonio, Texas</p>'+
-   '<div class="stats"><div><b>'+p.beds+'</b>'+(p.beds>1?'bedrooms':'bedroom')+'</div><div><b>'+p.baths+'</b>'+(p.baths>1?'baths':'bath')+'</div><div><b>'+p.sqft.toLocaleString('en-US')+'</b>sq ft</div><div><b>'+p.homes+'</b>homes</div></div>'+
-   '<div class="blk"><div class="hl">'+ic('bolt')+'<div><b>All bills included</b><span>Internet and cable come with the home. Covered utilities are confirmed at leasing.</span></div></div>'+
-     '<div class="hl">'+ic('paw')+'<div><b>Pets welcome upon approval</b><span>Up to two dogs and two cats. Breed restrictions apply.</span></div></div>'+
-     '<div class="hl">'+ic('lock')+'<div><b>Gated community</b><span>Entry details are given at move-in.</span></div></div></div>'+
-   '<div class="blk"><p>'+p.name+' is a '+p.beds+'-bedroom, '+p.baths+'-bath home with '+p.sqft.toLocaleString('en-US')+' square feet, central air and heat, ceiling fans, tile floors and an all-electric kitchen with a refrigerator and dishwasher. You\'ll find it in Building'+(p.bldgs.length>1?'s ':' ')+p.bldgs.join(', ').replace(/, (\d+)$/,' and $1')+'.</p></div>'+
-   '<div class="blk"><h2>Where you\'ll sleep</h2><div class="hs" style="margin:0 -20px">'+beds+'</div></div>'+
-   '<div class="blk"><h2>What this home offers</h2>'+rows(APT.slice(0,5))+'<button class="btn w" style="margin-top:20px" id="allAmen">Show all '+(APT.length+COMMUNITY.length)+' amenities</button></div>'+
-   '<div class="blk"><h2>Take a virtual tour</h2><div class="tour">'+(t?'<iframe allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" title="'+p.name+' virtual tour" src="https://my.matterport.com/show/?m='+encodeURIComponent(t)+'&play=1"></iframe>':'<div><b style="font-size:17px">3D walkthrough coming soon</b><br><span style="opacity:.8;font-size:13px">Tour '+p.name+' in person in the meantime.</span></div>')+'</div></div>'+
-   '<div class="blk"><h2>Where you\'ll be</h2><p class="mut" style="margin-bottom:12px">'+ADDRESS+'</p><div class="mapbox"><iframe loading="lazy" title="Map of The New Horizon" src="https://www.google.com/maps?q='+encodeURIComponent(ADDRESS)+'&output=embed"></iframe></div><p style="margin-top:12px">About 15 minutes from downtown, near the San Antonio Botanical Garden, Fort Sam Houston and Alamo Heights shopping and dining.</p></div>'+
-   '<div class="blk"><h2>Getting around</h2>'+
-     '<div class="hl">'+ic('car')+'<div><b>By car</b><span>Rittiman Road connects you to I-35 and Loop 410. Most errands here are easiest by car.</span></div></div>'+
+   '<div class="dhero"><div class="car">'+slides(p)+'</div><div class="segs" style="bottom:30px">'+segs(p.shots.length)+'</div><span class="count">1 / '+p.shots.length+'</span></div>'+
+   '<div class="dh"><h1>'+p.name+'</h1><p style="opacity:.75">Plan '+p.letter+' · Building'+(bl.length>1?'s ':' ')+bl.join(', ')+'</p><div class="g4"><div><b>'+p.beds+'</b>'+(p.beds>1?'beds':'bed')+'</div><div><b>'+p.baths+'</b>'+(p.baths>1?'baths':'bath')+'</div><div><b>'+p.sqft.toLocaleString('en-US')+'</b>sq ft</div><div><b>'+homes+'</b>homes</div></div></div>'+
+   '<div class="blk"><h2>Open homes</h2>'+(o.length?'<div class="opts">'+o.map(unitChip).join('')+'</div><p class="mut" style="font-size:13px;margin-top:10px">Tap a home to see it on the 3D map.</p>':'<p class="mut">Nothing in this plan is open right now. Join the waitlist and the office will call when one comes up.</p>')+'</div>'+
+   '<div class="blk"><h2>Monthly cost</h2><div class="cost"><div><span>List rent</span><b>'+money(p.rent)+'</b></div>'+CHARGES.map(function(c){return '<div class="mut"><span>'+c[0]+'</span><span>'+money(c[1])+'</span></div>'}).join('')+'<div class="t"><span>About, all in</span><span>'+money(p.rent+EXTRA)+'</span></div></div><p class="mut" style="font-size:13px;margin-top:10px">Charges are flat, not metered, based on current leases. Leasing confirms what your lease covers.</p></div>'+
+   '<div class="blk"><h2>Layout</h2><div style="background:var(--bg);border-radius:16px;padding:14px">'+planSVG(p,true)+'</div><p class="mut" style="font-size:13px;margin-top:10px">Illustrative layout sized to '+p.sqft.toLocaleString('en-US')+' sq ft. Ask for the measured plan when you visit.</p></div>'+
+   '<div class="blk"><h2>In the home</h2>'+rows(APT.slice(0,5))+'<button class="btn ol w" style="margin-top:16px" id="allAmen">See all '+(APT.length+COMMUNITY.length)+' features</button></div>'+
+   '<div class="blk"><h2>Walk through it</h2><div class="tour">'+(t?'<iframe allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" title="'+p.name+' virtual tour" src="https://my.matterport.com/show/?m='+encodeURIComponent(t)+'&play=1"></iframe>':'<div><b style="font-size:17px">3D walkthrough coming soon</b><br><span style="opacity:.8;font-size:13px">Book an in-person or virtual visit in the meantime.</span></div>')+'</div></div>'+
+   '<div class="blk"><h2>Location</h2><p class="mut" style="margin-bottom:12px">'+ADDRESS+'</p><div class="mapbox"><iframe loading="lazy" title="Map of The New Horizon" src="https://www.google.com/maps?q='+encodeURIComponent(ADDRESS)+'&output=embed"></iframe></div>'+
+     '<div class="hl" style="margin-top:10px">'+ic('car')+'<div><b>By car</b><span>Rittiman Road connects you to I-35 and Loop 410. Most errands here are easiest by car.</span></div></div>'+
      '<div class="hl">'+ic('bus')+'<div><b>By bus</b><span>VIA stops nearby at Rittiman and Goldfield. Every VIA bus is wheelchair accessible.</span></div></div>'+
      '<div class="hl">'+ic('access')+'<div><b>Paratransit</b><span>VIAtrans offers shared rides for riders with disabilities who qualify.</span></div></div>'+
-     '<p style="margin-top:14px;font-weight:600">Directions to The New Horizon</p><div class="go"><a href="'+dirTo('driving')+'" target="_blank" rel="noopener">'+ic('car')+'Drive</a><a href="'+dirTo('transit')+'" target="_blank" rel="noopener">'+ic('bus')+'Transit</a><a href="'+dirTo('walking')+'" target="_blank" rel="noopener">'+ic('walk')+'Walk</a></div>'+
-     '<p style="margin-top:18px;font-weight:600">Travel time from home</p><div class="pl">'+PLACES.map(function(x){return '<a href="'+dirFrom(x[2])+'" target="_blank" rel="noopener" aria-label="Directions from The New Horizon to '+x[0]+'">'+ic('pin')+'<span>'+x[0]+'<small>'+x[1]+'</small></span>'+ic('chev','').replace('class="i"','class="i g"')+'</a>'}).join('')+'</div></div>'+
-   '<div class="blk"><h2>Accessibility</h2>'+
-     (ACCESS.length?rows(ACCESS.map(function(a){return ['check',a[0],a[1]]}))+'<div style="height:14px"></div>':'')+
-     '<div class="hl">'+ic('home')+'<div><b>Ground-floor homes</b><span>Ask which '+p.name+' homes are on the ground floor when you tour.</span></div></div>'+
+     '<p class="lab">Directions here</p><div class="go3"><a href="'+dirTo('driving')+'" target="_blank" rel="noopener">'+ic('car')+'Drive</a><a href="'+dirTo('transit')+'" target="_blank" rel="noopener">'+ic('bus')+'Transit</a><a href="'+dirTo('walking')+'" target="_blank" rel="noopener">'+ic('walk')+'Walk</a></div>'+
+     '<p class="lab">Travel time from home</p><div class="pl">'+PLACES.map(function(x){return '<a href="'+dirFrom(x[2])+'" target="_blank" rel="noopener" aria-label="Directions from The New Horizon to '+x[0]+'">'+ic('pin')+'<span>'+x[0]+'<small>'+x[1]+'</small></span><svg class="i g"><use href="#i-chev"/></svg></a>'}).join('')+'</div></div>'+
+   '<div class="blk"><h2>Accessibility</h2>'+(ACCESS.length?rows(ACCESS.map(function(a){return ['check',a[0],a[1]]}))+'<div style="height:12px"></div>':'')+
+     '<div class="hl">'+ic('stairs')+'<div><b>Ground-floor homes</b><span>Homes marked Floor 1 on the map have no stairs to climb. Floors are indicative until confirmed.</span></div></div>'+
      '<div class="hl">'+ic('access')+'<div><b>Tell us what you need</b><span>Accessible parking, a step-free route or a change to your home: the leasing team will go through what\'s possible.</span></div></div>'+
-     '<div style="display:flex;gap:10px;margin-top:14px"><a class="btn" style="flex:1" href="'+TEL+'">Call us</a><button class="btn" style="flex:1" id="dAccess">Add to tour</button></div></div>'+
-   '<div class="blk"><h2>Move-in ready</h2><p class="mut" style="margin-bottom:14px">Every home goes through a 49-point inspection before you get the keys, including:</p>'+rows(CHECKS.map(function(c){return ['check',c,'']}))+'</div>'+
-   '<div class="blk"><h2>Meet your leasing team</h2><div style="display:flex;gap:14px;align-items:center"><span class="av">'+ic('home')+'</span><div><b>The New Horizon leasing office</b><br><span class="mut">Managed by Oak Leaf Management</span></div></div><p style="margin:14px 0">Mon to Fri 8 AM to 6 PM · Sat 10 AM to 4 PM · Closed Sun</p><div style="display:flex;gap:10px"><a class="btn" style="flex:1" href="'+TEL+'">Call</a><button class="btn" style="flex:1" id="dMsg">Message</button></div></div>'+
-   '<div class="blk"><h2>Things to know</h2><div class="kv"><div><b>Applying</b><span class="mut">Each adult 18+ completes a separate application online.</span></div><div><b>Pets</b><span class="mut">Welcome upon approval. A restricted breed list applies, so call first.</span></div><div><b>Rent</b><span class="mut">'+money(p.rent)+' a month as listed on December 6, 2026. Confirm today\'s rate with the office.</span></div></div><a class="btn w" style="margin-top:18px" href="'+APPLY+'" target="_blank" rel="noopener">Apply online</a></div></div>';
-  $('#dBar').innerHTML='<div class="p"><b>'+money(p.rent)+'</b> month<small>'+availText(p)+' · All bills included</small></div><button class="btn pri" id="dBook">Request tour</button>';
-  $('#dHeart').classList.toggle('on',saved.indexOf(id)>-1);
+     '<div style="display:flex;gap:10px;margin-top:12px"><a class="btn ol f" href="'+TEL+'">Call us</a><button class="btn ol f" id="dAccess">Add to visit</button></div></div>'+
+   '<div class="blk"><h2>Move-in ready</h2><p class="mut" style="margin-bottom:12px">Every home goes through a 49-point inspection before you get the keys, including:</p>'+rows(CHECKS.map(function(c){return ['check',c,'']}))+'</div>'+
+   '<div class="blk"><h2>Before you apply</h2><div class="kv"><div><b>Applying</b><span class="mut">Each adult 18+ completes a separate application online. Deposits are quoted after screening.</span></div><div><b>Pets</b><span class="mut">Welcome upon approval, typically $25 a month. Call first about breed rules.</span></div><div><b>Office</b><span class="mut">Mon to Fri 8 AM to 6 PM · Sat 10 AM to 4 PM · Closed Sun</span></div></div><div style="display:flex;gap:10px;margin-top:16px"><a class="btn f" href="'+APPLY+'" target="_blank" rel="noopener">Apply online</a><button class="btn ol f" id="dMsg">Quick answers</button></div></div>';
+  $('#dBar').innerHTML='<div class="p"><b>'+money(p.rent)+'</b> /mo<small>'+availLine(p)+'</small></div><a class="btn ol sq" href="'+TEL+'" aria-label="Call the leasing office">'+ic('phone')+'</a><button class="btn go" id="dBook">'+(o.length?'Book a visit':'Join waitlist')+'</button>';
+  $('#dSave').classList.toggle('on',saved.indexOf(id)>-1);
   $('#dScroll').scrollTop=0;$('#dtop').classList.remove('solid');
   wireCar($('#dScroll'));
   $('#allAmen').onclick=function(){show('amen')};
-  $('#dBook').onclick=function(){openBook(id,'tour')};
+  $('#dBook').onclick=function(){openBook(id,o.length?'tour':'wait')};
   $('#dMsg').onclick=openChat;
   $('#dAccess').onclick=function(){openBook(id,'tour');toast('Choose your access needs below')};
   if(stack.indexOf('detail')<0)show('detail');
 }
-$('#dScroll').addEventListener('scroll',function(){$('#dtop').classList.toggle('solid',this.scrollTop>this.clientWidth*.75-60)},{passive:true});
-$('#dHeart').onclick=function(){if(cur)toggleSave(cur)};
+$('#dScroll').addEventListener('scroll',function(){$('#dtop').classList.toggle('solid',this.scrollTop>this.clientWidth*.75-70)},{passive:true});
+$('#dScroll').addEventListener('click',function(e){var b=e.target.closest('[data-unit]');if(!b)return;var n=+b.dataset.unit;closeAll();setTimeout(function(){state.w=state.b=state.fl=null;state.match=null;go('map');selectUnit(n)},80)});
+$('#dSave').onclick=function(){if(cur)toggleSave(cur)};
 $('#dShare').onclick=function(){var p=plan(cur),d={title:p.name+' at The New Horizon',text:p.name+': '+spec(p)+', '+money(p.rent)+' a month.',url:location.href.split('#')[0]+'#'+p.id};
   if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){toast('Link copied')})}else toast(d.url)};
-$('#amenAll').innerHTML='<h1 style="margin-bottom:6px">What this home offers</h1><div class="blk"><h2>In your home</h2>'+rows(APT)+'</div><div class="blk"><h2>In the community</h2>'+rows(COMMUNITY)+'</div>';
+$('#amenAll').innerHTML='<div class="blk"><h2>In your home</h2>'+rows(APT)+'</div><div class="blk"><h2>In the community</h2>'+rows(COMMUNITY)+'</div>';
 
-/* ============ Search sheet ============ */
-$('#openSearch').onclick=function(){syncSearch();show('search')};
-$('#accs').addEventListener('click',function(e){var a=e.target.closest('.acc>button');if(!a)return;$$('.acc').forEach(function(x){x.classList.toggle('open',x===a.parentNode)})});
-function syncSearch(){
-  $('#oBeds').innerHTML=[[0,'Any'],[1,'1 bedroom'],[2,'2 bedrooms'],[3,'3 bedrooms']].map(function(o){return '<button class="chip" data-b="'+o[0]+'" aria-pressed="'+(F.beds===o[0])+'">'+o[1]+'</button>'}).join('');
-  $('#sBeds').textContent=F.beds?F.beds+(F.beds>1?' bedrooms':' bedroom'):'Any';
-  $('#rent').value=F.max;$('#rentLab').textContent=F.max>=1700?'Any rent':'Up to '+money(F.max)+' a month';$('#sRent').textContent=F.max>=1700?'Any':'Up to '+money(F.max);
-  $('#when').value=F.date;$('#when').min=new Date().toISOString().slice(0,10);$('#sWhen').textContent=F.date?fmtDate(F.date):'Add date';
-  var S=[['ad','Adults','Ages 18 or above',1],['ch','Children','Ages 0 to 17',0],['pets','Pets','Up to 2 dogs and 2 cats, upon approval',0]];
-  $('#steps').innerHTML=S.map(function(s){var max=s[0]==='pets'?4:8;return '<div class="step"><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span><span class="c"><button data-s="'+s[0]+'" data-d="-1" aria-label="Fewer '+s[1].toLowerCase()+'"'+(F[s[0]]<=s[3]?' disabled':'')+'>−</button><span>'+F[s[0]]+'</span><button data-s="'+s[0]+'" data-d="1" aria-label="More '+s[1].toLowerCase()+'"'+(F[s[0]]>=max?' disabled':'')+'>+</button></span></div>'}).join('');
-  var n=F.ad+F.ch;$('#sWho').textContent=(n>1||F.pets)?n+' resident'+(n>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):''):'Add residents';
+/* ============ Finder (guided match) ============ */
+var fn={when:'now',beds:'0',pref:{},budget:1600,top:[]};
+var FOPT={when:[['now','Right away'],['30','Within a month'],['any','I\'m flexible']],beds:[['0','Any'],['1','1'],['2','2'],['3','3']],pref:[['nostairs','No stairs'],['up','Nobody above me'],['cool','Cooler afternoons'],['bright','Steady daylight'],['pet','I have a pet']]};
+function rank(){
+  fn.top=all.filter(function(u){return u.s!=='L'}).map(function(u){var p=PL[u.p],w=win(u),f=facingOf(u),cost=p.rent+EXTRA,s=50,why=[];
+    if(fn.when==='now'){if(u.s==='A'){s+=25;why.push('ready now')}else s-=25}
+    else if(fn.when==='30'){if(w==='now'||w==='30'){s+=20;why.push(u.s==='A'?'ready now':'opens within 30 days')}else s-=10}
+    else if(u.s==='A')why.push('ready now');
+    if(fn.beds!=='0'){if(p.beds===+fn.beds){s+=20;why.push(p.beds+' bedroom')}else s-=40}
+    if(cost<=fn.budget){s+=15;why.push(money(fn.budget-cost)+' under budget')}else{s-=Math.min(40,Math.round((cost-fn.budget)/10));why.push(money(cost-fn.budget)+' over budget')}
+    if(fn.pref.nostairs){if(u.fl===1){s+=10;why.push('ground floor')}else s-=8}
+    if(fn.pref.up){if(u.fl===2){s+=10;why.push('top floor')}else s-=8}
+    if(fn.pref.cool){if(f.indexOf('west')<0){s+=8;why.push('no west windows')}else s-=6}
+    if(fn.pref.bright){if(f.indexOf('south')>-1){s+=8;why.push('south light')}}
+    if(fn.pref.pet){why.push('pets welcome');if(u.fl===1)s+=4}
+    return {u:u,r:s,s:Math.max(0,Math.min(99,Math.round(s*.82))),why:why,cost:cost}}).sort(function(a,b){return b.r-a.r}).slice(0,5);
+  $('#fnBv').textContent=money(fn.budget);
+  $('#fnRes').innerHTML=fn.top.length?fn.top.map(function(m){return '<div class="mrow"><span class="score" style="--v:'+m.s+'"><span>'+m.s+'</span></span><span><b>Unit '+m.u.n+', '+PL[m.u.p].name+'</b><br>'+money(m.cost)+' a month all in<br><span class="why">'+m.why.join(' · ')+'</span></span><button class="btn" data-n="'+m.u.n+'">View</button></div>'}).join(''):'<p class="mut">No open homes right now.</p>';
 }
-$('#oBeds').addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;F.beds=+b.dataset.b;syncSearch()});
-$('#rent').addEventListener('input',function(){F.max=+this.value;$('#rentLab').textContent=F.max>=1700?'Any rent':'Up to '+money(F.max)+' a month';$('#sRent').textContent=F.max>=1700?'Any':'Up to '+money(F.max)});
-$('#when').addEventListener('change',function(){F.date=this.value;syncSearch()});
-$('#steps').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;F[b.dataset.s]+=+b.dataset.d;syncSearch()});
-$('#clearAll').onclick=function(){F={beds:0,max:1700,date:'',ad:1,ch:0,pets:0};syncSearch()};
-$('#doSearch').onclick=function(){sort='';cat=F.beds?'b'+F.beds:'';renderCats();renderList();history.back();go('explore')};
-
-/* ============ Map ============ */
-function bldPlan(n){return PLANS.filter(function(p){return p.bldgs.indexOf(n)>-1})[0]}
-$('#openMap').onclick=function(){
-  var ok=matches().map(function(p){return p.id}), s='<svg class="g" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8h100" stroke="#fff" stroke-width="5"/><path d="M6 0v100" stroke="#fff" stroke-width="4"/><path d="M6 44h90M52 8v84M6 82h90" stroke="#f1f1ee" stroke-width="2.4" fill="none"/><ellipse cx="47" cy="43" rx="5" ry="2.6" fill="#8fd0e8"/><ellipse cx="62" cy="65" rx="5" ry="2.6" fill="#8fd0e8"/><rect x="28" y="59" width="7" height="4" rx="1" fill="#f0c98a"/>'+Object.keys(BLD).map(function(n){var on=ok.indexOf(bldPlan(+n).id)>-1;return '<rect x="'+(BLD[n][0]-7)+'" y="'+(BLD[n][1]-1)+'" width="14" height="5.5" rx=".8" fill="'+(on?'#f6efe6':'#e6ebe2')+'" stroke="'+(on?'#b9a58d':'#cfd8cb')+'" stroke-width=".3"/>'}).join('')+'</svg><span class="mnote">Schematic community map, not to scale</span>';
-  Object.keys(BLD).forEach(function(n){var p=bldPlan(+n);if(ok.indexOf(p.id)<0)return;s+='<button class="pp" data-n="'+n+'" data-id="'+p.id+'" style="left:'+BLD[n][0]+'%;top:'+(BLD[n][1]+1.7)+'%" aria-label="Building '+n+', '+p.name+', '+money(p.rent)+' a month">'+money(p.rent)+'</button>'});
-  $('#site').innerHTML=s+'<div id="mcard"></div>';show('mapv');
-};
-$('#site').addEventListener('click',function(e){
-  var b=e.target.closest('.pp');
-  if(b){$$('.pp').forEach(function(x){x.classList.toggle('on',x===b)});var p=plan(b.dataset.id);
-    $('#mcard').innerHTML='<button class="mcard" data-open="'+p.id+'"><span class="th">'+planSVG(p)+'</span><span class="tx"><b>'+p.name+' · Building '+b.dataset.n+'</b><span class="mut">'+spec(p)+'</span><span class="mut">'+availText(p)+'</span><span><b>'+money(p.rent)+'</b> month</span></span></button>';return}
-  var c=e.target.closest('[data-open]');if(c){openDetail(c.dataset.open);return}
-  $('#mcard').innerHTML='';$$('.pp').forEach(function(x){x.classList.remove('on')});
+function renderFinder(){
+  $$('#finder .opts').forEach(function(g){var k=g.dataset.k;g.innerHTML=FOPT[k].map(function(o){var on=k==='pref'?!!fn.pref[o[0]]:fn[k]===o[0];return '<button class="chip" data-v="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+'</button>'}).join('')});
+  $('#fnB').value=fn.budget;rank();
+}
+$('#finder').addEventListener('click',function(e){
+  var b=e.target.closest('.opts .chip');
+  if(b){var k=b.parentNode.dataset.k,v=b.dataset.v;
+    if(k==='pref'){fn.pref[v]=!fn.pref[v];if(fn.pref[v]&&v==='nostairs')fn.pref.up=false;if(fn.pref[v]&&v==='up')fn.pref.nostairs=false}else fn[k]=v;
+    renderFinder();return}
+  var n=e.target.closest('[data-n]');if(n){var num=+n.dataset.n;history.back();setTimeout(function(){go('map');selectUnit(num)},80)}
 });
+$('#fnB').addEventListener('input',function(){fn.budget=+this.value;rank()});
+$('#openFinder').onclick=function(){renderFinder();show('finder')};
+function setMatch(on){state.match=on?new Set(fn.top.map(function(m){return m.u.n})):null;if(on){state.w=state.b=state.fl=null}refreshMap()}
+$('#fnMap').onclick=function(){history.back();setTimeout(function(){setMatch(true);go('map')},80)};
+$('#fnClr').onclick=function(){fn={when:'now',beds:'0',pref:{},budget:1600,top:[]};renderFinder();setMatch(false);toast('Matches cleared')};
 
-/* ============ Tour / waitlist request ============ */
+/* ============ Map: filters, list, cards ============ */
+var mview='3d', map3d=null, mapTried=false;
+function renderFilters(){
+  var c={now:0,'30':0,'60':0,tbd:0};all.forEach(function(u){var w=win(u);if(w)c[w]++});
+  var h='<button class="chip" id="fFind">'+ic('spark')+'Match</button>';
+  if(state.match)h+='<button class="chip m" id="fMatch">Your '+state.match.size+' matches ✕</button>';
+  h+='<span class="sep"></span>'+[['now','Now','var(--go)'],['30','30 days','var(--soon)'],['60','31 to 60','#E3BE7F'],['tbd','Soon','#fff;box-shadow:inset 0 0 0 2px var(--soon)']].map(function(x){return '<button class="chip" data-f="w" data-v="'+x[0]+'" aria-pressed="'+(state.w===x[0])+'"><span class="d" style="background:'+x[2]+'"></span>'+x[1]+' <em>'+c[x[0]]+'</em></button>'}).join('');
+  h+='<span class="sep"></span>'+[1,2,3].map(function(b){return '<button class="chip" data-f="b" data-v="'+b+'" aria-pressed="'+(+state.b===b)+'">'+b+' bed</button>'}).join('');
+  h+='<span class="sep"></span>'+[[1,'Floor 1'],[2,'Floor 2']].map(function(f){return '<button class="chip" data-f="fl" data-v="'+f[0]+'" aria-pressed="'+(+state.fl===f[0])+'">'+f[1]+'</button>'}).join('');
+  var sl=$('#filters').scrollLeft;$('#filters').innerHTML=h;$('#filters').scrollLeft=sl;
+}
+$('#filters').addEventListener('click',function(e){
+  if(e.target.closest('#fFind')){renderFinder();show('finder');return}
+  if(e.target.closest('#fMatch')){setMatch(false);return}
+  var b=e.target.closest('[data-f]');if(!b)return;var k=b.dataset.f,v=b.dataset.v;state[k]=String(state[k])===v?null:v;refreshMap();
+});
+function shown(){return all.filter(function(u){return u.s!=='L'&&matches(u)}).sort(function(a,b){return (a.s==='A'?0:1)-(b.s==='A'?0:1)||a.n-b.n})}
+function renderStrip(){var a=shown();$('#strip').innerHTML=a.length?a.map(function(u){return '<button class="chip" data-unit="'+u.n+'" aria-pressed="'+(state.unit===u.n)+'"><span class="d" style="background:'+(u.s==='A'?'var(--go)':'var(--soon)')+'"></span>'+u.n+' <em>'+PL[u.p].name.replace('The ','')+'</em></button>'}).join(''):'<span class="mut" style="font-size:13px;padding:8px 0">No open homes match these filters.</span>'}
+function renderListV(){var a=shown();$('#listv').innerHTML=a.length?a.map(function(u){var p=PL[u.p];return '<button class="urow" data-unit="'+u.n+'"><span class="un '+u.s+'">'+u.n+'</span><span><b>'+p.name+'</b> · Bldg '+u.b+' · Floor '+u.fl+'<small>'+p.beds+' bed · '+WLAB[win(u)]+'</small></span><span class="pr">'+money(p.rent)+'<small>/mo</small></span></button>'}).join('')+'<div style="height:150px"></div>':'<p class="mut" style="padding:20px;text-align:center">No open homes match these filters.</p>'}
+function renderCard(){
+  var el=$('#mcard');
+  if(state.unit){var u=byNum[state.unit],p=PL[u.p];
+    el.innerHTML='<div class="mcard"><div class="hd"><span class="un '+u.s+'">'+u.n+'</span><span><b>Unit '+u.n+' · '+p.name+'</b><br><span class="mut" style="font-size:13px">Building '+u.b+' · Floor '+u.fl+' · '+spec(p)+'</span></span><button class="x" id="mcX" aria-label="Close">'+ic('close')+'</button></div><span style="font-size:13.5px">'+(u.s==='L'?'Not available right now.':whenText(u))+'</span><b>'+money(p.rent)+' /mo rent · about '+money(p.rent+EXTRA)+' all in</b><div class="acts"><button class="btn ol f" data-plan="'+p.id+'">Plan details</button>'+(u.s==='L'?'':'<button class="btn go f" data-book="'+u.n+'">Book a visit</button>')+'</div></div>';
+  }else if(state.bldg){var us=all.filter(function(x){return x.b===state.bldg}),pp=PL[us[0].p],op=us.filter(function(x){return x.s!=='L'});
+    el.innerHTML='<div class="mcard"><div class="hd"><span class="un" style="background:var(--ink)">'+state.bldg+'</span><span><b>Building '+state.bldg+' · '+pp.name+'</b><br><span class="mut" style="font-size:13px">'+us.length+' homes · '+op.filter(function(x){return x.s==='A'}).length+' ready now · '+op.filter(function(x){return x.s==='S'}).length+' opening soon</span></span><button class="x" id="mcX" aria-label="Close">'+ic('close')+'</button></div>'+(op.length?'<div class="us">'+op.map(unitChip).join('')+'</div>':'<span class="mut" style="font-size:13.5px">Every home here is occupied or being prepared.</span>')+'<div class="acts"><button class="btn ol f" data-plan="'+pp.id+'">'+pp.name+' details</button></div></div>';
+  }else el.innerHTML='';
+}
+function refreshMap(){renderFilters();renderStrip();renderCard();if(mview==='list')renderListV();if(map3d)map3d.update()}
+function selectUnit(n){var u=byNum[n];state.unit=n;state.bldg=u.b;refreshMap()}
+function selectBldg(b){state.bldg=b;state.unit=null;refreshMap()}
+$('#v-map').addEventListener('click',function(e){
+  if(e.target.closest('#mcX')){state.unit=null;state.bldg=null;refreshMap();return}
+  var u=e.target.closest('[data-unit]');if(u){selectUnit(+u.dataset.unit);return}
+  var p=e.target.closest('[data-plan]');if(p){openDetail(p.dataset.plan);return}
+  var b=e.target.closest('[data-book]');if(b){var x=byNum[+b.dataset.book];openBook(PL[x.p].id,'tour',x.n)}
+});
+function setView(v){mview=v;$$('#mview button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v===v)});
+  $('#listv').hidden=v!=='list';$('#zc').hidden=$('#mnote').hidden=v!=='3d';if(v==='list')renderListV();if(map3d)map3d.active=v==='3d'&&tab==='map'}
+$('#mview').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setView(b.dataset.v)});
+function loadScript(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function enterMap(){
+  refreshMap();
+  if(map3d){map3d.active=mview==='3d';map3d.resize();return}
+  if(mapTried)return;mapTried=true;
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(function(){return loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js')}).then(function(){
+    map3d=build3d($('#scene'));$('#mload').hidden=true;map3d.active=mview==='3d'&&tab==='map';map3d.update();
+  }).catch(function(){$('#mload').textContent='The 3D model could not load here. The list shows the same homes.';setView('list')});
+}
+
+/* ============ 3D community model (three.js) ============ */
+function build3d(host){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=function(){return host.clientWidth||1}, H=function(){return host.clientHeight||1};
+  var renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W(),H());
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  var scene=new THREE.Scene();scene.background=new THREE.Color('#EEF3F8');
+  var camera=new THREE.PerspectiveCamera(42,W()/H(),1,1400);
+  var HOME_T=new THREE.Vector3(0,0,3), HOME_POS=new THREE.Vector3(0,108,112);
+  var controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.maxPolarAngle=1.32;controls.minDistance=22;controls.maxDistance=420;controls.screenSpacePanning=false;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a8c,.75));
+  var sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(-60,120,70);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-110,right:110,top:80,bottom:-80,near:10,far:300});scene.add(sun);
+  var M=function(c){return new THREE.MeshLambertMaterial({color:c})};
+  function box(w,h,d,mat,x,y,z,cast){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast!==false;m.receiveShadow=true;scene.add(m);return m}
+  var sx=function(x){return (x-715)/10}, sz=function(y){return (y-520)/10};
+  var P={lawn:0xc4e0bd,outside:0xe3ebf3,road:0x4b566b,line:0xf2f2ea,wall:0xfaf7f0,roof:0x25345a,trim:0xd5cfc2};
+  var FONT="'Schibsted Grotesk',system-ui,sans-serif";
+  function rr(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)}
+  // ground
+  var g1=new THREE.Mesh(new THREE.PlaneGeometry(600,500),M(P.outside));g1.rotation.x=-Math.PI/2;g1.receiveShadow=true;scene.add(g1);
+  var lawn=new THREE.Mesh(new THREE.PlaneGeometry(152,106),M(P.lawn));lawn.rotation.x=-Math.PI/2;lawn.position.set(sx(715)+.8,.02,sz(520));lawn.receiveShadow=true;scene.add(lawn);
+  // roads
+  var roadM=M(P.road), lineM=new THREE.MeshBasicMaterial({color:P.line});
+  function flat(w,d,x,z,mat,y){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat||roadM);m.rotation.x=-Math.PI/2;m.position.set(x,y||.05,z);m.receiveShadow=true;scene.add(m);return m}
+  var L={x0:sx(132),x1:sx(1368),z0:sz(140),z1:sz(852)}, RW=3;
+  flat(L.x1-L.x0+RW,RW,(L.x0+L.x1)/2,L.z0);flat(L.x1-L.x0+RW,RW,(L.x0+L.x1)/2,L.z1);
+  flat(RW,L.z1-L.z0,L.x0,(L.z0+L.z1)/2);flat(RW,L.z1-L.z0,L.x1,(L.z0+L.z1)/2);
+  var GX=sx(-56),z,x;flat(5,400,GX,0);for(z=-190;z<190;z+=6)flat(.25,2.6,GX,z,lineM,.07);
+  flat(L.x0-GX,2.2,(GX+L.x0)/2,sz(708));
+  box(.4,1.6,.4,M(0x333a3f),L.x0-3,.8,sz(708)-1.6);box(5,.25,.25,M(0xc9821a),L.x0-5.5,1.5,sz(708)-1.6,false);
+  for(x=L.x0+4;x<L.x1-3;x+=5){flat(2.2,.2,x,L.z0,lineM,.07);flat(2.2,.2,x,L.z1,lineM,.07)}
+  for(z=L.z0+4;z<L.z1-3;z+=5){flat(.2,2.2,L.x0,z,lineM,.07);flat(.2,2.2,L.x1,z,lineM,.07)}
+  function label(text,w,fg){var c=document.createElement('canvas');c.width=512;c.height=96;var q=c.getContext('2d');
+    q.fillStyle='rgba(255,255,255,.92)';rr(q,4,4,504,88,22);q.fill();q.fillStyle=fg||'#14213D';q.font='800 52px '+FONT;q.textAlign='center';q.fillText(text,256,62);
+    var s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(w,w*96/512,1);s.renderOrder=5;scene.add(s);return s}
+  label('Goldfield Drive',16).position.set(GX,2.5,-40);
+  label('Rittiman Rd this way',15,'#51607A').position.set(GX,2.5,-62);
+  label('Gated entry',10).position.set(GX+9,3,sz(708)+3);
+  // amenities
+  var poolM=M(0x8fd0e3),deck=M(0xe9e4d6);
+  [[375,402,9,4.4],[940,420,8,4]].forEach(function(a){box(a[2]+1.6,.2,a[3]+1.6,deck,sx(a[0]),.1,sz(a[1]),false);box(a[2],.12,a[3],poolM,sx(a[0]),.22,sz(a[1]),false)});
+  box(11,3,4.4,M(0x14213D),sx(225),1.5,sz(762));label('Leasing office',9).position.set(sx(225),5.2,sz(762));
+  var pg=sx(1120),pz=sz(250);box(3,.15,3,M(0xd9b98c),pg,.08,pz,false);box(.25,2,.25,M(0xc9821a),pg-1,1,pz);box(.25,2,.25,M(0xc9821a),pg+1,1,pz);box(2.4,.25,.25,M(0x3D5AFE),pg,2,pz);
+  // trees
+  var trunk=M(0x7a5c3e),leaf=M(0x5f8f62),leaf2=M(0x4c7d55);
+  function tree(tx,tz,s){box(.35*s,1.6*s,.35*s,trunk,tx,.8*s,tz);var m=new THREE.Mesh(new THREE.SphereGeometry(1.5*s,10,8),Math.random()>.5?leaf:leaf2);m.position.set(tx,2.4*s,tz);m.castShadow=true;scene.add(m)}
+  [[600,420],[1150,420],[1050,600],[1200,720],[560,760],[820,760],[1180,560],[1000,950],[1250,950],[400,960],[300,470],[700,470],[850,300],[560,330]].forEach(function(a){tree(sx(a[0]),sz(a[1]),.9+Math.random()*.4)});
+  for(z=-50;z<55;z+=8)tree(GX-6,z,1.1);
+  // unit tiles
+  var COL={A:'#0B8F5A',S:'#F29F05',L:'#E4E9F0'};
+  function unitTex(u){var c=document.createElement('canvas');c.width=128;c.height=96;var q=c.getContext('2d'),wn=win(u);
+    q.fillStyle=wn==='tbd'?'#FFFFFF':wn==='60'?'#E3BE7F':COL[u.s];q.fillRect(0,0,128,96);
+    if(wn==='tbd'){q.strokeStyle=COL.S;q.lineWidth=10;q.strokeRect(5,5,118,86)}
+    q.textAlign='center';q.textBaseline='middle';
+    if(u.s==='L'){q.fillStyle='#B2BCCB';q.font='500 34px '+FONT}
+    else{q.fillStyle=u.s==='S'?'#1c1300':'#fff';q.font='800 56px '+FONT;q.strokeStyle='rgba(255,255,255,.9)';q.lineWidth=6;q.strokeRect(3,3,122,90)}
+    if(u.s==='S'){q.font='800 46px '+FONT;q.fillText(u.n,64,38);q.font='700 22px '+FONT;q.fillText(wn==='30'?'within 30 days':wn==='60'?'31 to 60 days':'date to confirm',64,74)}
+    else q.fillText(u.n,64,50);var t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+  function roofTex(b,o,len){var us=all.filter(function(u){return u.b===b}),ready=us.filter(function(u){return u.s==='A'}).length,soon=us.filter(function(u){return u.s==='S'}).length;
+    var h=o==='h',cw=h?Math.round(64*len):384,ch=h?384:Math.round(64*len),c=document.createElement('canvas');c.width=cw;c.height=ch;var q=c.getContext('2d');
+    q.fillStyle='#25345A';q.fillRect(0,0,cw,ch);q.strokeStyle='#3D4E7C';q.lineWidth=10;q.strokeRect(12,12,cw-24,ch-24);
+    q.textAlign='center';q.textBaseline='middle';q.fillStyle='#fff';
+    var tag=ready?[ready+' ready','#0B8F5A']:soon?[soon+' soon','#F29F05']:['Full','#6b7680'];
+    if(h){q.font='800 220px '+FONT;q.fillText(b,cw/2-Math.min(260,cw*.18),ch/2+12);
+      var px=cw/2+Math.min(150,cw*.12);q.fillStyle=tag[1];rr(q,px-120,ch/2-50,240,100,50);q.fill();q.fillStyle='#fff';q.font='700 60px '+FONT;q.fillText(tag[0],px,ch/2+4)}
+    else{q.font='800 200px '+FONT;q.fillText(b,cw/2,ch/2-60);q.fillStyle=tag[1];rr(q,cw/2-150,ch/2+60,300,100,50);q.fill();q.fillStyle='#fff';q.font='700 60px '+FONT;q.fillText(tag[0],cw/2,ch/2+112)}
+    var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t}
+  var roofs={},FH=3.2,CELL=4.2,tiles={},bodies=[],bcenter={};
+  var wallM=M(P.wall),roofM=M(P.roof),trimM=M(P.trim);
+  var loopC=new THREE.Vector3((L.x0+L.x1)/2,0,(L.z0+L.z1)/2);
+  POS.forEach(function(q){var b=q[0],px=q[1],py=q[2],o=q[3];
+    var us=all.filter(function(u){return u.b===b}),f2=us.filter(function(u){return u.fl===2}),f1=us.filter(function(u){return u.fl===1}),n=Math.max(f1.length,f2.length);
+    var len=n*CELL+1.2,dep=6,cx,cz;
+    if(o==='h'){cx=sx(px+(38+42*n)/2);cz=sz(py+52)}else{cx=sx(px+50);cz=sz(py+(56+32*n)/2)}
+    var W_=o==='h'?len:dep,D_=o==='h'?dep:len;
+    var body=box(W_,FH*2,D_,wallM,cx,FH,cz);body.userData.b=b;bodies.push(body);
+    var rb=box(W_+.6,.5,D_+.6,roofM,cx,FH*2+.25,cz);rb.userData.b=b;bodies.push(rb);
+    var rt=new THREE.Mesh(new THREE.PlaneGeometry(W_+.6,D_+.6),new THREE.MeshBasicMaterial({map:roofTex(b,o,len)}));
+    rt.rotation.x=-Math.PI/2;rt.position.set(cx,FH*2+.52,cz);rt.userData.b=b;scene.add(rt);bodies.push(rt);roofs[b]=rt;
+    box(W_+.2,.18,D_+.2,trimM,cx,FH,cz,false);
+    bcenter[b]={x:cx,z:cz,o:o,n:n};
+    [[f2,FH*1.5],[f1,FH*.5]].forEach(function(fa){fa[0].forEach(function(u,i){
+      var tex=unitTex(u),off=-len/2+.6+CELL/2+i*CELL;
+      [1,-1].forEach(function(side){
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(CELL-.45,FH-.7),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+        if(o==='h'){m.position.set(cx+off,fa[1],cz+side*(dep/2+.03));if(side<0)m.rotation.y=Math.PI}
+        else{m.position.set(cx+side*(dep/2+.03),fa[1],cz+off);m.rotation.y=side*Math.PI/2}
+        m.userData.n=u.n;scene.add(m);(tiles[u.n]=tiles[u.n]||[]).push(m);
+      });
+    })});
+  });
+  // floating pins over every open home
+  var pins={};
+  all.filter(function(u){return u.s!=='L'}).forEach(function(u){var c=bcenter[u.b],t=tiles[u.n][0],cv=document.createElement('canvas');cv.width=256;cv.height=176;var q=cv.getContext('2d'),wn=win(u);
+    q.fillStyle=u.s==='A'?COL.A:COL.S;rr(q,6,6,244,130,28);q.fill();q.strokeStyle='#fff';q.lineWidth=8;q.stroke();
+    q.beginPath();q.moveTo(108,134);q.lineTo(128,172);q.lineTo(148,134);q.closePath();q.fill();
+    q.fillStyle=u.s==='A'?'#fff':'#1c1300';q.textAlign='center';q.textBaseline='middle';q.font='800 78px '+FONT;q.fillText(u.n,128,54);
+    q.font='700 28px '+FONT;q.fillText(PL[u.p].beds+' bed · '+(u.s==='A'?'now':wn==='30'?'30 days':'soon'),128,108);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));sp.scale.set(4.4,3.02,1);sp.center.set(.5,0);
+    sp.position.set(c.o==='h'?t.position.x:c.x,FH*2+(u.fl===2?4.6:1.2),c.o==='h'?c.z:t.position.z);sp.renderOrder=6;sp.userData.n=u.n;scene.add(sp);pins[u.n]=sp});
+  // selection
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1,1.25,48),new THREE.MeshBasicMaterial({color:0x3D5AFE,side:THREE.DoubleSide,transparent:true,opacity:.9}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.12;ring.visible=false;scene.add(ring);
+  var pickBox=new THREE.Mesh(new THREE.PlaneGeometry(CELL-.1,FH-.35),new THREE.MeshBasicMaterial({color:0x3D5AFE,transparent:true,opacity:.95}));pickBox.visible=false;scene.add(pickBox);
+  // cars on the loop road
+  var carCols=[0xc0392b,0x2c6fbb,0xf4f4f4,0x2b2f33];
+  function car(c){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(2.2,.8,1.1),M(c));b.position.y=.6;b.castShadow=true;
+    var top=new THREE.Mesh(new THREE.BoxGeometry(1.2,.6,1),M(0x1f2b33));top.position.set(-.1,1.25,0);g.add(b,top);scene.add(g);return g}
+  var per=2*((L.x1-L.x0)+(L.z1-L.z0));
+  function loopPt(d){d=((d%per)+per)%per;var a=L.x1-L.x0,c=L.z1-L.z0,o=.7;
+    if(d<a)return[L.x0+d,L.z0+o,0];d-=a;if(d<c)return[L.x1-o,L.z0+d,Math.PI/2];d-=c;if(d<a)return[L.x1-d,L.z1-o,Math.PI];d-=a;return[L.x0+o,L.z1-d,-Math.PI/2]}
+  var loopCars=reduce?[]:[0,1,2].map(function(i){return {m:car(carCols[i]),d:i*per/3,v:6+i}});
+  [0,1,2].forEach(function(i){var c=car(carCols[(i+1)%4]);c.position.set(sx(225)-4+i*3.2,0,sz(762)+4.6);c.rotation.y=Math.PI/2});
+  // tap to pick
+  var ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),down=null;
+  function hit(e){var r=renderer.domElement.getBoundingClientRect();mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mouse,camera);
+    var objs=Object.keys(pins).filter(function(n){return pins[n].visible}).map(function(n){return pins[n]});
+    Object.keys(tiles).forEach(function(n){objs.push(tiles[n][0],tiles[n][1])});
+    var hs=ray.intersectObjects(objs.concat(bodies));return hs[0]&&hs[0].object}
+  renderer.domElement.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY]});
+  renderer.domElement.addEventListener('pointerup',function(e){if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;var o=hit(e);if(!o)return;
+    if(o.userData.n&&byNum[o.userData.n].s!=='L')selectUnit(o.userData.n);else selectBldg(o.userData.b||byNum[o.userData.n].b)});
+  // camera
+  var tw=null;
+  function fly(pos,tgt){tw={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos,t1:tgt,k:0}}
+  function fitHome(){ // pull back until the whole site fits the screen, portrait or landscape
+    var dir=HOME_POS.clone().sub(HOME_T).normalize(),cs=[[-84,-58],[84,-58],[-84,58],[84,58]],d,ok,v=new THREE.Vector3();
+    camera.aspect=W()/H();camera.updateProjectionMatrix();
+    for(d=120;d<=400;d+=10){camera.position.copy(HOME_T).addScaledVector(dir,d);camera.lookAt(HOME_T);camera.updateMatrixWorld();
+      ok=cs.every(function(c){v.set(c[0],0,c[1]).project(camera);return Math.abs(v.x)<.97&&Math.abs(v.y)<.97});if(ok)break}
+    return HOME_T.clone().addScaledVector(dir,d)}
+  var homePos=fitHome();camera.position.copy(homePos);controls.target.copy(HOME_T);
+  function focusB(b){var c=bcenter[b];if(!c)return;var t=new THREE.Vector3(c.x,3,c.z);
+    var dir=c.o==='h'?new THREE.Vector3(0,0,Math.sign(loopC.z-c.z)||1):new THREE.Vector3(Math.sign(loopC.x-c.x)||1,0,0);
+    if(b===8||b===10||b===11||b===12)dir.set(0,0,1);
+    var span=c.n*CELL+6,dist=Math.max(36,(c.o==='h'?span:30)/(2*Math.tan(camera.fov*Math.PI/360)*Math.min(1,camera.aspect))*.62);
+    fly(t.clone().add(dir.multiplyScalar(dist)).add(new THREE.Vector3(0,dist*.6,0)),t)}
+  $('#zhome').onclick=function(){homePos=fitHome();fly(homePos.clone(),HOME_T.clone())};
+  $('#zin').onclick=function(){var d=camera.position.clone().sub(controls.target).multiplyScalar(.7);fly(controls.target.clone().add(d),controls.target.clone())};
+  $('#zout').onclick=function(){var d=camera.position.clone().sub(controls.target).multiplyScalar(1.35);fly(controls.target.clone().add(d),controls.target.clone())};
+  var lastB=null,api={active:true};
+  api.update=function(){
+    all.forEach(function(u){var on=matches(u);tiles[u.n].forEach(function(m){m.material.opacity=on?1:.12});if(pins[u.n])pins[u.n].visible=on});
+    if(state.bldg){var c=bcenter[state.bldg];ring.visible=true;ring.position.set(c.x,.12,c.z);var s=(c.n*CELL+3)/2;ring.scale.set(s,s,s)}else ring.visible=false;
+    if(state.unit){var u=byNum[state.unit],c2=bcenter[u.b],t=tiles[u.n],toC=new THREE.Vector3(loopC.x-c2.x,0,loopC.z-c2.z);
+      var front=t[0],d0=new THREE.Vector3(t[0].position.x-c2.x,0,t[0].position.z-c2.z).dot(toC),d1=new THREE.Vector3(t[1].position.x-c2.x,0,t[1].position.z-c2.z).dot(toC);if(d1>d0)front=t[1];
+      pickBox.visible=true;pickBox.position.copy(front.position);pickBox.rotation.copy(front.rotation);pickBox.translateZ(-.015)}else pickBox.visible=false;
+    if(state.bldg&&state.bldg!==lastB)focusB(state.bldg);
+    lastB=state.bldg;
+  };
+  api.resize=function(){renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix()};
+  var clock=new THREE.Clock();
+  function frame(){requestAnimationFrame(frame);var dt=Math.min(clock.getDelta(),.05);if(!api.active)return;
+    loopCars.forEach(function(c){c.d+=c.v*dt;var p=loopPt(c.d);c.m.position.set(p[0],0,p[1]);c.m.rotation.y=-p[2]});
+    if(tw){tw.k=Math.min(1,tw.k+dt*1.4);var e=tw.k<.5?2*tw.k*tw.k:1-Math.pow(-2*tw.k+2,2)/2;camera.position.lerpVectors(tw.p0,tw.p1,e);controls.target.lerpVectors(tw.t0,tw.t1,e);if(tw.k>=1)tw=null}
+    for(var b in roofs){var on=+b===state.bldg;roofs[b].material.color.setHex(on?0xbfe3d6:0xffffff);roofs[b].position.y=FH*2+.52+(on?.35:0)}
+    controls.update();renderer.render(scene,camera)}
+  if(window.ResizeObserver)new ResizeObserver(function(){if(host.clientWidth)api.resize()}).observe(host);
+  frame();
+  return api;
+}
+
+/* ============ Visit / waitlist request ============ */
 var B={};
-function openBook(id,mode){B={id:id,mode:mode,day:'',time:'',done:false,needs:[]};renderBook();show('book')}
+function openBook(id,mode,unit){B={id:id,mode:mode,unit:unit||null,kind:'In person',day:'',time:'',done:false,needs:[]};renderBook();show('book')}
 function slots(d){var sat=new Date(d+'T12:00:00').getDay()===6,a=[],h;for(h=sat?10:9;h<=(sat?15:17);h++)a.push((h>12?h-12:h)+':00 '+(h<12?'AM':'PM'));return a}
 function renderBook(){
   var p=plan(B.id), body=$('#bookBody'), bar=$('#bookBar');
-  $('#bookTitle').textContent=B.done?'':(B.mode==='tour'?'Request a tour':'Join the waitlist');
+  $('#bookTitle').textContent=B.done?'Saved':(B.mode==='tour'?'Book a visit':'Join the waitlist');
   if(B.done){
-    body.innerHTML='<div class="done"><span class="ok">'+ic('check','width:30px;height:30px;stroke-width:2.6')+'</span><h1 style="font-size:24px">'+(B.mode==='tour'?'Tour request saved':'Waitlist request saved')+'</h1><p>'+p.name+(B.mode==='tour'?' · '+fmtDate(B.day)+' at '+B.time:'')+'</p><div class="notice" style="text-align:left">This request is stored on your phone and has not been sent to the leasing office yet. Call '+PHONE+' to confirm it.</div><a class="btn pri w" href="'+TEL+'">Call to confirm</a><button class="btn w" id="seeTours">View my requests</button></div>';
-    bar.style.display='none';$('#seeTours').onclick=function(){closeAll();setTimeout(function(){go('tours')},60)};return;
+    body.innerHTML='<div class="done"><span class="ok"><svg class="i" style="width:30px;height:30px;stroke-width:2.6"><use href="#i-check"/></svg></span><h1 style="font-size:24px;font-weight:800">'+(B.mode==='tour'?'Visit request saved':'Waitlist request saved')+'</h1><p>'+p.name+(B.unit?' · Unit '+B.unit:'')+(B.mode==='tour'?' · '+fmtDate(B.day)+' at '+B.time+' · '+B.kind:'')+'</p><div class="notice" style="text-align:left">This request is stored on your phone and has not been sent to the leasing office yet. Call '+PHONE+' to confirm it.</div><a class="btn go w" href="'+TEL+'">Call to confirm</a><button class="btn ol w" id="seeVisits">See my requests</button></div>';
+    bar.style.display='none';$('#seeVisits').onclick=function(){closeAll();setTimeout(function(){go('visits')},80)};return;
   }
   bar.style.display='';
   var days='',d=new Date(),n=0;
   while(n<14){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
     days+='<button class="day'+(B.day===k?' on':'')+'" data-day="'+k+'">'+d.toLocaleDateString('en-US',{weekday:'short'})+'<b>'+d.getDate()+'</b>'+d.toLocaleDateString('en-US',{month:'short'})+'</button>';n++}
-  var who=F.ad+F.ch;
-  body.innerHTML='<div class="seg" role="tablist"><button role="tab" data-mode="tour" aria-selected="'+(B.mode==='tour')+'">Schedule a tour</button><button role="tab" data-mode="wait" aria-selected="'+(B.mode==='wait')+'">Join the waitlist</button></div>'+
-   '<div class="db"><div class="sum"><span class="th">'+planSVG(p)+'</span><div><b>'+p.name+'</b><br><span class="mut">'+spec(p)+'</span><br><span>'+money(p.rent)+' month</span></div></div>'+
+  body.innerHTML='<div class="blk" style="margin-top:0"><div class="sum"><span class="th">'+planSVG(p)+'</span><div><b>'+p.name+(B.unit?' · Unit '+B.unit:'')+'</b><br><span class="mut">'+spec(p)+'</span><br><span>'+money(p.rent)+' /mo rent</span></div></div>'+
+   '<div class="seg" role="tablist" style="margin-top:14px"><button role="tab" style="flex:1;justify-content:center" data-mode="tour" aria-selected="'+(B.mode==='tour')+'">Visit</button><button role="tab" style="flex:1;justify-content:center" data-mode="wait" aria-selected="'+(B.mode==='wait')+'">Waitlist</button></div></div>'+
    (B.mode==='tour'?
-     '<div class="blk"><h2>Pick a day</h2><div class="days">'+days+'</div></div>'+
-     '<div class="blk"><h2>Pick a time</h2>'+(B.day?'<div class="opts">'+slots(B.day).map(function(t){return '<button class="chip" data-time="'+t+'" aria-pressed="'+(B.time===t)+'">'+t+'</button>'}).join('')+'</div>':'<p class="mut">Choose a day to see tour times.</p>')+'</div>'
-    :'<div class="blk"><h2>When would you like to move in?</h2><input type="date" id="bWhen" value="'+esc(B.day||F.date)+'" min="'+new Date().toISOString().slice(0,10)+'" aria-label="Preferred move-in date"><p class="mut" style="margin-top:10px;font-size:13px">No '+p.name+' homes are listed as open today. The office can tell you what\'s coming up.</p></div>')+
-   '<div class="blk"><h2>Your details</h2><label class="f" style="margin-top:0">Full name<input type="text" id="bName" autocomplete="name" value="'+esc(B.name||'')+'"></label><label class="f">Phone number<input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" value="'+esc(B.phone||'')+'"></label><p class="mut" style="margin-top:12px;font-size:13px">'+who+' resident'+(who>1?'s':'')+(F.pets?', '+F.pets+' pet'+(F.pets>1?'s':''):'')+', from your search.</p></div>'+
-   '<div class="blk"><h2>Accessibility needs</h2><p class="mut" style="margin:-6px 0 14px;font-size:13px">Optional. Helps the team plan your visit.</p><div class="opts">'+NEEDS.map(function(n,i){return '<button class="chip" data-need="'+i+'" aria-pressed="'+(B.needs.indexOf(n)>-1)+'">'+n+'</button>'}).join('')+'</div></div></div>';
-  bar.innerHTML='<div class="p"><b>'+(B.mode==='tour'?(B.day&&B.time?fmtDate(B.day)+', '+B.time:'Tour'):'Waitlist')+'</b><small>'+p.name+'</small></div><button class="btn pri" id="bGo">'+(B.mode==='tour'?'Request tour':'Join waitlist')+'</button>';
+     '<div class="blk"><h2>How would you like to visit?</h2><div class="opts">'+['In person','Virtual'].map(function(k){return '<button class="chip" data-kind="'+k+'" aria-pressed="'+(B.kind===k)+'">'+k+'</button>'}).join('')+'</div>'+
+     '<p class="lab">Day</p><div class="days">'+days+'</div><p class="lab">Time</p>'+(B.day?'<div class="opts">'+slots(B.day).map(function(t){return '<button class="chip" data-time="'+t+'" aria-pressed="'+(B.time===t)+'">'+t+'</button>'}).join('')+'</div>':'<p class="mut">Choose a day to see times.</p>')+'</div>'
+    :'<div class="blk"><h2>When would you like to move in?</h2><input type="date" id="bWhen" value="'+esc(B.day)+'" min="'+new Date().toISOString().slice(0,10)+'" aria-label="Preferred move-in date"><p class="mut" style="margin-top:10px;font-size:13px">The office will call when a '+p.name+' home is coming up.</p></div>')+
+   '<div class="blk"><h2>Your details</h2><label class="f" style="margin-top:0">Full name<input type="text" id="bName" autocomplete="name" value="'+esc(B.name||'')+'"></label><label class="f">Phone number<input type="tel" id="bPhone" autocomplete="tel" inputmode="tel" value="'+esc(B.phone||'')+'"></label></div>'+
+   '<div class="blk"><h2>Accessibility needs</h2><p class="mut" style="margin:-6px 0 12px;font-size:13px">Optional. Helps the team plan your visit.</p><div class="opts">'+NEEDS.map(function(n,i){return '<button class="chip" data-need="'+i+'" aria-pressed="'+(B.needs.indexOf(n)>-1)+'">'+n+'</button>'}).join('')+'</div></div>';
+  bar.innerHTML='<div class="p"><b>'+(B.mode==='tour'?(B.day&&B.time?fmtDate(B.day)+', '+B.time:'Pick a time'):'Waitlist')+'</b><small>'+p.name+(B.unit?' · Unit '+B.unit:'')+'</small></div><button class="btn go" id="bGo">'+(B.mode==='tour'?'Request visit':'Join waitlist')+'</button>';
   $('#bGo').onclick=submitBook;
 }
 function keep(){var n=$('#bName'),p=$('#bPhone'),w=$('#bWhen');if(n)B.name=n.value;if(p)B.phone=p.value;if(w)B.day=w.value}
 $('#bookBody').addEventListener('click',function(e){
-  var m=e.target.closest('[data-mode]'),d=e.target.closest('[data-day]'),t=e.target.closest('[data-time]'),nd=e.target.closest('[data-need]');
-  if(!m&&!d&&!t&&!nd)return;keep();
+  var m=e.target.closest('[data-mode]'),d=e.target.closest('[data-day]'),t=e.target.closest('[data-time]'),nd=e.target.closest('[data-need]'),kd=e.target.closest('[data-kind]');
+  if(!m&&!d&&!t&&!nd&&!kd)return;keep();
   if(nd){var nv=NEEDS[+nd.dataset.need],ni=B.needs.indexOf(nv);if(ni>-1)B.needs.splice(ni,1);else B.needs.push(nv)}
+  if(kd)B.kind=kd.dataset.kind;
   if(m){B.mode=m.dataset.mode;B.day='';B.time=''}
   if(d){B.day=d.dataset.day;B.time=''}
   if(t)B.time=t.dataset.time;
@@ -610,25 +893,22 @@ function submitBook(){
   if(B.mode==='wait'&&!B.day){toast('Add a move-in date');return}
   if(!(B.name||'').trim()){toast('Add your name');$('#bName').focus();return}
   if((B.phone||'').replace(/\D/g,'').length<10){toast('Add a 10-digit phone number');$('#bPhone').focus();return}
-  requests.unshift({id:B.id,mode:B.mode,day:B.day,time:B.time,name:B.name.trim(),phone:B.phone.trim(),needs:B.needs.slice(),at:Date.now()});
-  store.set('nh_requests',requests);B.done=true;renderBook();renderTours();
+  requests.unshift({id:B.id,mode:B.mode,unit:B.unit,kind:B.kind,day:B.day,time:B.time,name:B.name.trim(),phone:B.phone.trim(),needs:B.needs.slice(),at:Date.now()});
+  store.set('nh_requests',requests);B.done=true;renderBook();renderVisits();
 }
 
-/* ============ Saved, tours, chat, profile ============ */
+/* ============ Saved, visits, answers, help ============ */
 function renderSaved(){
   var a=saved.map(plan).filter(Boolean);
-  $('#saved').innerHTML=a.length?'<div class="grid2">'+a.map(function(p){return cardHTML(p,true)}).join('')+'</div>':
-   '<div class="empty"><h3>Create your first wishlist</h3><p class="mut">As you explore, tap the heart on any floor plan to save it here.</p><div><button class="btn dark" data-go="explore">Start exploring</button></div></div>';
+  $('#saved').innerHTML=a.length?'<div class="list">'+a.map(cardHTML).join('')+'</div>':
+   '<div class="empty"><h3>Nothing saved yet</h3><p class="mut">Tap the bookmark on a floor plan to keep it here.</p><button class="btn" data-go="home">Browse floor plans</button></div>';
+  wireCar($('#saved'));
 }
-function renderTours(){
-  $('#tours').innerHTML=requests.length?requests.map(function(r,i){var p=plan(r.id);if(!p)return '';
-    return '<div class="trip"><span class="st">'+(r.mode==='tour'?'TOUR REQUEST':'WAITLIST')+' · NOT YET CONFIRMED</span><b>'+p.name+'</b><span>'+(r.mode==='tour'?new Date(r.day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+r.time:'Move-in around '+fmtDate(r.day))+'</span><span class="mut">'+esc(r.name)+' · '+esc(r.phone)+'</span>'+(r.needs&&r.needs.length?'<span class="mut">Access needs: '+esc(r.needs.join(', '))+'</span>':'')+'<span class="mut" style="font-size:13px">Saved on this phone only. Call the office to confirm.</span><div class="row"><a class="btn pri" href="'+TEL+'">Call to confirm</a><button class="btn" data-cancel="'+i+'">Cancel</button></div></div>'}).join(''):
-   '<div class="empty"><h3>No tours booked... yet!</h3><p class="mut">Pick a floor plan and request a time to walk through it with the leasing team.</p><div><button class="btn dark" data-go="explore">Find a home</button></div></div>';
+function renderVisits(){
+  $('#visits').innerHTML=requests.length?requests.map(function(r,i){var p=plan(r.id);if(!p)return '';
+    return '<div class="trip"><span class="st">'+(r.mode==='tour'?'VISIT REQUEST':'WAITLIST')+' · NOT YET CONFIRMED</span><b>'+p.name+(r.unit?' · Unit '+r.unit:'')+'</b><span>'+(r.mode==='tour'?new Date(r.day+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+r.time+(r.kind?' · '+esc(r.kind):''):'Move-in around '+fmtDate(r.day))+'</span><span class="mut">'+esc(r.name)+' · '+esc(r.phone)+'</span>'+(r.needs&&r.needs.length?'<span class="mut">Access needs: '+esc(r.needs.join(', '))+'</span>':'')+'<span class="mut" style="font-size:13px">Saved on this phone only. Call the office to confirm.</span><div class="row"><a class="btn go" href="'+TEL+'">Call to confirm</a><button class="btn ol" data-cancel="'+i+'">Cancel</button></div></div>'}).join(''):
+   '<div class="empty"><h3>No visits planned</h3><p class="mut">Pick an open home on the map or a floor plan, then request a time to see it.</p><button class="btn" data-go="map">Open the map</button></div>';
 }
-document.addEventListener('click',function(e){
-  var g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
-  var c=e.target.closest('[data-cancel]');if(c){requests.splice(+c.dataset.cancel,1);store.set('nh_requests',requests);renderTours();toast('Request removed')}
-});
 function say(t,me){var d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;$('#msgs').appendChild(d);d.scrollIntoView({block:'end'})}
 function openChat(){if(!$('#msgs').children.length)say('Hi! Tap a topic below for a quick answer. For anything else, call us at '+PHONE+'.');show('chat')}
 $('#openChat').onclick=openChat;
@@ -638,12 +918,15 @@ function openNow(){var d=new Date(new Date().toLocaleString('en-US',{timeZone:'A
   var o=w>=1&&w<=5?h>=8&&h<18:w===6?h>=10&&h<16:false;return (o?'Open now':'Closed now')+' · Mon to Fri 8 AM to 6 PM, Sat 10 AM to 4 PM'}
 $('#openNow').textContent=openNow();
 $('#hoursRow').onclick=function(){toast(openNow().split(' · ')[0]+'. Closed Sundays.')};
-$('#clearData').onclick=function(){saved=[];requests=[];store.set('nh_saved',saved);store.set('nh_requests',requests);renderList();renderSaved();renderTours();toast('Saved homes and requests cleared')};
+$('#clearData').onclick=function(){saved=[];requests=[];store.set('nh_saved',saved);store.set('nh_requests',requests);renderList();renderSaved();renderVisits();toast('Saved plans and requests cleared')};
 
 /* ============ Boot ============ */
-renderCats();renderList();renderTabs('explore');renderSaved();renderTours();
-tileRow($('#life'),COMMUNITY.slice(0,8));tileRow($('#near'),NEAR);
-if(location.hash&&plan(location.hash.slice(1))){var h=location.hash.slice(1);history.replaceState(null,'',location.pathname+location.search);openDetail(h)}
+renderCounts();renderList();renderTabs();renderSaved();renderVisits();
+$('#photos').innerHTML=COMMUNITY_PHOTOS.map(function(x){return '<figure class="ph" style="margin:0"><div class="im">'+imgTag(x[0],x[1]+' at The New Horizon')+'</div><b>'+x[1]+'</b></figure>'}).join('');
+tiles($('#life'),COMMUNITY);tiles($('#near'),NEAR);
+(function(){var h=location.hash.slice(1),m=h.match(/^unit-(\d{1,3})$/);
+  if(h)history.replaceState(null,'',location.pathname+location.search);
+  if(m&&byNum[+m[1]]){go('map');selectUnit(+m[1])}else if(plan(h))openDetail(h)})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>
