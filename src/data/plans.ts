@@ -26,9 +26,9 @@ export const PLANS: Plan[] = [
     slug: "the-ash", letter: "C", name: "The Ash", beds: 2, baths: 1.5, sqft: 860, rent: 1195,
     summary: "A two-bedroom home with a full bath, a half bath for guests and an open kitchen and dining area.",
     photos: [
-      { path: "2-bed-15-bath/01b.jpg", caption: "Living room, 2-bedroom home" },
+      { path: "/photos/two-bedroom/living-room-kitchen.jpg", caption: "Living room, 2-bedroom home, virtually staged" },
       { path: "/photos/two-bedroom/kitchen-sink.jpg", caption: "Kitchen, virtually staged" },
-      { path: "2-bed-15-bath/04a.jpg", caption: "Bedroom" },
+      { path: "/photos/two-bedroom/bedroom.jpg", caption: "Bedroom, virtually staged" },
       { path: "/photos/two-bedroom/bathroom.jpg", caption: "Bathroom, virtually staged" },
       { path: "amenities/012A2198.jpg", caption: "Pool" },
     ],
@@ -48,7 +48,7 @@ export const PLANS: Plan[] = [
     photos: [
       { path: "/photos/two-bedroom/living-room.jpg", caption: "Living room, 2-bedroom home, virtually staged" },
       { path: "2-bed-15-bath/02a.jpg", caption: "Kitchen" },
-      { path: "2-bed-15-bath/05a.jpg", caption: "Bedroom" },
+      { path: "/photos/two-bedroom/bedroom-2.jpg", caption: "Bedroom, virtually staged" },
       { path: "2-bed-15-bath/07c.jpg", caption: "Vanity" },
       { path: "amenities/012A2139.jpg", caption: "Courtyard and pool" },
     ],
