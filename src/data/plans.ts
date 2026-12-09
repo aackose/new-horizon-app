@@ -46,7 +46,7 @@ export const PLANS: Plan[] = [
     slug: "the-oak", letter: "B", name: "The Oak", beds: 2, baths: 1.5, sqft: 930, rent: 1325,
     summary: "The larger two-bedroom home, with a walk-in closet, a full bath and a half bath.",
     photos: [
-      { path: "2-bed-15-bath/01c.jpg", caption: "Living room, 2-bedroom home" },
+      { path: "/photos/two-bedroom/living-room.jpg", caption: "Living room, 2-bedroom home, virtually staged" },
       { path: "2-bed-15-bath/02a.jpg", caption: "Kitchen" },
       { path: "2-bed-15-bath/05a.jpg", caption: "Bedroom" },
       { path: "2-bed-15-bath/07c.jpg", caption: "Vanity" },

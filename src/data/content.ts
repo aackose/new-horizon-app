@@ -64,7 +64,7 @@ export const GALLERY: ReadonlyArray<{ title: string; photos: Photo[] }> = [
     title: "Two-bedroom home",
     photos: [
       { path: "2-bed-15-bath/01b.jpg", caption: "Living room" },
-      { path: "2-bed-15-bath/01c.jpg", caption: "Living room" },
+      { path: "/photos/two-bedroom/living-room.jpg", caption: "Living room, virtually staged" },
       { path: "2-bed-15-bath/02a.jpg", caption: "Kitchen" },
       { path: "/photos/two-bedroom/kitchen-sink.jpg", caption: "Kitchen, virtually staged" },
       { path: "2-bed-15-bath/04a.jpg", caption: "Bedroom" },
